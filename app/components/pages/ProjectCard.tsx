@@ -99,7 +99,7 @@ export default function ProjectCard({
                 project.logoWide ? (
                   <div
                     className={`h-8 max-w-[144px] px-2 rounded-sm border border-outline flex items-center justify-center shrink-0 overflow-hidden ${
-                      project.logoDarkBg ? "bg-[#16204d]" : "bg-white"
+                      project.logoDarkBg ? "bg-[#3f444d]" : "bg-white"
                     }`}
                   >
                     <Image
@@ -114,7 +114,7 @@ export default function ProjectCard({
                 ) : (
                   <div
                     className={`h-8 w-8 rounded-sm border border-outline p-1 flex items-center justify-center shrink-0 overflow-hidden ${
-                      project.logoDarkBg ? "bg-[#16204d]" : "bg-white"
+                      project.logoDarkBg ? "bg-[#3f444d]" : "bg-white"
                     }`}
                   >
                     <Image

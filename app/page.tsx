@@ -63,6 +63,13 @@ const TRUSTED_ORGS = [
     darkBg: false,
   },
   {
+    name: "AI Loves HR",
+    logo: "/images/projects/ailoveshr-logo.svg",
+    wide: false,
+    large: false,
+    darkBg: false,
+  },
+  {
     name: "UP Group Asia",
     logo: "/images/projects/upgroup-logo.png",
     wide: false,
@@ -78,9 +85,9 @@ const TRUSTED_ORGS = [
   },
   {
     name: "Farhan Logistics",
-    logo: "/images/projects/farhancargo-icon.png",
-    wide: false,
-    large: false,
+    logo: "/images/projects/farhancargo-official-logo.png",
+    wide: true,
+    large: true,
     darkBg: true,
   },
 ];
@@ -266,7 +273,7 @@ export default function HomePage() {
                 key={org.name}
                 className={`inline-flex items-center gap-2 h-11 px-3.5 rounded-md border-2 border-outline shadow-[2px_2px_0_0_var(--shadow-hard)] ${
                   org.darkBg
-                    ? "bg-[#16204d] text-white"
+                    ? "bg-[#3f444d] text-white"
                     : "bg-white text-slate-900"
                 }`}
               >

@@ -112,7 +112,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 project.logoWide ? (
                   <div
                     className={`h-14 max-w-[196px] px-3.5 rounded-md border-2 border-outline flex items-center justify-center shrink-0 shadow-[3px_3px_0_0_var(--shadow-hard)] ${
-                      project.logoDarkBg ? "bg-[#16204d]" : "bg-white"
+                      project.logoDarkBg ? "bg-[#3f444d]" : "bg-white"
                     }`}
                   >
                     <Image
@@ -127,7 +127,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 ) : (
                   <div
                     className={`h-14 w-14 rounded-md border-2 border-outline p-1.5 flex items-center justify-center shrink-0 shadow-[3px_3px_0_0_var(--shadow-hard)] ${
-                      project.logoDarkBg ? "bg-[#16204d]" : "bg-white"
+                      project.logoDarkBg ? "bg-[#3f444d]" : "bg-white"
                     }`}
                   >
                     <Image
