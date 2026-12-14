@@ -193,10 +193,7 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                 }}
                 className="flex"
               >
-                <ProjectCard
-                  project={project}
-                  showPreview={Boolean(project.coverImage || project.featured)}
-                />
+                <ProjectCard project={project} showPreview={true} />
               </motion.div>
             ))}
           </AnimatePresence>

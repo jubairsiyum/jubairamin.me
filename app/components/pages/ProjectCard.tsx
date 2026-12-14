@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BiLinkExternal, BiLogoGithub, BiRightArrowAlt } from "react-icons/bi";
 import { DOMAIN_META } from "@/content/profile";
+import { DOMAIN_STYLES } from "@/content/domain-styles";
 import type { Project } from "@/content/types";
 
 interface ProjectCardProps {
@@ -29,6 +30,7 @@ export default function ProjectCard({
   showPreview = false,
 }: ProjectCardProps) {
   const domain = DOMAIN_META[project.category];
+  const theme = DOMAIN_STYLES[project.category];
   const host = getDisplayHost(project.liveUrl || project.repoUrl);
 
   const imageFitClass =
@@ -39,38 +41,41 @@ export default function ProjectCard({
       : "object-cover object-top";
 
   return (
-    <article className="card-interactive rounded-lg overflow-hidden flex flex-col justify-between group relative">
-      {/* Optional Browser-Framed Visual Preview */}
+    <article className="card-interactive rounded-lg overflow-hidden flex-1 flex flex-col justify-between group relative">
+      {/* Subtle colored domain accent top bar */}
+      <div className={`h-1 w-full ${theme.topBar}`} aria-hidden="true" />
+
+      {/* Browser-Framed Visual Preview */}
       {showPreview && (
         <Link
           href={`/projects/${project.slug}`}
           className="block border-b-2 border-outline bg-subtle overflow-hidden"
           aria-label={`Preview ${project.name}`}
         >
-          {/* Minimal Architectural Browser Bar */}
           <div className="flex items-center justify-between gap-2 px-3 py-2 border-b-2 border-outline bg-surface">
             <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full border border-outline bg-accent" />
-              <span className="h-2.5 w-2.5 rounded-full border border-outline bg-subtle" />
-              <span className="h-2.5 w-2.5 rounded-full border border-outline bg-subtle" />
+              <span className="h-2.5 w-2.5 rounded-full border border-outline bg-rose-500" />
+              <span className="h-2.5 w-2.5 rounded-full border border-outline bg-amber-400" />
+              <span className="h-2.5 w-2.5 rounded-full border border-outline bg-emerald-500" />
             </div>
             <span className="font-mono text-[11px] text-ink-muted truncate">
               {host}
             </span>
           </div>
 
-          {/* 16:9 Media or Engineered Blueprint Frame */}
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#101015]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0e1018]">
             {project.coverImage ? (
               <Image
                 src={project.coverImage}
-                alt={`${project.name} interface screenshot`}
+                alt={`${project.name} real interface screenshot`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className={`${imageFitClass} transition-transform duration-300 group-hover:scale-[1.02]`}
+                className={`${imageFitClass} transition-transform duration-300 group-hover:scale-[1.03]`}
               />
             ) : (
-              <div className="relative h-full w-full p-5 flex flex-col justify-between bg-[#111116] text-white">
+              <div
+                className={`relative h-full w-full p-5 flex flex-col justify-between bg-gradient-to-br ${theme.blueprintGradient} text-white`}
+              >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-20"
@@ -81,10 +86,10 @@ export default function ProjectCard({
                   }}
                 />
                 <div className="relative flex items-center justify-between gap-2">
-                  <span className="px-2 py-0.5 rounded-sm bg-accent text-white font-mono text-[10px] font-semibold uppercase tracking-widest">
+                  <span className="px-2 py-0.5 rounded-sm bg-white/15 border border-white/25 text-white font-mono text-[10px] font-semibold uppercase tracking-widest">
                     {domain.shortLabel}
                   </span>
-                  <span className="font-mono text-[11px] text-zinc-400 tabular-nums">
+                  <span className="font-mono text-[11px] text-white/75 tabular-nums">
                     {project.region || project.year}
                   </span>
                 </div>
@@ -94,7 +99,7 @@ export default function ProjectCard({
                     {project.name}
                   </p>
                   {project.metrics?.[0] && (
-                    <p className="font-mono text-xs text-red-300 font-medium">
+                    <p className="font-mono text-xs text-violet-200 font-medium">
                       ↗ {project.metrics[0]}
                     </p>
                   )}
@@ -104,7 +109,7 @@ export default function ProjectCard({
                   {project.stack.slice(0, 3).map((item) => (
                     <span
                       key={item}
-                      className="px-2 py-0.5 rounded-sm border border-white/20 bg-white/5 font-mono text-[10px] text-zinc-300"
+                      className="px-2 py-0.5 rounded-sm border border-white/20 bg-white/10 font-mono text-[10px] text-white/90"
                     >
                       {item}
                     </span>
@@ -119,18 +124,19 @@ export default function ProjectCard({
       {/* Card Body */}
       <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
         <div className="space-y-4">
-          {/* Header Row: Properly Fitted Logo + Meta + External Actions */}
+          {/* Header Row: Properly Fitted Official Logo + Domain Badge + Actions */}
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               {project.logo ? (
                 project.logoWide ? (
-                  <div className="h-10 max-w-[128px] px-2 rounded-md border-2 border-outline bg-white flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="h-10 max-w-[132px] px-2.5 rounded-md border-2 border-outline bg-white flex items-center justify-center shrink-0 overflow-hidden">
                     <Image
                       src={project.logo}
                       alt={`${project.name} logo`}
                       width={116}
                       height={32}
-                      className="h-6 w-auto max-w-[110px] object-contain"
+                      className="h-6 w-auto max-w-[112px] object-contain"
+                      unoptimized={project.logo.endsWith(".svg")}
                     />
                   </div>
                 ) : (
@@ -141,13 +147,14 @@ export default function ProjectCard({
                       width={34}
                       height={34}
                       className="h-full w-full object-contain"
+                      unoptimized={project.logo.endsWith(".svg")}
                     />
                   </div>
                 )
               ) : (
                 <div
                   aria-hidden="true"
-                  className="h-10 w-10 rounded-md border-2 border-outline bg-ink text-canvas font-display font-extrabold text-xs flex items-center justify-center shrink-0"
+                  className={`h-10 w-10 rounded-md border-2 border-outline font-display font-extrabold text-xs flex items-center justify-center shrink-0 ${theme.iconBox}`}
                 >
                   {getInitials(project.name)}
                 </div>
@@ -155,7 +162,9 @@ export default function ProjectCard({
 
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-sm border border-outline bg-accent-soft text-accent font-mono text-[11px] font-semibold">
+                  <span
+                    className={`inline-flex items-center px-2 py-0.5 rounded-sm border font-mono text-[11px] font-bold ${theme.badge}`}
+                  >
                     {domain.shortLabel}
                   </span>
                   <span className="font-mono text-xs text-ink-muted tabular-nums">
@@ -214,7 +223,7 @@ export default function ProjectCard({
               {project.metrics.slice(0, 2).map((metric) => (
                 <span
                   key={metric}
-                  className="inline-flex items-center px-2.5 py-1 rounded-sm bg-subtle border border-outline text-[11px] font-semibold text-ink"
+                  className={`inline-flex items-center px-2.5 py-1 rounded-sm border text-[11px] font-semibold ${theme.metricBox}`}
                 >
                   {metric}
                 </span>

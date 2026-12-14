@@ -6,7 +6,7 @@ export default function GithubCalendarComponent() {
     <section aria-labelledby="github-activity-heading" className="space-y-6">
       <Reveal>
         <div className="pb-4 border-b-2 border-outline">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-2">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-violet-700 dark:text-violet-300 mb-2">
             04 / Open Source &amp; Activity
           </p>
           <h2

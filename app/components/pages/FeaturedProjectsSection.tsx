@@ -41,7 +41,7 @@ export default function FeaturedProjectsSection({
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-outline">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-2">
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-indigo-700 dark:text-indigo-300 mb-2">
               02 / Featured Work
             </p>
             <h2

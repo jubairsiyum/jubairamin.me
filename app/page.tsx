@@ -9,6 +9,7 @@ import {
   BiBot,
 } from "react-icons/bi";
 import { getProfile, getProjects } from "@/lib/content";
+import { DOMAIN_STYLES } from "@/content/domain-styles";
 import {
   CountUpMetric,
   Reveal,
@@ -31,6 +32,13 @@ const CAPABILITY_ICONS: Record<
   "cloud-devops": BiCloud,
 };
 
+const STAT_TINTS = [
+  "bg-indigo-50/90 dark:bg-indigo-950/40",
+  "bg-emerald-50/90 dark:bg-emerald-950/40",
+  "bg-amber-50/90 dark:bg-amber-950/40",
+  "bg-rose-50/90 dark:bg-rose-950/40",
+];
+
 export default function HomePage() {
   const profile = getProfile();
   const projects = getProjects();
@@ -38,9 +46,9 @@ export default function HomePage() {
   return (
     <main className="flex-1">
       {/* =====================================================================
-          HERO SECTION — SERIOUS BOLD-OUTLINE EXECUTIVE LAYOUT
+          HERO BAND — WARM EDITORIAL ALABASTER WITH SOFT INDIGO/CRIMSON WARMTH
       ====================================================================== */}
-      <section className="relative border-b-2 border-outline overflow-hidden">
+      <section className="relative band-hero border-b-2 border-outline overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-editorial-grid [mask-image:radial-gradient(ellipse_80%_75%_at_50%_20%,black,transparent)]"
@@ -72,7 +80,7 @@ export default function HomePage() {
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-ink leading-[1.06]">
                   Engineering scalable{" "}
                   <span className="text-accent">Full-Stack</span>, LAMPP &amp;{" "}
-                  <span className="inline-block border-b-4 border-accent pb-0.5">
+                  <span className="inline-block border-b-4 border-indigo-600 dark:border-indigo-400 pb-0.5">
                     AI-powered
                   </span>{" "}
                   systems.
@@ -111,20 +119,24 @@ export default function HomePage() {
                 </div>
               </Reveal>
 
-              {/* Animated 4-Stat Strip */}
+              {/* Softly Tinted 4-Stat Strip */}
               <StaggerGroup
                 immediate
                 delayChildren={0.22}
                 staggerDelay={0.06}
                 className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"
               >
-                {profile.stats.map((stat) => (
+                {profile.stats.map((stat, idx) => (
                   <StaggerItem key={stat.label}>
-                    <div className="rounded-md border-2 border-outline bg-surface p-3 shadow-[3px_3px_0_0_var(--shadow-hard)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--shadow-accent)] transition-[transform,box-shadow] duration-150">
+                    <div
+                      className={`rounded-md border-2 border-outline p-3 shadow-[3px_3px_0_0_var(--shadow-hard)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--shadow-accent)] transition-[transform,box-shadow] duration-150 ${
+                        STAT_TINTS[idx % STAT_TINTS.length]
+                      }`}
+                    >
                       <p className="font-display text-xl font-extrabold text-ink tabular-nums">
                         <CountUpMetric value={stat.value} />
                       </p>
-                      <p className="text-[11px] font-medium text-ink-muted mt-0.5 leading-snug">
+                      <p className="text-[11px] font-medium text-ink-secondary mt-0.5 leading-snug">
                         {stat.label}
                       </p>
                     </div>
@@ -172,24 +184,24 @@ export default function HomePage() {
                           Tech Lead • {profile.location}
                         </p>
                       </div>
-                      <span className="px-2 py-1 rounded-sm border-2 border-outline bg-accent text-white font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
+                      <span className="px-2 py-1 rounded-sm border-2 border-outline bg-emerald-600 text-white font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
                         Available
                       </span>
                     </div>
 
                     <div className="flex flex-wrap gap-1.5 pt-2 border-t border-line">
                       {[
-                        "Next.js",
-                        "Laravel",
-                        "MySQL",
-                        "AI Automation",
-                        "Cloud",
+                        { label: "Next.js", cls: "bg-indigo-50 text-indigo-900 dark:bg-indigo-500/20 dark:text-indigo-200" },
+                        { label: "Laravel", cls: "bg-amber-50 text-amber-950 dark:bg-amber-500/20 dark:text-amber-200" },
+                        { label: "MySQL", cls: "bg-sky-50 text-sky-950 dark:bg-sky-500/20 dark:text-sky-200" },
+                        { label: "AI Automation", cls: "bg-violet-50 text-violet-950 dark:bg-violet-500/20 dark:text-violet-200" },
+                        { label: "Cloud", cls: "bg-teal-50 text-teal-950 dark:bg-teal-500/20 dark:text-teal-200" },
                       ].map((tag) => (
                         <span
-                          key={tag}
-                          className="px-2 py-0.5 rounded-sm border border-outline/60 bg-canvas font-mono text-[10px] font-semibold text-ink"
+                          key={tag.label}
+                          className={`px-2 py-0.5 rounded-sm border border-outline/40 font-mono text-[10px] font-semibold ${tag.cls}`}
                         >
-                          {tag}
+                          {tag.label}
                         </span>
                       ))}
                     </div>
@@ -202,15 +214,17 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          MAIN CONTENT FLOW
+          BAND 01 — BOTANICAL SAGE / AREAS OF EXPERTISE
       ====================================================================== */}
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-20 space-y-24">
-        {/* 01 / Core Capabilities Grid */}
-        <section aria-labelledby="capabilities-heading" className="space-y-8">
+      <section
+        aria-labelledby="capabilities-heading"
+        className="band-sage border-b-2 border-outline py-20"
+      >
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
           <Reveal>
             <div className="pb-4 border-b-2 border-outline flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-2">
+                <p className="font-mono text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-300 mb-2">
                   01 / Areas of Expertise
                 </p>
                 <h2
@@ -230,113 +244,143 @@ export default function HomePage() {
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6" staggerDelay={0.08}>
             {profile.capabilities.map((cap, idx) => {
               const Icon = CAPABILITY_ICONS[cap.id];
+              const theme = DOMAIN_STYLES[cap.id];
               return (
                 <StaggerItem key={cap.id}>
-                  <div className="card-interactive rounded-lg p-6 space-y-4 h-full flex flex-col justify-between group">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-md border-2 border-outline bg-accent text-white flex items-center justify-center shadow-[2px_2px_0_0_var(--shadow-hard)] transition-transform duration-200 group-hover:scale-105">
-                            <Icon className="text-xl" aria-hidden="true" />
+                  <div className="card-interactive rounded-lg overflow-hidden h-full flex flex-col justify-between group">
+                    <div className={`h-1.5 w-full ${theme.topBar}`} aria-hidden="true" />
+                    <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`h-10 w-10 rounded-md border-2 border-outline flex items-center justify-center shadow-[2px_2px_0_0_var(--shadow-hard)] transition-transform duration-200 group-hover:scale-105 ${theme.iconBox}`}
+                            >
+                              <Icon className="text-xl" aria-hidden="true" />
+                            </div>
+                            <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
+                              0{idx + 1}
+                            </span>
                           </div>
-                          <span className="font-mono text-xs font-bold text-ink-muted tabular-nums">
-                            0{idx + 1}
-                          </span>
+                          <Link
+                            href={`/projects?category=${cap.id}`}
+                            className="text-xs font-mono font-bold text-ink hover:text-accent transition-colors"
+                          >
+                            Related work →
+                          </Link>
                         </div>
-                        <Link
-                          href={`/projects?category=${cap.id}`}
-                          className="text-xs font-mono font-bold text-ink hover:text-accent transition-colors"
-                        >
-                          Related work →
-                        </Link>
-                      </div>
 
-                      <div>
-                        <h3 className="font-display text-lg font-extrabold text-ink">
-                          {cap.title}
-                        </h3>
-                        <p className="font-mono text-xs text-ink-muted mt-0.5">
-                          {cap.subtitle}
+                        <div>
+                          <h3 className="font-display text-lg font-extrabold text-ink">
+                            {cap.title}
+                          </h3>
+                          <p className="font-mono text-xs text-ink-muted mt-0.5">
+                            {cap.subtitle}
+                          </p>
+                        </div>
+
+                        <p className="text-sm text-ink-secondary leading-relaxed">
+                          {cap.description}
                         </p>
                       </div>
 
-                      <p className="text-sm text-ink-secondary leading-relaxed">
-                        {cap.description}
-                      </p>
+                      <ul className="pt-3 border-t-2 border-line space-y-1.5 text-xs font-medium text-ink-secondary">
+                        {cap.highlights.map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <span
+                              className={`h-1.5 w-1.5 shrink-0 ${theme.bullet}`}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-
-                    <ul className="pt-3 border-t-2 border-line space-y-1.5 text-xs font-medium text-ink-secondary">
-                      {cap.highlights.map((item) => (
-                        <li key={item} className="flex items-center gap-2">
-                          <span
-                            className="h-1.5 w-1.5 bg-accent shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </StaggerItem>
               );
             })}
           </StaggerGroup>
-        </section>
+        </div>
+      </section>
 
-        {/* 02 / Interactive Featured Projects Showcase */}
-        <FeaturedProjectsSection projects={projects} />
+      {/* =====================================================================
+          BAND 02 — CALM SKY SLATE / FEATURED WORK (REAL SNAPSHOTS)
+      ====================================================================== */}
+      <div className="band-sky border-b-2 border-outline py-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+          <FeaturedProjectsSection projects={projects} />
+        </div>
+      </div>
 
-        {/* 03 / Work Experience */}
-        <Job includeLeadership={false} />
+      {/* =====================================================================
+          BAND 03 — WARM SAND / WORK EXPERIENCE & ROLE PROGRESSION
+      ====================================================================== */}
+      <div className="band-sand border-b-2 border-outline py-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+          <Job includeLeadership={false} />
+        </div>
+      </div>
 
-        {/* 04 / GitHub Activity */}
-        <GithubCalendarComponent />
+      {/* =====================================================================
+          BAND 04 — SOFT MIST LAVENDER / OPEN SOURCE & GITHUB ACTIVITY
+      ====================================================================== */}
+      <div className="band-lavender border-b-2 border-outline py-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+          <GithubCalendarComponent />
+        </div>
+      </div>
 
-        {/* Closing Architectural CTA */}
-        <Reveal>
-          <section
-            aria-labelledby="cta-heading"
-            className="card-surface rounded-lg p-8 sm:p-12 bg-surface relative overflow-hidden"
-          >
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="space-y-3 max-w-2xl">
-                <span className="inline-block px-2.5 py-1 rounded-sm border-2 border-outline bg-accent text-white font-mono text-xs font-bold uppercase tracking-widest">
-                  Let&apos;s Collaborate
-                </span>
-                <h2
-                  id="cta-heading"
-                  className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink"
-                >
-                  Need a Full-Stack, LAMPP, Cloud, or AI Automation partner?
-                </h2>
-                <p className="text-base text-ink-secondary leading-relaxed">
-                  Whether you are modernizing a MySQL-backed ERP, integrating practical AI
-                  workflows into your existing product, or hardening cloud deployments, I&apos;d
-                  love to discuss your architecture.
-                </p>
+      {/* =====================================================================
+          CLOSING CTA BAND — EXECUTIVE MIDNIGHT NAVY CARD
+      ====================================================================== */}
+      <div className="py-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+          <Reveal>
+            <section
+              aria-labelledby="cta-heading"
+              className="band-midnight rounded-lg border-2 border-outline p-8 sm:p-12 shadow-[6px_6px_0_0_var(--shadow-accent)] relative overflow-hidden"
+            >
+              <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div className="space-y-3 max-w-2xl">
+                  <span className="inline-block px-2.5 py-1 rounded-sm border border-white/25 bg-accent text-white font-mono text-xs font-bold uppercase tracking-widest">
+                    Let&apos;s Collaborate
+                  </span>
+                  <h2
+                    id="cta-heading"
+                    className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white"
+                  >
+                    Need a Full-Stack, LAMPP, Cloud, or AI Automation partner?
+                  </h2>
+                  <p className="text-base text-slate-300 leading-relaxed">
+                    Whether you are modernizing a MySQL-backed ERP, integrating practical AI
+                    workflows into your existing product, or hardening cloud deployments, I&apos;d
+                    love to discuss your architecture.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 h-12 px-6 rounded-md bg-accent text-white border-2 border-white/20 hover:bg-white hover:text-slate-950 text-sm font-bold shadow-[3px_3px_0_0_#000000] transition-colors group"
+                  >
+                    <span>Start a Project</span>
+                    <BiRightArrowAlt
+                      className="text-lg transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex items-center gap-2 h-12 px-5 rounded-md bg-white/10 text-white border-2 border-white/25 hover:bg-white/20 text-sm font-mono font-semibold transition-colors"
+                  >
+                    <span>{profile.email}</span>
+                  </a>
+                </div>
               </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 h-12 px-6 rounded-md btn-primary text-sm font-bold group"
-                >
-                  <span>Start a Project</span>
-                  <BiRightArrowAlt
-                    className="text-lg transition-transform duration-150 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 h-12 px-5 rounded-md btn-secondary text-sm font-mono font-semibold"
-                >
-                  <span>{profile.email}</span>
-                </a>
-              </div>
-            </div>
-          </section>
-        </Reveal>
+            </section>
+          </Reveal>
+        </div>
       </div>
     </main>
   );

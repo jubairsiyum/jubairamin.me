@@ -16,6 +16,7 @@ import {
   getProjects,
 } from "@/lib/content";
 import { DOMAIN_META } from "@/content/profile";
+import { DOMAIN_STYLES } from "@/content/domain-styles";
 import { Reveal, StaggerGroup, StaggerItem } from "@/app/animation/MotionPrimitives";
 import MarkdownRenderer from "@/app/components/shared/MarkdownRenderer";
 
@@ -67,6 +68,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   }
 
   const domain = DOMAIN_META[project.category];
+  const theme = DOMAIN_STYLES[project.category];
   const { prev, next } = getAdjacentProjects(project.slug);
   const host = getDisplayHost(project.liveUrl || project.repoUrl);
 
@@ -93,7 +95,9 @@ export default async function ProjectDetailPage({ params }: Props) {
             <span>Back to all projects</span>
           </Link>
 
-          <span className="inline-flex items-center px-2.5 py-1 rounded-sm border-2 border-outline bg-accent-soft text-accent font-mono text-xs font-bold uppercase tracking-wider">
+          <span
+            className={`inline-flex items-center px-2.5 py-1 rounded-sm border-2 border-outline font-mono text-xs font-bold uppercase tracking-wider ${theme.badge}`}
+          >
             {domain.label}
           </span>
         </div>
@@ -113,6 +117,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                       width={144}
                       height={40}
                       className="h-8 w-auto max-w-[144px] object-contain"
+                      unoptimized={project.logo.endsWith(".svg")}
                     />
                   </div>
                 ) : (
@@ -123,6 +128,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                       width={44}
                       height={44}
                       className="h-full w-full object-contain"
+                      unoptimized={project.logo.endsWith(".svg")}
                     />
                   </div>
                 )
@@ -216,9 +222,9 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="card-surface rounded-lg overflow-hidden">
             <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b-2 border-outline bg-subtle">
               <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full border border-outline bg-accent" />
-                <span className="h-2.5 w-2.5 rounded-full border border-outline bg-surface" />
-                <span className="h-2.5 w-2.5 rounded-full border border-outline bg-surface" />
+                <span className="h-2.5 w-2.5 rounded-full border border-outline bg-rose-500" />
+                <span className="h-2.5 w-2.5 rounded-full border border-outline bg-amber-400" />
+                <span className="h-2.5 w-2.5 rounded-full border border-outline bg-emerald-500" />
               </div>
               <span className="font-mono text-xs text-ink-secondary">{host}</span>
             </div>
@@ -241,7 +247,9 @@ export default async function ProjectDetailPage({ params }: Props) {
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-3 gap-4" staggerDelay={0.06}>
           {project.metrics.map((metric) => (
             <StaggerItem key={metric}>
-              <div className="rounded-md border-2 border-outline bg-accent-soft px-4 py-3.5 text-sm font-bold text-ink shadow-[3px_3px_0_0_var(--shadow-accent)]">
+              <div
+                className={`rounded-md border-2 border-outline px-4 py-3.5 text-sm font-bold shadow-[3px_3px_0_0_var(--shadow-hard)] ${theme.metricBox}`}
+              >
                 {metric}
               </div>
             </StaggerItem>

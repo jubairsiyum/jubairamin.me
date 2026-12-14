@@ -7,7 +7,7 @@ export const experiences: Experience[] = [
     role: "Tech Lead",
     type: "work",
     url: "https://endowcorporation.com/",
-    logo: "/images/jobs/endow-corporation.png",
+    logo: "/images/jobs/endow-corporation-official.png",
     location: "Dhaka, Bangladesh & Seoul, South Korea",
     startDate: "2024-01-01",
     endDate: null,

@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   // =========================================================================
-  // FEATURED FLAGSHIP PROJECTS (EXACTLY 3: e-Family Court, Endow Connect, Holistic Care)
+  // FEATURED FLAGSHIP PROJECTS (3: e-Family Court, Endow Connect, Holistic Care)
   // =========================================================================
   {
     slug: "e-family-court-bangladesh",
@@ -18,6 +18,9 @@ export const projects: Project[] = [
     client: "Supreme Court of Bangladesh / Law & Justice Division",
     region: "Bangladesh (National)",
     liveUrl: "https://efamilycourt.judiciary.gov.bd/",
+    logo: "/images/projects/efamilycourt-logo.png",
+    coverImage: "/images/projects/efamilycourt-cover.png",
+    coverFit: "top",
     stack: ["PHP", "Laravel", "MySQL", "JavaScript", "REST API", "OTP Auth", "QR Verification"],
     metrics: [
       "National e-Judiciary Portal",
@@ -51,7 +54,10 @@ export const projects: Project[] = [
     client: "Endow Corporation (Tech & Education)",
     region: "Dhaka & Seoul",
     liveUrl: "https://www.endowtech.net",
-    logo: "/images/jobs/endow-corporation.png",
+    logo: "/images/jobs/endow-tech-logo-light.svg",
+    logoWide: true,
+    coverImage: "/images/projects/endow-connect-cover.png",
+    coverFit: "top",
     stack: ["Laravel", "Vue.js", "Alpine.js", "MySQL", "Blade", "RBAC", "REST API"],
     metrics: [
       "3.2x Faster Intake Processing",
@@ -124,7 +130,10 @@ export const projects: Project[] = [
     client: "Endow Corporation (Endow Tech)",
     region: "Global SaaS",
     liveUrl: "https://www.endowtech.net",
-    logo: "/images/jobs/endow-corporation.png",
+    logo: "/images/jobs/endow-tech-logo-light.svg",
+    logoWide: true,
+    coverImage: "/images/projects/endow-desk-cover.png",
+    coverFit: "top",
     stack: ["Next.js", "Laravel", "MySQL", "AI Triage", "LLM APIs", "Webhooks", "Live Chat"],
     metrics: [
       "100% SLA Compliance Rate",
@@ -186,7 +195,10 @@ export const projects: Project[] = [
     client: "Endow Corporation (Endow Tech)",
     region: "Bangladesh & International",
     liveUrl: "https://www.endowtech.net",
-    logo: "/images/jobs/endow-corporation.png",
+    logo: "/images/jobs/endow-tech-logo-light.svg",
+    logoWide: true,
+    coverImage: "/images/projects/jurendow-cover.jpg",
+    coverFit: "center",
     stack: ["Laravel", "PHP", "MySQL", "Vue.js", "Tailwind CSS", "RBAC", "Document Vault"],
     metrics: [
       "End-to-End Case Lifecycle",
@@ -215,7 +227,10 @@ export const projects: Project[] = [
     client: "Endow Tech / Dealership & Retail Networks",
     region: "Bangladesh",
     liveUrl: "https://www.endowtech.net",
-    logo: "/images/jobs/endow-corporation.png",
+    logo: "/images/jobs/endow-tech-logo-light.svg",
+    logoWide: true,
+    coverImage: "/images/projects/distribution-erp-cover.png",
+    coverFit: "center",
     stack: ["Laravel", "PHP", "MySQL", "Blade", "Alpine.js", "POS Integration", "Inventory Ledger"],
     metrics: [
       "Multi-Warehouse Valuation",
@@ -246,7 +261,10 @@ export const projects: Project[] = [
     client: "Endow Corporation (Endow Tech)",
     region: "South & Southeast Asia",
     liveUrl: "https://www.endowtech.net",
-    logo: "/images/jobs/endow-corporation.png",
+    logo: "/images/jobs/endow-tech-logo-light.svg",
+    logoWide: true,
+    coverImage: "/images/projects/zendos-cover.png",
+    coverFit: "top",
     stack: ["Laravel", "PHP", "MySQL", "Vue.js", "REST API", "RBAC"],
     metrics: [
       "10+ Integrated Hotel Modules",
@@ -272,7 +290,10 @@ export const projects: Project[] = [
     client: "Endow Tech / Hospitality Operations",
     region: "Seoul & Dhaka",
     liveUrl: "https://www.endowtech.net",
-    logo: "/images/jobs/endow-corporation.png",
+    logo: "/images/jobs/endow-tech-logo-light.svg",
+    logoWide: true,
+    coverImage: "/images/projects/endow-cuisine-cover.png",
+    coverFit: "top",
     stack: ["Laravel", "PHP", "MySQL", "Alpine.js", "Financial Reporting", "Multi-Currency"],
     metrics: [
       "Daily Shift & P/L Reconciliation",
@@ -298,6 +319,9 @@ export const projects: Project[] = [
     client: "UPGroup Asia Holdings Pte. Ltd.",
     region: "Singapore & Southeast Asia",
     liveUrl: "https://www.upgroup.asia/",
+    logo: "/images/projects/upgroup-logo.png",
+    coverImage: "/images/projects/upgroup-cover.png",
+    coverFit: "top",
     stack: ["Web Engineering", "Responsive UI", "Performance Optimization", "SEO", "CMS"],
     metrics: [
       "Regional SEA Market Presence",
@@ -322,6 +346,10 @@ export const projects: Project[] = [
     client: "Quantumbytes Malaysia",
     region: "Kuala Lumpur, Malaysia",
     liveUrl: "https://quantumbytes.my/",
+    logo: "/images/projects/quantumbytes-logo.png",
+    logoWide: true,
+    coverImage: "/images/projects/quantumbytes-cover.png",
+    coverFit: "top",
     stack: ["WordPress", "WooCommerce", "PHP", "MySQL", "Elementor", "SEO"],
     highlights: [
       "Built a responsive catalog and service storefront for refurbished laptops, custom PC sets, IT accessories, and hardware repair bookings.",
@@ -342,6 +370,9 @@ export const projects: Project[] = [
     client: "Farhan Logistics International Ltd.",
     region: "Dhaka, Bangladesh (Global Freight)",
     liveUrl: "https://farhancargobd.com/",
+    logo: "/images/projects/farhancargo-icon.png",
+    coverImage: "/images/projects/farhancargo-cover.png",
+    coverFit: "top",
     stack: ["PHP", "WordPress", "MySQL", "Responsive UI", "Email & DNS", "SEO"],
     highlights: [
       "Structured multi-modal freight service pages covering air cargo, ocean FCL/LCL shipping, customs brokerage, and warehousing for RMG, textiles, electronics, and FMCG exporters.",

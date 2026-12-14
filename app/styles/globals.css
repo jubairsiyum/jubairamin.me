@@ -4,59 +4,76 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   SERIOUS ARCHITECTURAL BOLD-OUTLINE PORTFOLIO SYSTEM
-   Inspired by lwhh.org structural boldness — engineered for an executive
-   personal portfolio. Crisp 2px ink outlines, disciplined offset shadows,
-   executive crimson accent matching studio portrait.
+   SERIOUS ARCHITECTURAL BOLD-OUTLINE + EYE-SOOTHING COLORFUL BANDS
+   Inspired by lwhh.org structural boldness — elevated with calm, harmonious
+   editorial section tints and executive domain color coding.
    ========================================================================== */
 
 :root {
-  --bg-canvas: #f7f7f5;
+  --bg-canvas: #faf8f5;
   --bg-surface: #ffffff;
-  --bg-subtle: #eeeeea;
+  --bg-subtle: #f1efe9;
   --bg-elevated: #ffffff;
 
-  --border-outline: #0c0c0e;
-  --border-subtle: #d4d4d8;
-  --border-strong: #0c0c0e;
+  /* Eye-soothing colorful section bands (Light) */
+  --band-hero: #faf5ec;
+  --band-sage: #eaf5ef;
+  --band-sky: #eaf1fb;
+  --band-sand: #fbf1e6;
+  --band-lavender: #f1ecfa;
+  --band-header-from: #edf2fc;
+  --band-header-to: #fbf3ea;
 
-  --text-primary: #09090b;
-  --text-secondary: #3f3f46;
-  --text-muted: #63636b;
+  --border-outline: #0f172a;
+  --border-subtle: #cbd5e1;
+  --border-strong: #0f172a;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #5b677a;
 
   --accent: #c81e2b;
   --accent-hover: #a51621;
-  --accent-soft: #fdf2f3;
+  --accent-soft: #fdecef;
   --accent-border: #c81e2b;
 
-  --shadow-hard: #0c0c0e;
+  --shadow-hard: #0f172a;
   --shadow-accent: #c81e2b;
 
-  --grid-line: rgba(12, 12, 14, 0.065);
+  --grid-line: rgba(15, 23, 42, 0.06);
   color-scheme: light;
 }
 
 .dark {
-  --bg-canvas: #0b0b0e;
-  --bg-surface: #131318;
-  --bg-subtle: #1c1c24;
-  --bg-elevated: #1e1e26;
+  --bg-canvas: #0b0d13;
+  --bg-surface: #131620;
+  --bg-subtle: #1b202e;
+  --bg-elevated: #1e2433;
 
-  --border-outline: #3f3f4c;
-  --border-subtle: #272731;
-  --border-strong: #e4e4e7;
+  /* Eye-soothing deep architectural tints (Dark) */
+  --band-hero: #0e1018;
+  --band-sage: #0c1716;
+  --band-sky: #0d1321;
+  --band-sand: #18130f;
+  --band-lavender: #141020;
+  --band-header-from: #0f1525;
+  --band-header-to: #17121b;
 
-  --text-primary: #fafafa;
-  --text-secondary: #b4b4be;
-  --text-muted: #848491;
+  --border-outline: #384156;
+  --border-subtle: #252c3d;
+  --border-strong: #e2e8f0;
 
-  --accent: #e12d39;
-  --accent-hover: #f43f5e;
-  --accent-soft: rgba(225, 45, 57, 0.14);
-  --accent-border: #e12d39;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 
-  --shadow-hard: #000000;
-  --shadow-accent: #e12d39;
+  --accent: #ef3b4a;
+  --accent-hover: #f87171;
+  --accent-soft: rgba(239, 59, 74, 0.16);
+  --accent-border: #ef3b4a;
+
+  --shadow-hard: #020408;
+  --shadow-accent: #ef3b4a;
 
   --grid-line: rgba(255, 255, 255, 0.045);
   color-scheme: dark;
@@ -121,6 +138,48 @@ h1, h2, h3, h4, h5, h6 {
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 36px 36px;
+}
+
+/* ==========================================================================
+   COLORFUL EYE-SOOTHING SECTION BANDS
+   ========================================================================== */
+
+.band-hero {
+  background-color: var(--band-hero);
+  background-image:
+    radial-gradient(circle at 82% 24%, rgba(200, 30, 43, 0.08), transparent 44%),
+    radial-gradient(circle at 14% 78%, rgba(79, 70, 229, 0.07), transparent 42%);
+}
+
+.dark .band-hero {
+  background-image:
+    radial-gradient(circle at 82% 24%, rgba(239, 59, 74, 0.14), transparent 44%),
+    radial-gradient(circle at 14% 78%, rgba(99, 102, 241, 0.13), transparent 42%);
+}
+
+.band-sage {
+  background-color: var(--band-sage);
+}
+
+.band-sky {
+  background-color: var(--band-sky);
+}
+
+.band-sand {
+  background-color: var(--band-sand);
+}
+
+.band-lavender {
+  background-color: var(--band-lavender);
+}
+
+.band-header {
+  background: linear-gradient(135deg, var(--band-header-from) 0%, var(--band-header-to) 100%);
+}
+
+.band-midnight {
+  background: linear-gradient(135deg, #0f172a 0%, #1b2238 55%, #231727 100%);
+  color: #f8fafc;
 }
 
 /* ==========================================================================
@@ -202,11 +261,6 @@ h1, h2, h3, h4, h5, h6 {
 .btn-secondary:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 0 var(--shadow-hard);
-}
-
-.badge-bold {
-  border: 1.5px solid var(--border-outline);
-  box-shadow: 2px 2px 0 0 var(--shadow-hard);
 }
 
 pre,
