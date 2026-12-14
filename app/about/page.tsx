@@ -1,219 +1,180 @@
 import Image from "next/image";
-import { Metadata } from "next";
-import { profileQuery } from "@/lib/sanity.query";
-import type { ProfileType } from "@/types";
-import { PortableText } from "@portabletext/react";
-import { BiEnvelope, BiSolidDownload } from "react-icons/bi";
-import { CustomPortableText } from "../components/shared/CustomPortableText";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { BiEnvelope, BiMap, BiBriefcase, BiAward, BiBookOpen } from "react-icons/bi";
+import { getProfile } from "@/lib/content";
+import PageHeading from "../components/shared/PageHeading";
+import ResumeButton from "../components/shared/ResumeButton";
+import Social from "../components/shared/Social";
 import TechStack from "../components/pages/TechStack";
-import { FadeIn } from "../animation/FadeIn";
-import { ScaleIn } from "../animation/ScaleIn";
-import { sanityFetch } from "@/lib/sanity.client";
-import ResumeButton from "@/app/components/shared/ResumeButton";
+import Job from "../components/pages/Job";
 
 export const metadata: Metadata = {
-  title: "About | Jubair Amin",
-  metadataBase: new URL("https://jubairamin.me/about"),
+  title: "About",
   description:
-    "Learn more about my skills, experience and technical background",
-  openGraph: {
-    title: "About | Jubair Amin",
-    url: "https://jubairamin.me/about",
-    description:
-      "Learn more about my skills, experience and technical background",
-    images:
-      "https://res.cloudinary.com/jubairamin/image/upload/v1763562854/Jubair_amin_xggdyo.png",
-  },
+    "About Jubair Amin Siyum — Tech Lead at Endow Corporation (Tech, Education & Travel) specializing in Full-Stack Engineering, LAMPP & MySQL systems, Cloud DevOps, and AI Automation Integrations.",
 };
 
-const FOCUS_PILLS = [
-  { label: "API Development", bg: "bg-surface-cream" },
-  { label: "Database Design", bg: "bg-surface-sky" },
-  { label: "System Architecture", bg: "bg-surface-mint" },
-  { label: "Microservices", bg: "bg-surface-lavender" },
-];
-
-export default async function About() {
-  const profile: ProfileType = await sanityFetch({
-    query: profileQuery,
-    tags: ["profile"],
-  });
+export default function AboutPage() {
+  const profile = getProfile();
 
   return (
-    <main className="flex-1 bg-surface">
-      {/* Top Bio Band */}
-      <section className="py-16 sm:py-24 border-b-8 border-ink bg-surface relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-brutal-grid pointer-events-none opacity-60"
+    <main className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-20">
+      <div>
+        <PageHeading
+          eyebrow="About"
+          title={`Hi, I'm ${profile.fullName}.`}
+          description={profile.headline}
         />
 
-        <div
-          key={profile?._id}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
-        >
-          <div className="grid lg:grid-cols-12 grid-cols-1 gap-10 lg:gap-12 items-start">
-            {/* Bio Content */}
-            <div className="order-2 lg:order-1 lg:col-span-7 space-y-8">
-              <FadeIn>
-                <div className="flex flex-wrap items-center gap-3 mb-6">
-                  <span className="inline-flex items-center gap-2 bg-[#1a1a1a] text-white px-4 py-1.5 text-xs font-display font-black uppercase tracking-widest border-b-4 border-brand -rotate-1">
-                    <span
-                      aria-hidden="true"
-                      className="h-2 w-2 rounded-full bg-green-400 animate-pulse"
-                    />
-                    Available for Work
-                  </span>
-                  <span className="inline-flex items-center px-3.5 py-1.5 bg-surface-cream text-ink border-2 border-ink shadow-brutal-xs font-mono text-xs font-bold uppercase">
-                    Backend Developer
-                  </span>
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Narrative Bio */}
+          <div className="lg:col-span-7 space-y-5 text-base text-ink-secondary leading-[1.8]">
+            {profile.fullBio.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
 
-                <h1 className="font-display font-black uppercase tracking-tighter text-4xl sm:text-6xl lg:text-7xl leading-[0.9] text-ink">
-                  {profile?.fullName ?? "Jubair Amin"}
-                  <span className="text-brand">.</span>
-                </h1>
-
-                <div className="flex items-center gap-3 mt-5 mb-8" aria-hidden="true">
-                  <div className="h-2 bg-ink w-20" />
-                  <div className="h-2 bg-brand w-8" />
-                </div>
-
-                {/* Developer spec card */}
-                <div className="p-6 bg-surface-cream border-4 border-ink shadow-brutal font-mono text-sm sm:text-base">
-                  <p className="text-ink leading-relaxed">
-                    <span className="text-muted">const</span>{" "}
-                    <span className="text-brand font-bold">developer</span> ={" "}
-                    {"{"}
-                    <br />
-                    <span className="ml-5 text-muted">name:</span>{" "}
-                    <span className="font-bold">
-                      &ldquo;{profile?.fullName ?? "Jubair Amin"}&rdquo;
-                    </span>
-                    ,
-                    <br />
-                    <span className="ml-5 text-muted">location:</span>{" "}
-                    <span className="font-bold">
-                      &ldquo;{profile?.location ?? "Bangladesh"}&rdquo;
-                    </span>
-                    ,
-                    <br />
-                    <span className="ml-5 text-muted">focus:</span>{" "}
-                    <span className="font-bold">
-                      &ldquo;APIs, Databases &amp; CMS Platforms&rdquo;
-                    </span>
-                    <br />
-                    {"}"};
-                  </p>
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={0.1}>
-                <div className="max-w-none">
-                  {profile?.fullBio ? (
-                    <PortableText
-                      value={profile.fullBio}
-                      components={CustomPortableText}
-                    />
-                  ) : (
-                    <p className="text-muted font-medium text-lg">
-                      Bio details coming soon.
-                    </p>
-                  )}
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={0.15}>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  {FOCUS_PILLS.map((pill) => (
-                    <span
-                      key={pill.label}
-                      className={`${pill.bg} text-ink border-4 border-ink px-4 py-2 font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-brutal-xs`}
-                    >
-                      {pill.label}
-                    </span>
-                  ))}
-                </div>
-              </FadeIn>
+            <div className="pt-4">
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-ink-muted mb-3">
+                Connect across the web
+              </p>
+              <Social type="social" />
             </div>
+          </div>
 
-            {/* Profile Card & CTAs */}
-            <aside className="order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-28">
-              <ScaleIn delay={0.1}>
-                <div className="card-brutal overflow-hidden">
-                  <div className="bg-ink text-surface px-4 py-3 flex items-center justify-between border-b-4 border-ink">
-                    <span className="font-mono text-xs font-bold uppercase tracking-widest">
-                      ~/profile.jpg
-                    </span>
-                    <span className="bg-brand text-white font-display font-black text-[10px] uppercase tracking-widest px-2 py-0.5">
-                      Online
+          {/* Native 3:4 Studio Portrait & Quick Info Sidebar */}
+          <aside className="lg:col-span-5">
+            <div className="card-surface rounded-lg overflow-hidden">
+              <div className="relative aspect-[3/4] w-full bg-[#18181c] border-b-2 border-outline overflow-hidden">
+                <Image
+                  src={profile.profileImage.src}
+                  alt={profile.profileImage.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  className="object-cover object-[50%_15%]"
+                  priority
+                />
+              </div>
+
+              <div className="p-5 space-y-5">
+                <div className="space-y-2.5 text-sm">
+                  <div className="flex items-start gap-2.5 text-ink-secondary">
+                    <BiBriefcase className="text-base text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>
+                      <strong className="font-semibold text-ink">{profile.role}</strong> at{" "}
+                      <a
+                        href={profile.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-ink font-semibold underline decoration-accent/50 hover:text-accent transition-colors"
+                      >
+                        {profile.company}
+                      </a>
                     </span>
                   </div>
-
-                  <div className="p-4 bg-surface-cream">
-                    {profile?.profileImage?.image ? (
-                      <Image
-                        className="object-cover w-full aspect-square border-4 border-ink"
-                        src={profile.profileImage.image}
-                        width={600}
-                        height={600}
-                        quality={95}
-                        alt={profile.profileImage.alt || profile.fullName}
-                        placeholder={profile.profileImage.lqip ? "blur" : "empty"}
-                        blurDataURL={profile.profileImage.lqip}
-                        priority
-                      />
-                    ) : (
-                      <div className="aspect-square w-full bg-surface-warm border-4 border-ink" />
-                    )}
+                  <div className="flex items-center gap-2.5 text-ink-secondary">
+                    <BiMap className="text-base text-accent shrink-0" aria-hidden="true" />
+                    <span>
+                      {profile.location} ({profile.timezone})
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2.5 text-ink-secondary">
+                    <BiEnvelope className="text-base text-accent shrink-0" aria-hidden="true" />
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="text-ink font-mono font-semibold hover:text-accent transition-colors"
+                    >
+                      {profile.email}
+                    </a>
                   </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="mt-6 space-y-4">
-                  <ResumeButton resumeURL={profile?.resumeURL} />
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <a
-                      href={
-                        profile?.resumeURL
-                          ? `${profile.resumeURL}?dl=${encodeURIComponent(
-                              `${profile.fullName || "Jubair-Amin"}-resume.pdf`
-                            )}`
-                          : "/resume.pdf"
-                      }
-                      className="btn-brutal-surface flex-col gap-1.5 px-4 py-4 text-xs"
-                    >
-                      <BiSolidDownload className="text-2xl" aria-hidden="true" />
-                      <span>Download CV</span>
-                    </a>
-
-                    <a
-                      href={`mailto:${profile?.email ?? "contact@jubairamin.me"}`}
-                      className="btn-brutal-surface flex-col gap-1.5 px-4 py-4 text-xs"
-                    >
-                      <BiEnvelope className="text-2xl" aria-hidden="true" />
-                      <span>Email Me</span>
-                    </a>
-                  </div>
-
-                  <div className="p-4 bg-surface-warm border-4 border-ink shadow-brutal-xs text-center">
-                    <p className="font-display font-black text-[10px] uppercase tracking-widest text-brand mb-1">
-                      Direct Email
-                    </p>
-                    <p className="text-sm font-mono font-bold text-ink break-all">
-                      {profile?.email ?? "contact@jubairamin.me"}
-                    </p>
-                  </div>
+                <div className="pt-4 border-t-2 border-line space-y-3">
+                  <ResumeButton resumeURL={profile.resumeUrl} />
+                  <Link
+                    href="/contact"
+                    className="w-full inline-flex items-center justify-center h-11 px-4 rounded-md btn-secondary text-sm font-semibold"
+                  >
+                    Schedule a Conversation
+                  </Link>
                 </div>
-              </ScaleIn>
-            </aside>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      {/* Technical Stack Matrix */}
+      <TechStack />
+
+      {/* Complete Work & Community Leadership Timeline */}
+      <Job includeLeadership={true} />
+
+      {/* Education & Certifications */}
+      <section aria-labelledby="credentials-heading" className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="card-surface rounded-lg p-6 space-y-5">
+          <div className="flex items-center gap-2.5 pb-3 border-b-2 border-outline">
+            <BiBookOpen className="text-xl text-accent" aria-hidden="true" />
+            <h2 id="credentials-heading" className="font-display text-xl font-extrabold text-ink">
+              Education
+            </h2>
+          </div>
+
+          <div className="space-y-5">
+            {profile.education.map((edu) => (
+              <div
+                key={edu.degree}
+                className="pb-5 last:pb-0 border-b last:border-b-0 border-line space-y-1"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-display text-base font-bold text-ink">
+                    {edu.degree}
+                  </h3>
+                  <span className="font-mono text-xs font-semibold text-ink-muted shrink-0 tabular-nums">
+                    {edu.period}
+                  </span>
+                </div>
+                <p className="text-sm font-semibold text-ink-secondary">
+                  {edu.institution} • {edu.location}
+                </p>
+                <p className="text-sm text-ink-muted leading-relaxed pt-1">
+                  {edu.details}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="card-surface rounded-lg p-6 space-y-5">
+          <div className="flex items-center gap-2.5 pb-3 border-b-2 border-outline">
+            <BiAward className="text-xl text-accent" aria-hidden="true" />
+            <h2 className="font-display text-xl font-extrabold text-ink">
+              Certifications
+            </h2>
+          </div>
+
+          <div className="space-y-5">
+            {profile.certifications.map((cert) => (
+              <div
+                key={cert.title}
+                className="pb-5 last:pb-0 border-b last:border-b-0 border-line space-y-1"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-display text-base font-bold text-ink">
+                    {cert.title}
+                  </h3>
+                  <span className="px-2 py-0.5 rounded-sm bg-subtle border border-outline font-mono text-[11px] font-semibold text-ink shrink-0">
+                    {cert.issuer}
+                  </span>
+                </div>
+                <p className="text-sm text-ink-muted leading-relaxed pt-1">
+                  {cert.details}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-
-      {/* Tech Stack Band */}
-      <TechStack />
     </main>
   );
 }

@@ -21,37 +21,65 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
 });
 
-const options = {
-  title: "Jubair Amin | Software Developer",
+const siteMeta = {
+  title: "Jubair Amin Siyum — Full-Stack, LAMPP, Cloud & AI Automation Engineer",
   description:
-    "Jubair Amin is a Backend-Focused Software Developer and Technical Writer building scalable APIs, databases, and web platforms.",
+    "Tech Lead at Endow Corporation (Tech, Education & Travel) specializing in Full-Stack engineering, LAMPP & Laravel systems, MySQL optimization, cloud infrastructure, and practical AI automation integrations.",
   url: "https://jubairamin.me",
-  ogImage:
-    "https://res.cloudinary.com/jubairamin/image/upload/v1763562854/Jubair_amin_xggdyo.png",
+  ogImage: "/images/profile/jubair-amin.jpg",
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E60000" },
-    { media: "(prefers-color-scheme: dark)", color: "#111114" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F7F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0B0E" },
   ],
 };
 
 export const metadata: Metadata = {
-  title: options.title,
-  metadataBase: new URL(options.url),
-  description: options.description,
+  title: {
+    default: siteMeta.title,
+    template: "%s — Jubair Amin Siyum",
+  },
+  metadataBase: new URL(siteMeta.url),
+  description: siteMeta.description,
+  keywords: [
+    "Jubair Amin Siyum",
+    "Full-Stack Engineer",
+    "Tech Lead",
+    "LAMPP Stack",
+    "Laravel",
+    "MySQL",
+    "AI Automation Integrations",
+    "Cloud DevOps",
+    "Next.js",
+    "Endow Corporation",
+    "Endow Tech",
+  ],
   openGraph: {
-    title: options.title,
-    url: options.url,
+    title: siteMeta.title,
+    url: siteMeta.url,
     siteName: "jubairamin.me",
-    locale: "en-US",
+    locale: "en_US",
     type: "website",
-    description: options.description,
-    images: options.ogImage,
+    description: siteMeta.description,
+    images: [
+      {
+        url: siteMeta.ogImage,
+        width: 864,
+        height: 1152,
+        alt: "Jubair Amin Siyum",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteMeta.title,
+    description: siteMeta.description,
+    creator: "@jubair_siyum",
   },
   alternates: {
-    canonical: options.url,
+    canonical: siteMeta.url,
   },
   other: {
     "google-site-verification": "IzcWMgn5Qjf-LCtA337KTGjivsf9bmod_1pZ-jxYQh8",
@@ -69,12 +97,12 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${bricolage.variable} ${spaceGrotesk.variable} ${gitlabmono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-surface text-ink font-sans antialiased selection:bg-brand selection:text-white">
+      <body className="min-h-screen flex flex-col bg-canvas text-ink font-sans antialiased selection:bg-accent selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-6 focus:py-3 focus:bg-brand focus:text-white focus:font-display focus:font-black focus:uppercase focus:tracking-widest focus:border-4 focus:border-ink focus:shadow-brutal-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-accent focus:text-white focus:border-2 focus:border-outline focus:text-sm focus:font-semibold"
         >
-          Skip to Content
+          Skip to main content
         </a>
         <Providers>
           <Navbar />

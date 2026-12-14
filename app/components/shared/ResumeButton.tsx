@@ -1,26 +1,37 @@
 "use client";
 
 import { useState } from "react";
-import { BiFile } from "react-icons/bi";
+import { BiSolidDownload, BiFile } from "react-icons/bi";
 import ResumeModal from "./ResumeModal";
 
 interface ResumeButtonProps {
   resumeURL?: string;
 }
 
-export default function ResumeButton({ resumeURL }: ResumeButtonProps) {
+export default function ResumeButton({ resumeURL = "/resume.pdf" }: ResumeButtonProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setIsModalOpen(true)}
-        className="btn-brutal-primary w-full px-6 py-4 text-sm cursor-pointer"
-      >
-        <BiFile className="w-5 h-5" aria-hidden="true" />
-        <span>View Resume</span>
-      </button>
+      <div className="flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          className="flex-1 inline-flex items-center justify-center gap-2 h-11 px-4 rounded-md btn-primary text-sm font-semibold cursor-pointer"
+        >
+          <BiFile className="text-base" aria-hidden="true" />
+          <span>Preview Resume</span>
+        </button>
+        <a
+          href={resumeURL}
+          download="Jubair-Amin-Siyum-Resume.pdf"
+          className="h-11 w-11 rounded-md btn-secondary inline-flex items-center justify-center"
+          title="Download Resume PDF"
+          aria-label="Download Resume PDF"
+        >
+          <BiSolidDownload className="text-lg" aria-hidden="true" />
+        </a>
+      </div>
 
       <ResumeModal
         isOpen={isModalOpen}

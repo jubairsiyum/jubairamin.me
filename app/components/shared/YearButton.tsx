@@ -1,4 +1,4 @@
-import { MouseEventHandler } from "react";
+import type { MouseEventHandler } from "react";
 
 export default function YearButton({
   year,
@@ -9,19 +9,18 @@ export default function YearButton({
   currentYear: number | undefined;
   onClick?: MouseEventHandler<HTMLButtonElement>;
 }) {
-  const isSelected = year === currentYear;
-
+  const active = year === currentYear;
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-pressed={isSelected}
-      className={`text-center px-3 py-1.5 border-2 border-ink text-xs font-display font-black uppercase tracking-wider tabular-nums transition-[transform,background-color,color] duration-150 cursor-pointer ${
-        isSelected
-          ? "bg-brand text-white shadow-brutal-xs -translate-y-0.5"
-          : "bg-surface text-ink hover:bg-ink hover:text-surface"
+      aria-pressed={active}
+      className={`px-3 py-1.5 rounded-sm text-xs font-mono font-semibold tabular-nums transition-colors cursor-pointer border-2 ${
+        active
+          ? "bg-ink text-canvas border-outline shadow-[2px_2px_0_0_var(--shadow-accent)]"
+          : "bg-surface text-ink border-outline hover:bg-subtle"
       }`}
-      title={`View graph for ${year}`}
+      title={`View contributions for ${year}`}
     >
       {year}
     </button>

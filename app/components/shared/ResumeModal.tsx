@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { BiX } from "react-icons/bi";
+import { BiX, BiSolidDownload } from "react-icons/bi";
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -12,32 +12,22 @@ interface ResumeModalProps {
 export default function ResumeModal({
   isOpen,
   onClose,
-  resumeURL,
+  resumeURL = "/resume.pdf",
 }: ResumeModalProps) {
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-
+    document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return;
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
-
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscape);
-    }
-
-    return () => {
-      document.removeEventListener("keydown", handleEscape);
-    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -47,54 +37,55 @@ export default function ResumeModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-modal-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 overscroll-contain"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-xs p-4 overscroll-contain"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-6xl h-[92vh] bg-surface border-8 border-ink shadow-brutal-xl flex flex-col overflow-hidden"
+        className="relative w-full max-w-5xl h-[90vh] rounded-lg bg-surface border-2 border-outline shadow-[8px_8px_0_0_var(--shadow-hard)] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 bg-surface-cream border-b-4 border-ink shrink-0">
-          <div className="flex items-center gap-3">
-            <span className="inline-block bg-brand text-white font-display font-black text-xs uppercase tracking-widest px-2.5 py-1 border-2 border-ink">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b-2 border-outline bg-subtle shrink-0">
+          <div className="flex items-center gap-2.5">
+            <span className="px-2 py-0.5 rounded-sm border border-outline bg-accent text-white font-mono text-xs font-bold">
               PDF
             </span>
             <h2
               id="resume-modal-title"
-              className="text-sm sm:text-base font-display font-black uppercase tracking-wider text-ink"
+              className="font-display text-sm sm:text-base font-extrabold text-ink"
             >
-              Jubair Amin — Resume
+              Jubair Amin Siyum — Resume
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-10 h-10 flex items-center justify-center border-4 border-ink bg-surface text-ink hover:bg-brand hover:text-white shadow-brutal-xs transition-colors duration-150 cursor-pointer"
-            aria-label="Close resume viewer"
-            title="Close (Esc)"
-          >
-            <BiX className="text-2xl" aria-hidden="true" />
-          </button>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={resumeURL}
+              download="Jubair-Amin-Siyum-Resume.pdf"
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm border-2 border-outline bg-surface text-xs font-bold text-ink hover:bg-ink hover:text-canvas transition-colors"
+            >
+              <BiSolidDownload className="text-sm" aria-hidden="true" />
+              <span className="hidden sm:inline">Download</span>
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              className="h-8 w-8 rounded-sm border-2 border-outline bg-surface text-ink hover:bg-accent hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Close resume viewer"
+              title="Close (Esc)"
+            >
+              <BiX className="text-xl" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        {/* PDF Content */}
-        <div className="flex-1 overflow-auto bg-surface-warm p-3 sm:p-4 overscroll-contain">
-          <div className="w-full h-full min-h-[540px] bg-white border-4 border-ink">
-            {resumeURL ? (
-              <iframe
-                src={`${resumeURL}#view=FitH&toolbar=0&navpanes=0`}
-                className="w-full h-full border-0"
-                title="Resume PDF Viewer"
-                style={{ minHeight: "540px" }}
-              />
-            ) : (
-              <div className="flex items-center justify-center h-full p-8">
-                <p className="text-muted font-mono text-sm">
-                  No resume URL available right now.
-                </p>
-              </div>
-            )}
+        <div className="flex-1 bg-canvas p-3 sm:p-4 overflow-auto overscroll-contain">
+          <div className="w-full h-full min-h-[520px] rounded-sm overflow-hidden border-2 border-outline bg-white">
+            <iframe
+              src={`${resumeURL}#view=FitH&toolbar=0&navpanes=0`}
+              className="w-full h-full border-0"
+              title="Resume PDF Viewer"
+              style={{ minHeight: "520px" }}
+            />
           </div>
         </div>
       </div>

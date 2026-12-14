@@ -8,31 +8,29 @@ export default function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
-      {NAV_LINKS.map((link) => {
-        const isActive =
-          pathname === link.href || pathname.startsWith(`${link.href}/`);
-        return (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={isActive ? "page" : undefined}
-            className={`relative font-display font-black text-sm uppercase tracking-widest px-4 py-2 transition-colors duration-150 ${
-              isActive
-                ? "text-brand"
-                : "text-ink hover:text-brand"
-            }`}
-          >
-            {link.title}
-            {isActive && (
-              <span
-                aria-hidden="true"
-                className="absolute left-4 right-4 bottom-0.5 h-1 bg-brand"
-              />
-            )}
-          </Link>
-        );
-      })}
+    <nav aria-label="Primary navigation" className="hidden md:flex items-center">
+      <ul className="flex items-center gap-1 p-1 rounded-md border-2 border-outline bg-surface shadow-[3px_3px_0_0_var(--shadow-hard)]">
+        {NAV_LINKS.map((link) => {
+          const isActive =
+            pathname === link.href || Boolean(pathname?.startsWith(`${link.href}/`));
+
+          return (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-flex items-center px-3.5 py-1.5 rounded-[4px] text-sm font-semibold transition-colors ${
+                  isActive
+                    ? "bg-ink text-canvas"
+                    : "text-ink-secondary hover:text-ink hover:bg-subtle"
+                }`}
+              >
+                {link.title}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }

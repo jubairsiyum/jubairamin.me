@@ -1,34 +1,18 @@
-import Image from "next/image";
-import duckImage from "@/public/searching-duck.gif";
-
-type stateType = {
+interface EmptyStateProps {
   value?: string;
-  icon?: React.ReactNode;
   title?: string;
   message?: string;
-};
+}
 
-export default function EmptyState({ value, title, icon, message }: stateType) {
+export default function EmptyState({ value, title, message }: EmptyStateProps) {
   return (
-    <div className="w-full flex flex-col items-center text-center bg-surface-cream border-4 border-ink shadow-brutal px-6 py-12">
-      <div className="mb-6 w-20 h-20 border-4 border-ink bg-surface flex items-center justify-center text-4xl text-ink shadow-brutal-xs">
-        {icon || (
-          <Image
-            width={64}
-            height={64}
-            src={duckImage}
-            alt="Searching illustration"
-          />
-        )}
-      </div>
-      <h3 className="font-display font-black uppercase tracking-tight text-2xl text-ink mb-3">
-        {title ?? `No ${value} Found`}
+    <div className="w-full rounded-lg border-2 border-dashed border-outline bg-surface px-6 py-14 text-center">
+      <h3 className="font-display text-lg font-extrabold text-ink mb-2">
+        {title ?? `No ${value ?? "items"} found`}
       </h3>
-      <p className="text-sm sm:text-base text-muted font-medium max-w-md">
+      <p className="text-sm text-ink-secondary max-w-md mx-auto leading-relaxed">
         {message ??
-          `There are no ${
-            value ? value.toLowerCase() : "items"
-          } available at this time. Check back soon.`}
+          "There are no matching entries right now. Try adjusting your filter or check back soon."}
       </p>
     </div>
   );

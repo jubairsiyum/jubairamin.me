@@ -10,10 +10,7 @@ export default function Clipoboard({ content }: { content: string }) {
   function handleClipboard() {
     navigator.clipboard.writeText(content);
     setStatus(true);
-
-    setTimeout(() => {
-      setStatus(false);
-    }, 1500);
+    setTimeout(() => setStatus(false), 1500);
   }
 
   return (
@@ -21,7 +18,7 @@ export default function Clipoboard({ content }: { content: string }) {
       type="button"
       onClick={handleClipboard}
       aria-label={status ? "Copied code to clipboard" : "Copy code to clipboard"}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 border-2 border-ink bg-surface text-ink hover:bg-brand hover:text-white font-mono text-xs font-bold uppercase transition-colors duration-150 cursor-pointer"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white font-mono text-xs transition-colors cursor-pointer"
     >
       {!status ? (
         <>
@@ -30,7 +27,7 @@ export default function Clipoboard({ content }: { content: string }) {
         </>
       ) : (
         <>
-          <RiCheckboxCircleFill className="text-green-600" aria-hidden="true" />
+          <RiCheckboxCircleFill className="text-emerald-400" aria-hidden="true" />
           <span>Copied</span>
         </>
       )}

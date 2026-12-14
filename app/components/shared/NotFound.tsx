@@ -1,47 +1,39 @@
-import Image from "next/image";
 import Link from "next/link";
-import duckImage from "@/public/searching-duck.gif";
-import FeaturedPosts from "../pages/FeaturedPosts";
+import { BiLeftArrowAlt } from "react-icons/bi";
 
-type props = {
+interface NotFoundProps {
   title: string;
   description: string;
-};
+  backHref?: string;
+  backLabel?: string;
+}
 
-export default function NotFoundComponent({ title, description }: props) {
+export default function NotFoundComponent({
+  title,
+  description,
+  backHref = "/",
+  backLabel = "Back to Home",
+}: NotFoundProps) {
   return (
-    <main className="min-h-[70vh] bg-surface-cream bg-brutal-grid border-b-8 border-ink py-16 sm:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <header className="max-w-3xl bg-surface border-4 border-ink shadow-brutal-lg p-8 sm:p-12">
-          <div className="w-20 h-20 border-4 border-ink bg-surface-lime flex items-center justify-center shadow-brutal-xs mb-6">
-            <Image
-              width={64}
-              height={64}
-              src={duckImage}
-              alt="Searching illustration"
-            />
-          </div>
-          <div className="inline-block bg-brand text-white font-display font-black text-xs uppercase tracking-widest px-3 py-1 border-2 border-ink mb-4">
-            Error 404
-          </div>
-          <h1 className="font-display font-black uppercase tracking-tighter text-3xl sm:text-5xl lg:text-6xl leading-[0.95] text-ink mb-4">
-            {title}
-          </h1>
-          <p className="max-w-2xl text-base sm:text-lg text-muted font-medium leading-relaxed mb-8">
-            {description}
-          </p>
-          <Link href="/" className="btn-brutal-primary px-7 py-3.5 text-sm">
-            Back to Home
+    <main className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-24">
+      <div className="card-surface rounded-lg p-8 sm:p-12 text-center space-y-5">
+        <span className="inline-block px-2.5 py-1 rounded-sm border-2 border-outline bg-accent-soft font-mono text-xs font-bold uppercase tracking-widest text-accent">
+          404 — Page Not Found
+        </span>
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
+          {title}
+        </h1>
+        <p className="text-base text-ink-secondary max-w-lg mx-auto leading-relaxed">
+          {description}
+        </p>
+        <div className="pt-2">
+          <Link
+            href={backHref}
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-md btn-primary text-sm font-bold"
+          >
+            <BiLeftArrowAlt className="text-lg" aria-hidden="true" />
+            <span>{backLabel}</span>
           </Link>
-        </header>
-
-        <div className="mt-14">
-          <h2 className="font-display font-black uppercase tracking-tight text-2xl sm:text-3xl text-ink mb-6">
-            Featured Articles
-          </h2>
-          <div className="grid lg:grid-cols-2 grid-cols-1 gap-6">
-            <FeaturedPosts />
-          </div>
         </div>
       </div>
     </main>

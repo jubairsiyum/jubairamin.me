@@ -1,110 +1,171 @@
 import Image from "next/image";
-import Link from "next/link";
-import { jobQuery } from "@/lib/sanity.query";
-import type { JobType } from "@/types";
-import { formatDate } from "../../utils/date";
-import { FadeIn } from "../../animation/FadeIn";
-import { sanityFetch } from "@/lib/sanity.client";
-import RefLink from "../shared/RefLink";
-import EmptyState from "../shared/EmptyState";
-import { RiBriefcase3Fill } from "react-icons/ri";
+import { BiLinkExternal } from "react-icons/bi";
+import { getExperiences } from "@/lib/content";
+import { formatMonthYear } from "@/app/utils/date";
+import type { Experience } from "@/content/types";
 
-export default async function Job() {
-  const jobs: JobType[] = await sanityFetch({
-    query: jobQuery,
-    tags: ["job"],
-  });
+function ExperienceCard({ item }: { item: Experience }) {
+  const isCurrent = !item.endDate;
 
   return (
-    <section className="py-20 sm:py-28 border-b-8 border-ink bg-surface-cream relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-brutal-grid pointer-events-none"
-      />
+    <article className="card-surface rounded-lg p-6 sm:p-7 flex flex-col sm:flex-row gap-5">
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visit ${item.company}`}
+        className={`rounded-md border-2 border-outline bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-[2px_2px_0_0_var(--shadow-hard)] hover:shadow-[2px_2px_0_0_var(--shadow-accent)] transition-shadow ${
+          item.logoWide ? "h-12 w-28 px-2.5 py-1.5" : "h-13 w-13 p-1.5"
+        }`}
+      >
+        <Image
+          src={item.logo}
+          alt={`${item.company} logo`}
+          width={item.logoWide ? 104 : 44}
+          height={44}
+          className="h-full w-full object-contain"
+        />
+      </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <FadeIn>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b-4 border-ink pb-8 sm:pb-10 mb-12">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 bg-ink text-surface px-4 py-2 font-display font-black uppercase tracking-widest text-xs sm:text-sm mb-5 -rotate-1 border-4 border-ink shadow-brutal-brand-sm">
-                <RiBriefcase3Fill aria-hidden="true" />
-                <span>Career Timeline · Hands-On Impact</span>
-              </div>
-              <h2 className="text-[2.8rem] sm:text-6xl lg:text-[5.2rem] font-black font-display tracking-tighter uppercase leading-[0.86]">
-                <span className="text-ink">Work</span>{" "}
-                <span className="text-brand">Experience</span>
-              </h2>
-            </div>
-
-            <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
-              <p className="text-muted font-bold text-xs sm:text-sm uppercase tracking-[0.16em] leading-relaxed max-w-xs lg:text-right">
-                Teams and products where I have shipped production backend
-                software.
-              </p>
-              <Link
-                href="/about"
-                className="btn-brutal-surface px-6 py-3 text-xs sm:text-sm"
+      <div className="flex-1 min-w-0 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-3 border-b border-line">
+          <div>
+            <h3 className="font-display text-lg sm:text-xl font-extrabold text-ink leading-snug">
+              {item.role}
+            </h3>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-secondary mt-0.5">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink hover:text-accent transition-colors inline-flex items-center gap-1"
               >
-                Full Resume &amp; Stack
-              </Link>
+                <span>{item.company}</span>
+                <BiLinkExternal className="text-xs text-ink-muted" aria-hidden="true" />
+              </a>
+              <span className="text-ink-muted" aria-hidden="true">•</span>
+              <span className="text-ink-muted text-xs">{item.location}</span>
             </div>
           </div>
-        </FadeIn>
 
-        {jobs.length > 0 ? (
-          <div className="grid lg:grid-cols-2 grid-cols-1 gap-8">
-            {jobs.map((job, idx) => (
-              <FadeIn key={job._id} delay={0.06 * idx}>
-                <article className="group card-brutal-interactive p-6 sm:p-7 flex flex-col sm:flex-row items-start gap-5 h-full">
-                  <RefLink
-                    href={job.url}
-                    className="grid place-items-center bg-surface-warm border-4 border-ink shadow-brutal-xs min-h-[72px] min-w-[72px] sm:min-h-[84px] sm:min-w-[84px] p-2.5 overflow-hidden shrink-0 hover:bg-surface-cream transition-colors duration-150"
-                  >
-                    <Image
-                      src={job.logo}
-                      className="object-contain w-12 h-12 sm:w-14 sm:h-14 group-hover:scale-105 transition-transform duration-200"
-                      alt={`${job.name} logo`}
-                      width={56}
-                      height={56}
-                    />
-                  </RefLink>
+          <div className="flex items-center gap-2 shrink-0">
+            <time className="font-mono text-xs font-semibold text-ink-secondary tabular-nums px-2.5 py-1 rounded-sm border border-outline bg-canvas">
+              {formatMonthYear(item.startDate)} —{" "}
+              {item.endDate ? formatMonthYear(item.endDate) : "Present"}
+            </time>
+            {isCurrent && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border-2 border-outline bg-accent text-white font-mono text-[11px] font-bold uppercase tracking-wider">
+                <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+                Current
+              </span>
+            )}
+          </div>
+        </div>
 
-                  <div className="flex flex-col items-start flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <time className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 bg-surface-warm border-2 border-ink text-ink tabular-nums">
-                        {formatDate(job.startDate)} &ndash;{" "}
-                        {job.endDate ? formatDate(job.endDate) : "Present"}
-                      </time>
-                      {!job.endDate && (
-                        <span className="text-[10px] font-display font-black uppercase tracking-widest px-2.5 py-1 bg-surface-mint text-ink border-2 border-ink shadow-brutal-xs">
-                          Current
-                        </span>
-                      )}
-                    </div>
+        <p className="text-sm text-ink-secondary leading-relaxed">
+          {item.summary}
+        </p>
 
-                    <h3 className="font-display font-black uppercase tracking-tight text-2xl text-ink group-hover:text-brand transition-colors duration-150">
-                      {job.name}
-                    </h3>
-                    <p className="font-mono font-bold text-xs sm:text-sm uppercase tracking-wider text-brand mt-1">
-                      {job.jobTitle}
-                    </p>
-
-                    <p className="text-muted font-medium mt-4 leading-relaxed text-sm sm:text-base">
-                      {job.description}
-                    </p>
+        {/* Career Progression Ladder (e.g., IT Expert -> Software Developer -> Tech Lead) */}
+        {item.progression && item.progression.length > 0 && (
+          <div className="rounded-md border-2 border-outline bg-canvas p-4 space-y-3">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-ink-muted">
+              Role Progression
+            </p>
+            <ol className="space-y-3 border-l-2 border-outline ml-1.5 pl-4">
+              {item.progression.map((step) => (
+                <li key={step.role} className="relative space-y-1">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[22px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-outline ${
+                      step.badge ? "bg-accent" : "bg-surface"
+                    }`}
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-display text-sm font-bold text-ink">
+                      {step.role}
+                    </span>
+                    <span className="font-mono text-[11px] text-ink-muted">
+                      {step.period}
+                    </span>
                   </div>
-                </article>
-              </FadeIn>
+                  <p className="text-xs sm:text-[13px] text-ink-secondary leading-relaxed">
+                    {step.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {item.highlights.length > 0 && (
+          <ul className="space-y-1.5 text-sm text-ink-secondary">
+            {item.highlights.map((point) => (
+              <li key={point} className="flex items-start gap-2.5 leading-relaxed">
+                <span
+                  className="mt-2 h-1.5 w-1.5 rounded-none bg-accent shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {item.stack.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {item.stack.map((tech) => (
+              <span
+                key={tech}
+                className="px-2 py-0.5 rounded-sm bg-subtle border border-outline/60 font-mono text-[11px] font-medium text-ink"
+              >
+                {tech}
+              </span>
             ))}
           </div>
-        ) : (
-          <EmptyState
-            icon={<RiBriefcase3Fill />}
-            title="Work Experience Not Provided"
-            message="No work experience records found in Sanity Studio yet."
-          />
         )}
       </div>
+    </article>
+  );
+}
+
+export default function Job({ includeLeadership = false }: { includeLeadership?: boolean }) {
+  const allExperiences = getExperiences();
+  const work = allExperiences.filter((e) => e.type === "work");
+  const leadership = allExperiences.filter((e) => e.type === "leadership");
+
+  return (
+    <section aria-labelledby="experience-heading" className="space-y-8">
+      <div className="pb-4 border-b-2 border-outline">
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-2">
+          03 / Experience
+        </p>
+        <h2
+          id="experience-heading"
+          className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink"
+        >
+          Engineering &amp; Technical Leadership
+        </h2>
+      </div>
+
+      <div className="space-y-5">
+        {work.map((item) => (
+          <ExperienceCard key={item.id} item={item} />
+        ))}
+      </div>
+
+      {includeLeadership && leadership.length > 0 && (
+        <div className="pt-8 space-y-5">
+          <h3 className="font-display text-xl font-extrabold tracking-tight text-ink pb-3 border-b-2 border-outline">
+            Community &amp; Academic Leadership
+          </h3>
+          <div className="space-y-5">
+            {leadership.map((item) => (
+              <ExperienceCard key={item.id} item={item} />
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

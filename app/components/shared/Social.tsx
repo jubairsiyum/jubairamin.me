@@ -1,21 +1,28 @@
 import { socialLinks } from "../../data/social";
-import RefLink from "./RefLink";
 
-export default function Social({ type }: { type: "social" | "publication" }) {
-  const items = socialLinks.filter((item) => item.status === type);
-  if (items.length === 0) return null;
+export default function Social({
+  type = "social",
+  limit,
+}: {
+  type?: string;
+  limit?: number;
+}) {
+  const filtered = socialLinks.filter((item) => item.status === type);
+  const visible = limit ? filtered.slice(0, limit) : filtered;
 
   return (
-    <ul className="flex items-center flex-wrap gap-3 my-6">
-      {items.map((value) => (
-        <li key={value.id}>
-          <RefLink
-            href={value.url}
-            className="inline-flex items-center gap-2 px-3.5 py-2 bg-surface-elevated text-ink border-2 border-ink shadow-brutal-xs font-display font-black text-xs uppercase tracking-wider hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-[transform,background-color,color] duration-150"
+    <ul className="flex flex-wrap items-center gap-2">
+      {visible.map((item) => (
+        <li key={item.id}>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 h-9 px-3 rounded-md border-2 border-outline bg-surface text-xs font-semibold text-ink hover:bg-ink hover:text-canvas shadow-[2px_2px_0_0_var(--shadow-hard)] transition-colors"
           >
-            <value.icon className="shrink-0 h-4 w-4" aria-hidden="true" />
-            <span>{value.name}</span>
-          </RefLink>
+            <item.icon className="text-base" aria-hidden="true" />
+            <span>{item.name}</span>
+          </a>
         </li>
       ))}
     </ul>

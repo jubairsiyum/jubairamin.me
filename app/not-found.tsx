@@ -1,15 +1,12 @@
-import { Metadata } from "next";
 import NotFoundComponent from "./components/shared/NotFound";
-
-export const metadata: Metadata = {
-  title: "Error 404",
-};
 
 export default function NotFound() {
   return (
     <NotFoundComponent
-      title="Error 404!"
-      description="Oopsies! This page does not exist on jubairamin.me. While you're here, you can read some featured post below."
+      title="Page not found"
+      description="The page you're looking for doesn't exist or may have moved. Head back to explore my work, writing, or experience."
+      backHref="/"
+      backLabel="Return Home"
     />
   );
 }

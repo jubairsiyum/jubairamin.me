@@ -1,102 +1,89 @@
-import Image from "next/image";
 import Link from "next/link";
-import Logo from "@/public/logo.png";
-import UnmountStudio from "./Unmount";
 import { NAV_LINKS } from "@/app/data/navigation";
-
-const CONNECT_LINKS = [
-  { label: "GitHub", href: "https://github.com/jubairsiyum" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/jubair-siyum/" },
-  { label: "X / Twitter", href: "https://x.com/jubair_siyum" },
-  { label: "GitLab", href: "https://gitlab.com/jubairsiyum" },
-];
+import { socialLinks } from "@/app/data/social";
+import { getProfile } from "@/lib/content";
 
 export default function Footer() {
+  const profile = getProfile();
+  const primarySocials = socialLinks.slice(0, 6);
+
   return (
-    <UnmountStudio>
-      <footer className="border-t-8 border-ink bg-surface-warm pt-16 sm:pt-20 pb-10 relative">
-        <div className="w-full px-4 sm:px-6 lg:px-12 xl:px-20 mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-14">
-            {/* Brand & Bio */}
-            <div className="md:col-span-2">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-3 font-display font-black text-3xl tracking-tighter text-ink hover:text-brand transition-colors duration-150 mb-8"
-                translate="no"
-              >
-                <span className="w-12 h-12 border-4 border-ink bg-surface-cream shadow-brutal-xs overflow-hidden inline-flex shrink-0">
-                  <Image
-                    src={Logo}
-                    width={48}
-                    height={48}
-                    alt="Jubair Amin logo"
-                    className="w-full h-full object-cover"
-                  />
-                </span>
-                <span className="uppercase">
-                  JUBAIR AMIN<span className="text-brand">.</span>
-                </span>
-              </Link>
-              <p className="max-w-md text-base sm:text-lg text-ink font-bold border-l-8 border-brand pl-6 leading-relaxed">
-                Backend-focused software developer crafting scalable APIs,
-                high-performance databases, and reliable web platforms that hold
-                up in production.
-              </p>
-            </div>
-
-            {/* Explore */}
-            <div>
-              <h2 className="font-display font-black text-ink uppercase tracking-widest text-sm mb-6 border-b-4 border-ink inline-block pb-1">
-                Explore
-              </h2>
-              <ul className="space-y-2.5">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="font-display font-bold text-ink hover:text-surface hover:bg-ink px-3 py-1.5 -ml-3 transition-colors duration-150 inline-block uppercase text-sm border-2 border-transparent hover:border-ink"
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Connect */}
-            <div>
-              <h2 className="font-display font-black text-ink uppercase tracking-widest text-sm mb-6 border-b-4 border-ink inline-block pb-1">
-                Connect
-              </h2>
-              <ul className="space-y-2.5">
-                {CONNECT_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-display font-bold text-ink hover:text-surface hover:bg-ink px-3 py-1.5 -ml-3 transition-colors duration-150 inline-block uppercase text-sm border-2 border-transparent hover:border-ink"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+    <footer className="mt-24 border-t-2 border-outline bg-surface">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b-2 border-outline">
+          <div className="md:col-span-5 space-y-3">
+            <Link
+              href="/"
+              className="font-display text-xl font-extrabold tracking-tight text-ink hover:text-accent transition-colors inline-block"
+            >
+              {profile.fullName}
+            </Link>
+            <p className="text-sm text-ink-secondary leading-relaxed max-w-sm">
+              {profile.subheadline}
+            </p>
+            <div className="pt-1 inline-flex items-center gap-2 px-3 py-1 rounded-md border-2 border-outline bg-canvas text-xs font-mono text-ink">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>{profile.location} • {profile.timezone}</span>
             </div>
           </div>
 
-          {/* Bottom Bar */}
-          <div className="border-t-4 border-ink pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <p className="font-display font-black uppercase text-xs tracking-widest text-ink">
-              &copy; {new Date().getFullYear()} JUBAIR AMIN. ALL RIGHTS RESERVED.
-            </p>
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="text-xs font-mono font-semibold uppercase tracking-widest text-ink-muted">
+              Navigation
+            </h3>
+            <ul className="space-y-2">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm font-medium text-ink-secondary hover:text-accent transition-colors"
+                  >
+                    {link.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div className="font-display font-black text-xs uppercase tracking-widest border-4 border-ink px-5 py-2.5 shadow-brutal-xs bg-brand text-white">
-              Engineered for Production Scale
+          <div className="md:col-span-4 space-y-3">
+            <h3 className="text-xs font-mono font-semibold uppercase tracking-widest text-ink-muted">
+              Direct Connect
+            </h3>
+            <p className="text-sm">
+              <a
+                href={`mailto:${profile.email}`}
+                className="font-mono font-semibold text-ink hover:text-accent transition-colors"
+              >
+                {profile.email}
+              </a>
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {primarySocials.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.name}
+                  title={item.name}
+                  className="h-9 w-9 rounded-md border-2 border-outline bg-canvas text-ink hover:bg-ink hover:text-canvas shadow-[2px_2px_0_0_var(--shadow-hard)] flex items-center justify-center transition-colors"
+                >
+                  <item.icon className="text-lg" aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
         </div>
-      </footer>
-    </UnmountStudio>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+          <p className="font-medium text-ink-secondary">
+            © {new Date().getFullYear()} {profile.fullName}. Engineered with Next.js &amp; TypeScript.
+          </p>
+          <p className="font-mono uppercase tracking-wider">
+            Full-Stack • LAMPP • MySQL • Cloud • AI
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }

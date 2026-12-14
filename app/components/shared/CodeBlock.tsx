@@ -3,6 +3,7 @@ import js from "refractor/javascript";
 import ts from "refractor/typescript";
 import tsx from "refractor/tsx";
 import jsx from "refractor/jsx";
+import php from "refractor/php";
 import sql from "refractor/sql";
 import bash from "refractor/bash";
 import markdown from "refractor/markdown";
@@ -20,6 +21,7 @@ registerLanguage(js);
 registerLanguage(ts);
 registerLanguage(jsx);
 registerLanguage(tsx);
+registerLanguage(php);
 registerLanguage(sql);
 registerLanguage(bash);
 registerLanguage(markdown);
@@ -32,28 +34,72 @@ registerLanguage(graphql);
 registerLanguage(json);
 registerLanguage(java);
 
-type codeTypes = {
+const SUPPORTED_LANGUAGES = new Set([
+  "javascript",
+  "js",
+  "typescript",
+  "ts",
+  "jsx",
+  "tsx",
+  "php",
+  "sql",
+  "bash",
+  "sh",
+  "shell",
+  "markdown",
+  "md",
+  "css",
+  "scss",
+  "python",
+  "py",
+  "markup",
+  "html",
+  "yaml",
+  "yml",
+  "graphql",
+  "json",
+  "java",
+]);
+
+function normalizeLanguage(lang?: string | null): string {
+  const cleaned = (lang || "").toLowerCase().trim();
+  if (cleaned === "ts") return "typescript";
+  if (cleaned === "js") return "javascript";
+  if (cleaned === "py") return "python";
+  if (cleaned === "sh" || cleaned === "shell") return "bash";
+  if (cleaned === "yml") return "yaml";
+  if (cleaned === "md") return "markdown";
+  if (cleaned === "html") return "markup";
+  return SUPPORTED_LANGUAGES.has(cleaned) ? cleaned : "bash";
+}
+
+type CodeBlockProps = {
   value: {
     code: string;
-    language: string;
+    language?: string;
     filename?: string | null;
   };
 };
 
-export default function CodeBlock({ value }: codeTypes) {
+export default function CodeBlock({ value }: CodeBlockProps) {
+  const language = normalizeLanguage(value.language);
+
   return (
-    <div className="my-8 border-4 border-ink shadow-brutal overflow-hidden">
-      <div className="flex items-center justify-between bg-surface-cream border-b-4 border-ink px-4 py-2.5">
-        <p className="text-xs font-mono font-bold uppercase tracking-wider text-ink">
-          {value.filename || value.language || "code"}
-        </p>
+    <div className="my-6 rounded-lg border-2 border-outline overflow-hidden bg-[#121217] shadow-[4px_4px_0_0_var(--shadow-hard)]">
+      <div className="flex items-center justify-between border-b-2 border-white/15 bg-[#191921] px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
+          <p className="text-xs font-mono font-semibold text-zinc-300">
+            {value.filename || value.language || "code"}
+          </p>
+        </div>
         <Clipoboard content={value.code} />
       </div>
-      <div className="overflow-x-auto bg-[#141417]">
+      <div className="overflow-x-auto p-1">
         <Refractor
-          language={value.language ?? "jsx"}
+          language={language}
           value={value.code}
-          className="text-sm tracking-normal !m-0 !rounded-none !border-0"
+          className="text-[13.5px] leading-relaxed tracking-normal !m-0 !rounded-none !border-0 !bg-transparent"
         />
       </div>
     </div>

@@ -1,41 +1,32 @@
-import { FadeIn } from "@/app/animation/FadeIn";
-
-type HeadingType = {
-  title: string;
+interface PageHeadingProps {
   eyebrow?: string;
+  title: string;
   description?: string;
   children?: React.ReactNode;
-};
+}
 
 export default function PageHeading({
-  title,
   eyebrow,
+  title,
   description,
   children,
-}: HeadingType) {
+}: PageHeadingProps) {
   return (
-    <header className="mb-12 sm:mb-16">
-      <FadeIn>
-        {eyebrow && (
-          <div className="inline-flex items-center gap-2 bg-ink text-surface px-4 py-1.5 font-display font-black uppercase tracking-widest text-xs border-4 border-ink shadow-brutal-brand-sm -rotate-1 mb-6">
-            {eyebrow}
-          </div>
-        )}
-        <h1 className="font-display font-black uppercase tracking-tighter text-4xl sm:text-6xl lg:text-7xl leading-[0.9] text-ink max-w-4xl">
-          {title}
-          <span className="text-brand">.</span>
-        </h1>
-        <div className="flex items-center gap-3 mt-5 mb-6" aria-hidden="true">
-          <div className="h-2 bg-ink w-20" />
-          <div className="h-2 bg-brand w-8" />
-        </div>
-        {description && (
-          <p className="max-w-3xl text-base sm:text-lg text-muted font-medium leading-relaxed border-l-4 border-ink pl-5">
-            {description}
-          </p>
-        )}
-        {children}
-      </FadeIn>
+    <header className="mb-12 pb-8 border-b-2 border-outline">
+      {eyebrow && (
+        <span className="inline-block px-2.5 py-1 rounded-sm border-2 border-outline bg-accent-soft font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-4 shadow-[2px_2px_0_0_var(--shadow-hard)]">
+          {eyebrow}
+        </span>
+      )}
+      <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-ink leading-[1.08] max-w-3xl">
+        {title}
+      </h1>
+      {description && (
+        <p className="mt-4 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl">
+          {description}
+        </p>
+      )}
+      {children}
     </header>
   );
 }
