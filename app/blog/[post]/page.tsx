@@ -38,10 +38,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.description,
       type: "article",
       publishedTime: post.date,
-      url: `https://jubairamin.me/blog/${post.slug}`,
+      url: `https://jubairamin.pro/blog/${post.slug}`,
     },
     alternates: {
-      canonical: post.canonicalLink || `https://jubairamin.me/blog/${post.slug}`,
+      canonical: post.canonicalLink || `https://jubairamin.pro/blog/${post.slug}`,
     },
   };
 }
@@ -57,7 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
   const domain = DOMAIN_META[post.category];
 
   return (
-    <main className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <main className="w-full min-w-0 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
       <div className="mb-8">
         <Link
           href="/blog"
@@ -68,8 +68,8 @@ export default async function BlogPostPage({ params }: Props) {
         </Link>
       </div>
 
-      <article className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div className="lg:col-span-8 space-y-8">
+      <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="lg:col-span-8 min-w-0 space-y-8">
           <header className="space-y-4 pb-8 border-b-2 border-outline">
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-ink-muted">
               <span className="px-2.5 py-0.5 rounded-sm border border-outline bg-accent-soft text-accent font-semibold">
@@ -85,7 +85,7 @@ export default async function BlogPostPage({ params }: Props) {
               </span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.12]">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.14] break-words">
               {post.title}
             </h1>
 
@@ -115,14 +115,14 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {/* Sidebar */}
-        <aside className="lg:col-span-4 space-y-6">
+        <aside className="lg:col-span-4 min-w-0 space-y-6">
           <div className="lg:sticky lg:top-24 space-y-6">
             <section className="card-surface rounded-lg p-5 space-y-3">
               <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-muted">
                 Written By
               </h3>
               <div className="flex items-center gap-3">
-                <div className="h-12 w-12 rounded-md border-2 border-outline bg-[#141418] overflow-hidden shrink-0">
+                <div className="h-12 w-12 rounded-md border-2 border-outline bg-[#18191d] overflow-hidden shrink-0">
                   <Image
                     src={post.author.avatar}
                     alt={post.author.name}

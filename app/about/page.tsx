@@ -20,7 +20,7 @@ export default function AboutPage() {
   const profile = getProfile();
 
   return (
-    <main className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-20">
+    <main className="w-full min-w-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 space-y-16 sm:space-y-20">
       <div>
         <PageHeading
           eyebrow="About"
@@ -34,7 +34,7 @@ export default function AboutPage() {
             immediate
             delayChildren={0.1}
             staggerDelay={0.07}
-            className="lg:col-span-7 space-y-5 text-base text-ink-secondary leading-[1.8]"
+            className="lg:col-span-7 min-w-0 space-y-5 text-base text-ink-secondary leading-[1.8]"
           >
             {profile.fullBio.map((paragraph, idx) => (
               <StaggerItem key={idx}>
@@ -51,10 +51,10 @@ export default function AboutPage() {
           </StaggerGroup>
 
           {/* Native 3:4 Studio Portrait & Quick Info Sidebar */}
-          <aside className="lg:col-span-5">
+          <aside className="lg:col-span-5 min-w-0">
             <Reveal immediate direction="left" distance={20} delay={0.12}>
               <div className="card-surface rounded-lg overflow-hidden group">
-                <div className="relative aspect-[3/4] w-full bg-[#18181c] border-b-2 border-outline overflow-hidden">
+                <div className="relative aspect-[3/4] w-full bg-[#18191d] border-b-2 border-outline overflow-hidden">
                   <Image
                     src={profile.profileImage.src}
                     alt={profile.profileImage.alt}
@@ -140,7 +140,7 @@ export default function AboutPage() {
                   key={edu.degree}
                   className="pb-5 last:pb-0 border-b last:border-b-0 border-line space-y-1"
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-ink">
                       {edu.degree}
                     </h3>
@@ -175,7 +175,7 @@ export default function AboutPage() {
                   key={cert.title}
                   className="pb-5 last:pb-0 border-b last:border-b-0 border-line space-y-1"
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-ink">
                       {cert.title}
                     </h3>

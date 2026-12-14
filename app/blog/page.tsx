@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <main className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <main className="w-full min-w-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
       <PageHeading
         eyebrow="Engineering Writing"
         title="Blog & Architecture Notes"

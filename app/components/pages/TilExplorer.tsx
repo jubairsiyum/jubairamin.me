@@ -45,7 +45,7 @@ export default function TilExplorer({ notes }: TilExplorerProps) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 w-full min-w-0">
       <div
         role="tablist"
         aria-label="Filter TIL notes by topic"
@@ -93,9 +93,9 @@ export default function TilExplorer({ notes }: TilExplorerProps) {
                 delay: idx * 0.04,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="card-interactive rounded-lg p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+              className="card-interactive rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full min-w-0 group"
             >
-              <div className="space-y-2 max-w-2xl">
+              <div className="space-y-2 max-w-2xl min-w-0">
                 <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-ink-muted">
                   <span className="px-2 py-0.5 rounded-sm border border-outline bg-accent-soft text-accent font-semibold">
                     {CATEGORY_LABELS[note.category] || note.category}

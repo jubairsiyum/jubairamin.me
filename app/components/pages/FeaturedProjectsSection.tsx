@@ -80,12 +80,12 @@ export default function FeaturedProjectsSection({
         </div>
       </Reveal>
 
-      {/* Scrollable Mobile / Wrapped Desktop Filter Tabs with Live Counts */}
+      {/* Wrapped Responsive Filter Tabs with Live Counts */}
       <Reveal delay={0.05}>
         <div
           role="tablist"
           aria-label="Filter projects by domain"
-          className="flex flex-nowrap overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap sm:overflow-visible items-center gap-2.5"
+          className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full min-w-0"
         >
           {FILTER_TABS.map((tab) => {
             const isActive = activeCategory === tab.id;
@@ -96,7 +96,7 @@ export default function FeaturedProjectsSection({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(tab.id)}
-                className={`relative shrink-0 inline-flex items-center gap-2 min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold border-2 border-outline pressable cursor-pointer ${
+                className={`relative shrink-0 inline-flex items-center gap-1.5 sm:gap-2 min-h-[40px] sm:min-h-[38px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-bold border-2 border-outline pressable cursor-pointer ${
                   isActive
                     ? "text-canvas shadow-[3px_3px_0_0_var(--shadow-accent)]"
                     : "bg-surface text-ink shadow-[2px_2px_0_0_var(--shadow-hard)] hover:bg-subtle"
@@ -128,7 +128,7 @@ export default function FeaturedProjectsSection({
       {/* Animated 3-Column Showcase Grid */}
       <motion.div
         layout
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 w-full min-w-0"
       >
         <AnimatePresence mode="popLayout">
           {filtered.map((project, idx) => (
@@ -143,7 +143,7 @@ export default function FeaturedProjectsSection({
                 delay: idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex"
+              className="flex min-w-0 w-full"
             >
               <ProjectCard project={project} showPreview={true} />
             </motion.div>

@@ -86,7 +86,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <main className="w-full min-w-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
       <PageHeading
         eyebrow="Contact"
         title="Let's build something dependable"
@@ -95,8 +95,8 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Form */}
-        <Reveal immediate direction="up" distance={16} delay={0.1} className="lg:col-span-7">
-          <section className="card-surface rounded-lg p-6 sm:p-8">
+        <Reveal immediate direction="up" distance={16} delay={0.1} className="lg:col-span-7 min-w-0">
+          <section className="card-surface rounded-lg p-5 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
@@ -273,7 +273,7 @@ export default function ContactPage() {
         </Reveal>
 
         {/* Direct Details Sidebar */}
-        <Reveal immediate direction="left" distance={18} delay={0.16} className="lg:col-span-5">
+        <Reveal immediate direction="left" distance={18} delay={0.16} className="lg:col-span-5 min-w-0">
           <aside className="space-y-6">
             <div className="card-surface rounded-lg p-6 space-y-5">
               <h2 className="font-display text-lg font-extrabold text-ink pb-3 border-b-2 border-outline">

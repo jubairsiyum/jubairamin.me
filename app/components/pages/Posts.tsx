@@ -23,8 +23,8 @@ export default function Posts() {
       {posts.map((post) => {
         const domain = DOMAIN_META[post.category];
         return (
-          <StaggerItem key={post.slug} className="flex">
-            <article className="card-interactive rounded-lg p-6 flex-1 flex flex-col justify-between gap-5 group">
+          <StaggerItem key={post.slug} className="flex min-w-0 w-full">
+            <article className="card-interactive rounded-lg p-5 sm:p-6 w-full min-w-0 flex-1 flex flex-col justify-between gap-5 group">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-ink-muted">
                   <span className="px-2 py-0.5 rounded-sm border border-outline bg-accent-soft text-accent font-semibold">

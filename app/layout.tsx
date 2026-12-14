@@ -109,7 +109,7 @@ export default function RootLayout({
         </a>
         <Providers>
           <Navbar />
-          <div id="main-content" className="flex-1 flex flex-col">
+          <div id="main-content" className="flex-1 flex flex-col w-full min-w-0 overflow-x-clip">
             {children}
           </div>
           <Footer />

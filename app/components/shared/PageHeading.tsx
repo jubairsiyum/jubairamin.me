@@ -14,7 +14,7 @@ export default function PageHeading({
   children,
 }: PageHeadingProps) {
   return (
-    <header className="mb-12 rounded-lg border-2 border-outline band-header p-6 sm:p-9 shadow-[5px_5px_0_0_var(--shadow-hard)] relative overflow-hidden">
+    <header className="mb-8 sm:mb-12 rounded-lg border-2 border-outline band-header p-5 sm:p-9 shadow-[5px_5px_0_0_var(--shadow-hard)] relative overflow-hidden w-full min-w-0">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-editorial-grid opacity-50"
@@ -28,7 +28,7 @@ export default function PageHeading({
           </Reveal>
         )}
         <Reveal immediate direction="up" distance={14} delay={0.05} duration={0.38}>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-ink leading-[1.08] max-w-3xl">
+          <h1 className="font-display text-2xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-ink leading-[1.1] max-w-3xl break-words">
             {title}
           </h1>
         </Reveal>

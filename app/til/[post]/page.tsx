@@ -42,7 +42,7 @@ export default async function TilDetailPage({ params }: Props) {
   }
 
   return (
-    <main className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+    <main className="w-full min-w-0 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
       <div>
         <Link
           href="/til"
@@ -53,7 +53,7 @@ export default async function TilDetailPage({ params }: Props) {
         </Link>
       </div>
 
-      <article className="space-y-8">
+      <article className="space-y-8 min-w-0">
         <header className="space-y-4 pb-8 border-b border-line">
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-ink-muted">
             <span className="px-2.5 py-0.5 rounded-md bg-accent-soft text-accent font-medium">
@@ -68,7 +68,7 @@ export default async function TilDetailPage({ params }: Props) {
             </span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink leading-tight">
+          <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-ink leading-tight break-words">
             {note.title}
           </h1>
 
@@ -113,7 +113,7 @@ export default async function TilDetailPage({ params }: Props) {
                     href={res.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline break-words"
                   >
                     <span>{res.title}</span>
                     <BiLinkExternal className="text-sm" aria-hidden="true" />

@@ -32,7 +32,7 @@ export default function ProjectCard({
       : "object-cover object-top";
 
   return (
-    <article className="card-interactive rounded-lg overflow-hidden flex-1 flex flex-col justify-between group relative">
+    <article className="card-interactive rounded-lg overflow-hidden w-full min-w-0 flex-1 flex flex-col justify-between group relative">
       {/* Colored domain accent stripe */}
       <div className={`h-1 w-full shrink-0 ${theme.topBar}`} aria-hidden="true" />
 
@@ -98,7 +98,7 @@ export default function ProjectCard({
               {project.logo ? (
                 project.logoWide ? (
                   <div
-                    className={`h-8 max-w-[144px] px-2 rounded-sm border border-outline flex items-center justify-center shrink-0 overflow-hidden ${
+                    className={`h-8 max-w-[116px] sm:max-w-[144px] px-2 rounded-sm border border-outline flex items-center justify-center shrink-0 overflow-hidden ${
                       project.logoDarkBg ? "bg-[#3f444d]" : "bg-white"
                     }`}
                   >
@@ -107,7 +107,7 @@ export default function ProjectCard({
                       alt={`${project.name} logo`}
                       width={132}
                       height={26}
-                      className="h-5 w-auto max-w-[128px] object-contain"
+                      className="h-5 w-auto max-w-[100px] sm:max-w-[128px] object-contain"
                       unoptimized={project.logo.endsWith(".svg")}
                     />
                   </div>

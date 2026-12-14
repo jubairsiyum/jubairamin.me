@@ -10,7 +10,7 @@ function ExperienceCard({ item }: { item: Experience }) {
   const hasProgression = Boolean(item.progression && item.progression.length > 0);
 
   return (
-    <article className="card-surface rounded-lg p-6 sm:p-7 flex flex-col sm:flex-row gap-5 transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--shadow-hard)]">
+    <article className="card-surface rounded-lg p-5 sm:p-7 flex flex-col sm:flex-row gap-5 w-full min-w-0 transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--shadow-hard)]">
       <a
         href={item.url}
         target="_blank"

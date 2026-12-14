@@ -97,7 +97,7 @@ export default function HomePage() {
   const projects = getProjects();
 
   return (
-    <main className="flex-1">
+    <main className="flex-1 w-full min-w-0">
       {/* HERO SECTION: LARAVEL-FIRST 5-SECOND PITCH + DIRECT RESUME PREVIEW */}
       <section className="relative band-hero border-b-2 border-outline overflow-hidden">
         <div
@@ -128,7 +128,7 @@ export default function HomePage() {
               </Reveal>
 
               <Reveal immediate direction="up" distance={16} delay={0.06} duration={0.4}>
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.03em] text-ink leading-[1.06]">
+                <h1 className="font-display text-[32px] sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.03em] text-ink leading-[1.08] sm:leading-[1.06]">
                   Tech Lead building{" "}
                   <span className="text-accent underline decoration-4 underline-offset-4">
                     Laravel
@@ -428,7 +428,7 @@ export default function HomePage() {
           <Reveal>
             <section
               aria-labelledby="cta-heading"
-              className="band-midnight rounded-lg border-2 border-outline p-8 sm:p-12 shadow-[6px_6px_0_0_var(--shadow-accent)] relative overflow-hidden"
+              className="band-midnight rounded-lg border-2 border-outline p-6 sm:p-12 shadow-[6px_6px_0_0_var(--shadow-accent)] relative overflow-hidden"
             >
               <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                 <div className="space-y-3 max-w-2xl">
@@ -461,7 +461,7 @@ export default function HomePage() {
                   </Link>
                   <a
                     href={`mailto:${profile.email}`}
-                    className="inline-flex items-center gap-2 h-12 px-5 rounded-md bg-white/10 text-white border-2 border-white/25 hover:bg-white/20 text-sm font-mono font-semibold pressable"
+                    className="inline-flex items-center gap-2 min-h-[48px] px-4 sm:px-5 rounded-md bg-white/10 text-white border-2 border-white/25 hover:bg-white/20 text-xs sm:text-sm font-mono font-semibold pressable max-w-full break-all"
                   >
                     <span>{profile.email}</span>
                   </a>

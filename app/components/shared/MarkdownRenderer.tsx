@@ -16,7 +16,7 @@ function slugifyHeading(text: string): string {
 
 export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   return (
-    <div className="space-y-5 text-ink-secondary leading-[1.78] text-[16.5px]">
+    <div className="space-y-5 text-ink-secondary leading-[1.78] text-[15.5px] sm:text-[16.5px] w-full min-w-0 break-words">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

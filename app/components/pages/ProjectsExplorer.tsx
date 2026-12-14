@@ -84,13 +84,13 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
   }, [projects, validCategory, query]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8 w-full min-w-0">
       {/* Filter Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b-2 border-outline">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b-2 border-outline w-full min-w-0">
         <div
           role="tablist"
           aria-label="Filter projects by engineering domain"
-          className="flex flex-nowrap overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap sm:overflow-visible items-center gap-2.5"
+          className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto min-w-0"
         >
           {CATEGORIES.map((cat) => {
             const active = validCategory === cat.id;
@@ -101,7 +101,7 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => updateParams(cat.id, query)}
-                className={`relative shrink-0 inline-flex items-center gap-2 min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold border-2 border-outline pressable cursor-pointer ${
+                className={`relative shrink-0 inline-flex items-center gap-1.5 sm:gap-2 min-h-[40px] sm:min-h-[38px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-bold border-2 border-outline pressable cursor-pointer ${
                   active
                     ? "text-canvas shadow-[3px_3px_0_0_var(--shadow-accent)]"
                     : "bg-surface text-ink shadow-[2px_2px_0_0_var(--shadow-hard)] hover:bg-subtle"
@@ -157,7 +157,7 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
       </div>
 
       {/* Results meta */}
-      <div className="flex items-center justify-between text-xs font-mono text-ink-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink-muted">
         <p className="tabular-nums font-semibold">
           Showing {filteredProjects.length} of {projects.length} projects
         </p>
@@ -176,7 +176,7 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
       {filteredProjects.length > 0 ? (
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 w-full min-w-0"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => (
@@ -191,7 +191,7 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                   delay: Math.min(idx * 0.03, 0.24),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex"
+                className="flex min-w-0 w-full"
               >
                 <ProjectCard project={project} showPreview={true} />
               </motion.div>

@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${project.name} | Jubair Amin Siyum`,
       description: project.summary,
-      url: `https://jubairamin.me/projects/${project.slug}`,
+      url: `https://jubairamin.pro/projects/${project.slug}`,
       images: project.coverImage ? [{ url: project.coverImage }] : undefined,
     },
   };
@@ -80,10 +80,10 @@ export default async function ProjectDetailPage({ params }: Props) {
       : "object-cover object-top";
 
   return (
-    <main className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+    <main className="w-full min-w-0 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 sm:space-y-12">
       {/* Breadcrumb */}
       <Reveal immediate direction="up" distance={10} duration={0.28}>
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/projects"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-secondary hover:text-accent transition-colors group"
@@ -107,7 +107,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <header className="space-y-6 pb-8 border-b-2 border-outline">
         <Reveal immediate direction="up" distance={14} delay={0.05} duration={0.36}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col items-start sm:flex-row sm:items-center gap-4 min-w-0">
               {project.logo && (
                 project.logoWide ? (
                   <div
@@ -141,11 +141,11 @@ export default async function ProjectDetailPage({ params }: Props) {
                   </div>
                 )
               )}
-              <div>
-                <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-tight">
+              <div className="min-w-0">
+                <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-ink leading-tight break-words">
                   {project.name}
                 </h1>
-                <p className="text-base sm:text-lg text-ink-secondary mt-1">
+                <p className="text-sm sm:text-lg text-ink-secondary mt-1">
                   {project.tagline}
                 </p>
               </div>
@@ -234,7 +234,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <span className="h-2.5 w-2.5 rounded-full border border-outline bg-amber-400" />
                 <span className="h-2.5 w-2.5 rounded-full border border-outline bg-emerald-500" />
               </div>
-              <span className="font-mono text-xs text-ink-secondary">{host}</span>
+              <span className="font-mono text-xs text-ink-secondary truncate max-w-[65%]">{host}</span>
             </div>
             <div className="relative aspect-[16/9] w-full bg-[#18191d]">
               <Image
@@ -266,8 +266,8 @@ export default async function ProjectDetailPage({ params }: Props) {
       )}
 
       {/* Body Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-8 space-y-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        <div className="lg:col-span-8 min-w-0 space-y-10">
           <Reveal>
             <section className="space-y-3">
               <h2 className="font-display text-2xl font-extrabold text-ink">Overview</h2>
@@ -340,7 +340,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
 
         {/* Sticky Sidebar */}
-        <aside className="lg:col-span-4 space-y-5">
+        <aside className="lg:col-span-4 min-w-0 space-y-5">
           <Reveal direction="left" distance={16}>
             <div className="card-surface rounded-lg p-5 space-y-4 lg:sticky lg:top-24">
               <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-muted">

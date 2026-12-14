@@ -23,7 +23,7 @@ export default function ContributionGraph() {
   const colorScheme = mounted && resolvedTheme === "dark" ? "dark" : "light";
 
   return (
-    <div className="card-surface rounded-lg p-6 space-y-5">
+    <div className="card-surface rounded-lg p-4 sm:p-6 space-y-5 w-full min-w-0">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
         <div>
           <a
