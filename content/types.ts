@@ -119,6 +119,7 @@ export interface Project {
   repoUrl?: string;
   logo?: string;
   logoWide?: boolean;
+  logoDarkBg?: boolean;
   coverImage?: string;
   coverFit?: "top" | "center" | "contain";
   bodyMarkdown?: string;

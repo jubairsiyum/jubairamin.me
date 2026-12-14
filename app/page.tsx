@@ -38,36 +38,50 @@ const TRUSTED_ORGS = [
     name: "e-Family Court BD",
     logo: "/images/projects/efamilycourt-logo.png",
     wide: false,
+    large: false,
+    darkBg: false,
   },
   {
     name: "Endow Corporation",
     logo: "/images/jobs/endow-corporation-official.png",
     wide: false,
+    large: false,
+    darkBg: false,
   },
   {
     name: "Endow Tech",
     logo: "/images/jobs/endow-tech-logo-light.svg",
     wide: true,
+    large: true,
+    darkBg: false,
   },
   {
     name: "Holistic Care UK",
-    logo: "/images/projects/holisticcare-logo.png",
+    logo: "/images/projects/holisticcare-ft-logo.png",
     wide: true,
+    large: true,
+    darkBg: false,
   },
   {
     name: "UP Group Asia",
     logo: "/images/projects/upgroup-logo.png",
     wide: false,
+    large: false,
+    darkBg: false,
   },
   {
     name: "Quantum Bytes MY",
     logo: "/images/projects/quantumbytes-logo.png",
     wide: true,
+    large: false,
+    darkBg: false,
   },
   {
     name: "Farhan Logistics",
     logo: "/images/projects/farhancargo-icon.png",
     wide: false,
+    large: false,
+    darkBg: true,
   },
 ];
 
@@ -250,22 +264,32 @@ export default function HomePage() {
             {TRUSTED_ORGS.map((org) => (
               <div
                 key={org.name}
-                className="inline-flex items-center gap-2 h-10 px-3 rounded-md border-2 border-outline bg-white text-slate-900 shadow-[2px_2px_0_0_var(--shadow-hard)]"
+                className={`inline-flex items-center gap-2 h-11 px-3.5 rounded-md border-2 border-outline shadow-[2px_2px_0_0_var(--shadow-hard)] ${
+                  org.darkBg
+                    ? "bg-[#16204d] text-white"
+                    : "bg-white text-slate-900"
+                }`}
               >
                 <Image
                   src={org.logo}
                   alt={org.name}
-                  width={org.wide ? 88 : 22}
-                  height={22}
+                  width={org.large ? 140 : org.wide ? 96 : 24}
+                  height={26}
                   className={
-                    org.wide
-                      ? "h-5 w-auto max-w-[88px] object-contain"
-                      : "h-5 w-5 object-contain shrink-0"
+                    org.large
+                      ? "h-6 w-auto max-w-[140px] object-contain"
+                      : org.wide
+                      ? "h-5 w-auto max-w-[96px] object-contain"
+                      : "h-6 w-6 object-contain shrink-0"
                   }
                   unoptimized={org.logo.endsWith(".svg")}
                 />
                 {!org.wide && (
-                  <span className="font-display text-xs font-bold text-slate-900 whitespace-nowrap">
+                  <span
+                    className={`font-display text-xs font-bold whitespace-nowrap ${
+                      org.darkBg ? "text-white" : "text-slate-900"
+                    }`}
+                  >
                     {org.name}
                   </span>
                 )}
@@ -317,7 +341,6 @@ export default function HomePage() {
               return (
                 <StaggerItem key={cap.id}>
                   <div className="card-interactive rounded-lg overflow-hidden h-full flex flex-col justify-between group">
-                    <div className={`h-1.5 w-full ${theme.topBar}`} aria-hidden="true" />
                     <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-3">

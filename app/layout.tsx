@@ -97,7 +97,10 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${bricolage.variable} ${spaceGrotesk.variable} ${gitlabmono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-canvas text-ink font-sans antialiased selection:bg-accent selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen flex flex-col bg-canvas text-ink font-sans antialiased selection:bg-accent selection:text-white"
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-accent focus:text-white focus:border-2 focus:border-outline focus:text-sm focus:font-semibold"

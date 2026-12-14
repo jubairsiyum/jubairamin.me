@@ -97,23 +97,31 @@ export default function ProjectCard({
             <div className="flex items-center gap-2 min-w-0">
               {project.logo ? (
                 project.logoWide ? (
-                  <div className="h-7 max-w-[100px] px-1.5 rounded-sm border border-outline bg-white flex items-center justify-center shrink-0 overflow-hidden">
+                  <div
+                    className={`h-8 max-w-[144px] px-2 rounded-sm border border-outline flex items-center justify-center shrink-0 overflow-hidden ${
+                      project.logoDarkBg ? "bg-[#16204d]" : "bg-white"
+                    }`}
+                  >
                     <Image
                       src={project.logo}
                       alt={`${project.name} logo`}
-                      width={92}
-                      height={22}
-                      className="h-4 w-auto max-w-[88px] object-contain"
+                      width={132}
+                      height={26}
+                      className="h-5 w-auto max-w-[128px] object-contain"
                       unoptimized={project.logo.endsWith(".svg")}
                     />
                   </div>
                 ) : (
-                  <div className="h-7 w-7 rounded-sm border border-outline bg-white p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div
+                    className={`h-8 w-8 rounded-sm border border-outline p-1 flex items-center justify-center shrink-0 overflow-hidden ${
+                      project.logoDarkBg ? "bg-[#16204d]" : "bg-white"
+                    }`}
+                  >
                     <Image
                       src={project.logo}
                       alt={`${project.name} logo`}
-                      width={22}
-                      height={22}
+                      width={24}
+                      height={24}
                       className="h-full w-full object-contain"
                       unoptimized={project.logo.endsWith(".svg")}
                     />
