@@ -9,16 +9,20 @@ interface ResumeModalProps {
   resumeURL?: string;
 }
 
-export default function ResumeModal({ isOpen, onClose, resumeURL }: ResumeModalProps) {
+export default function ResumeModal({
+  isOpen,
+  onClose,
+  resumeURL,
+}: ResumeModalProps) {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     }
 
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
@@ -40,48 +44,55 @@ export default function ResumeModal({ isOpen, onClose, resumeURL }: ResumeModalP
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4 animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resume-modal-title"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 overscroll-contain"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-7xl h-[95vh] bg-white dark:bg-zinc-900 rounded-xl shadow-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 flex flex-col animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-6xl h-[92vh] bg-surface border-8 border-ink shadow-brutal-xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex-shrink-0">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 bg-surface-cream border-b-4 border-ink shrink-0">
           <div className="flex items-center gap-3">
-            <div className="flex gap-2">
-              <div className="w-3 h-3 rounded-full bg-red-500"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div className="w-3 h-3 rounded-full bg-green-500"></div>
-            </div>
-            <span className="text-sm font-mono font-semibold dark:text-zinc-300 text-zinc-700">
-              $ cat resume.pdf
+            <span className="inline-block bg-brand text-white font-display font-black text-xs uppercase tracking-widest px-2.5 py-1 border-2 border-ink">
+              PDF
             </span>
+            <h2
+              id="resume-modal-title"
+              className="text-sm sm:text-base font-display font-black uppercase tracking-wider text-ink"
+            >
+              Jubair Amin — Resume
+            </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg transition-colors group"
-            aria-label="Close modal"
+            className="w-10 h-10 flex items-center justify-center border-4 border-ink bg-surface text-ink hover:bg-brand hover:text-white shadow-brutal-xs transition-colors duration-150 cursor-pointer"
+            aria-label="Close resume viewer"
             title="Close (Esc)"
           >
-            <BiX className="text-2xl dark:text-zinc-400 text-zinc-600 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors" />
+            <BiX className="text-2xl" aria-hidden="true" />
           </button>
         </div>
 
-        {/* PDF Content - Inline Display */}
-        <div className="flex-1 overflow-auto bg-zinc-100 dark:bg-zinc-950 p-4">
-          <div className="w-full h-full min-h-[600px] bg-white dark:bg-zinc-900 rounded-lg shadow-inner">
+        {/* PDF Content */}
+        <div className="flex-1 overflow-auto bg-surface-warm p-3 sm:p-4 overscroll-contain">
+          <div className="w-full h-full min-h-[540px] bg-white border-4 border-ink">
             {resumeURL ? (
               <iframe
                 src={`${resumeURL}#view=FitH&toolbar=0&navpanes=0`}
-                className="w-full h-full border-0 rounded-lg"
+                className="w-full h-full border-0"
                 title="Resume PDF Viewer"
-                style={{ minHeight: '600px' }}
+                style={{ minHeight: "540px" }}
               />
             ) : (
-              <div className="flex items-center justify-center h-full">
-                <p className="text-zinc-500 dark:text-zinc-400 font-mono text-sm">No resume URL available</p>
+              <div className="flex items-center justify-center h-full p-8">
+                <p className="text-muted font-mono text-sm">
+                  No resume URL available right now.
+                </p>
               </div>
             )}
           </div>

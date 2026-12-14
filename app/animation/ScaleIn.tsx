@@ -1,5 +1,5 @@
 "use client";
-import { motion, useInView, useAnimation } from "framer-motion";
+import { motion, useInView, useAnimation, useReducedMotion } from "framer-motion";
 import { useRef, useEffect, RefObject } from "react";
 
 interface ScaleInProps {
@@ -12,29 +12,34 @@ export const ScaleIn = ({ children, className, delay = 0 }: ScaleInProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const isInview = useInView(ref as RefObject<Element>, { once: true });
   const controls = useAnimation();
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (isInview) {
+    if (isInview || prefersReducedMotion) {
       controls.start("visible");
     }
-  }, [controls, isInview]);
+  }, [controls, isInview, prefersReducedMotion]);
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
       ref={ref}
       variants={{
-        hidden: { 
+        hidden: {
           opacity: 0,
-          scale: 0.8,
+          scale: 0.94,
         },
-        visible: { 
+        visible: {
           opacity: 1,
           scale: 1,
         },
       }}
       transition={{
-        duration: 0.5,
-        delay: delay,
+        duration: 0.4,
+        delay,
         ease: [0.22, 1, 0.36, 1],
       }}
       animate={controls}

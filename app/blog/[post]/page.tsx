@@ -1,4 +1,4 @@
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -6,13 +6,12 @@ import type { PostType } from "@/types";
 import { singlePostQuery } from "@/lib/sanity.query";
 import { PortableText, toPlainText } from "@portabletext/react";
 import { CustomPortableText } from "../../components/shared/CustomPortableText";
-import { BiChevronRight, BiSolidTime, BiTime } from "react-icons/bi";
+import { BiArrowBack, BiSolidTime } from "react-icons/bi";
 import { formatDate } from "../../utils/date";
 import SharePost from "../../components/shared/SharePost";
 import FeaturedPosts from "../../components/pages/FeaturedPosts";
 import { Slide } from "../../animation/Slide";
 import { urlFor } from "@/lib/sanity.image";
-import Buymeacoffee from "@/app/components/shared/Buymeacoffee";
 import Comments from "@/app/components/shared/Comments";
 import { HiCalendar, HiChat } from "react-icons/hi";
 import { sanityFetch } from "@/lib/sanity.client";
@@ -28,7 +27,6 @@ type Props = {
 const fallbackImage: string =
   "https://res.cloudinary.com/jubairamin/image/upload/v1763563395/blog_xkuntv.png";
 
-// Dynamic metadata for SEO
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { post: slug } = await params;
   const post: PostType = await sanityFetch({
@@ -41,26 +39,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     notFound();
   }
 
+  const twitterHandle = post.author?.twitterUrl
+    ? post.author.twitterUrl.split("twitter.com/")[1]
+    : undefined;
+
   return {
-    title: `${post.title}`,
+    title: `${post.title} | Jubair Amin`,
     metadataBase: new URL(`https://jubairamin.me/blog/${post.slug}`),
     description: post.description,
-    publisher: post.author.name,
+    publisher: post.author?.name,
     keywords: post.tags,
     alternates: {
       canonical:
         post.canonicalLink || `https://jubairamin.me/blog/${post.slug}`,
     },
     openGraph: {
-      images:
-        urlFor(post.coverImage?.image).width(1200).height(630).url() ||
-        fallbackImage,
+      images: post.coverImage?.image
+        ? urlFor(post.coverImage.image).width(1200).height(630).url()
+        : fallbackImage,
       url: `https://jubairamin.me/blog/${post.slug}`,
       title: post.title,
       description: post.description,
       type: "article",
       siteName: "jubairamin.me",
-      authors: post.author.name,
+      authors: post.author?.name,
       tags: post.tags,
       publishedTime: post._createdAt,
       modifiedTime: post._updatedAt || "",
@@ -68,11 +70,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       title: post.title,
       description: post.description,
-      images:
-        urlFor(post.coverImage?.image).width(680).height(340).url() ||
-        fallbackImage,
-      creator: `@${post.author.twitterUrl.split("twitter.com/")[1]}`,
-      site: `@${post.author.twitterUrl.split("twitter.com/")[1]}`,
+      images: post.coverImage?.image
+        ? urlFor(post.coverImage.image).width(680).height(340).url()
+        : fallbackImage,
+      ...(twitterHandle
+        ? { creator: `@${twitterHandle}`, site: `@${twitterHandle}` }
+        : {}),
       card: "summary_large_image",
     },
   };
@@ -86,129 +89,144 @@ export default async function Post({ params }: Props) {
     qParams: { slug },
   });
 
-  const words = toPlainText(post.body);
-
   if (!post) {
     notFound();
   }
 
-  return (
-    <main className="relative w-full min-h-screen">
-      {/* Grid pattern background */}
-      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white dark:to-zinc-950"></div>
-      </div>
+  const words = toPlainText(post.body);
 
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 -mt-16 pt-36 lg:pt-48 pb-12 lg:pb-20">
-        <header>
-          <Slide className="relative flex items-center gap-x-2 border-b-2 dark:border-zinc-800 border-zinc-300 pb-6 mb-10">
-            <Link
-              href="/blog"
-              className="whitespace-nowrap dark:text-zinc-400 text-zinc-400 hover:dark:text-white hover:text-zinc-700 text-sm font-mono border-b dark:border-zinc-700 border-zinc-300 hover:border-zinc-900 dark:hover:border-white transition-colors"
-            >
-              cd ..
-            </Link>
-            <BiChevronRight />
-            <p className="text-zinc-400 text-sm truncate font-mono">{post.title}</p>
-          </Slide>
+  return (
+    <main className="flex-1 bg-surface py-12 sm:py-20 relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-brutal-grid pointer-events-none opacity-40"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Breadcrumb */}
+        <header className="mb-10 pb-5 border-b-4 border-ink flex items-center gap-3 min-w-0">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 font-display font-black text-xs uppercase tracking-widest px-4 py-2 bg-surface border-4 border-ink shadow-brutal-xs hover:bg-ink hover:text-surface transition-colors duration-150 shrink-0"
+          >
+            <BiArrowBack className="w-4 h-4" aria-hidden="true" />
+            <span>Blog</span>
+          </Link>
+          <span className="font-mono font-bold text-muted" aria-hidden="true">
+            /
+          </span>
+          <p className="text-muted text-sm font-mono font-bold truncate min-w-0">
+            {post.title}
+          </p>
         </header>
 
         <article>
-          <Slide
-            className="grid lg:grid-cols-[70%,30%] grid-cols-1 gap-12 relative"
-            delay={0.1}
-          >
-            <div className="min-h-full">
-              <div className="flex items-center flex-wrap gap-4 text-sm mb-8 dark:text-zinc-400 text-zinc-600 font-mono">
-                <div className="flex items-center gap-x-2">
-                  <HiCalendar />
+          <Slide className="grid lg:grid-cols-[minmax(0,1fr)_340px] grid-cols-1 gap-10 lg:gap-12 relative">
+            <div className="min-w-0">
+              {/* Meta pills */}
+              <div className="flex items-center flex-wrap gap-3 text-xs mb-6 font-mono font-bold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-cream border-2 border-ink text-ink tabular-nums">
+                  <HiCalendar aria-hidden="true" />
                   <time dateTime={post.date ? post.date : post._createdAt}>
                     {post.date
                       ? formatDate(post.date)
                       : formatDate(post._createdAt)}
                   </time>
-                </div>
+                </span>
+
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-sky border-2 border-ink text-ink tabular-nums">
+                  <BiSolidTime aria-hidden="true" />
+                  <span>{readTime(words)}</span>
+                </span>
+
                 <Link
                   href="#comments"
-                  className="flex items-center gap-x-2 dark:text-blue-400 text-blue-600 hover:underline"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface border-2 border-ink text-ink hover:bg-brand hover:text-white transition-colors duration-150"
                 >
-                  <HiChat />
-                  <div className="#comments">Comments</div>
+                  <HiChat aria-hidden="true" />
+                  <span>Comments</span>
                 </Link>
-                <div className="flex items-center gap-x-2">
-                  <BiSolidTime />
-                  <div className="">{readTime(words)}</div>
-                </div>
               </div>
 
               <PageHeading title={post.title} description={post.description} />
 
-              <div className="relative w-full h-40 pt-[52.5%] mb-10">
+              <div className="relative w-full aspect-[16/9] border-4 border-ink shadow-brutal-lg overflow-hidden bg-black mb-10">
                 <Image
-                  className="rounded-lg border-2 dark:border-zinc-800 border-zinc-300 object-cover"
-                  layout="fill"
+                  className="object-cover"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 800px"
                   src={post.coverImage?.image || fallbackImage}
                   alt={post.coverImage?.alt || post.title}
-                  quality={100}
-                  placeholder={post.coverImage?.lqip ? `blur` : "empty"}
+                  quality={95}
+                  priority
+                  placeholder={post.coverImage?.lqip ? "blur" : "empty"}
                   blurDataURL={post.coverImage?.lqip || ""}
                 />
               </div>
 
-              <div className="mt-8 dark:text-zinc-400 text-zinc-600 leading-relaxed tracking-tight text-lg prose prose-lg dark:prose-invert max-w-none">
+              <div className="card-brutal p-6 sm:p-10">
                 <PortableText value={post.body} components={CustomPortableText} />
               </div>
             </div>
 
-            <aside className="flex flex-col gap-y-8 lg:sticky lg:top-24 lg:self-start">
-              <section className="p-6 bg-white dark:bg-zinc-900 border-2 border-zinc-300 dark:border-zinc-800 rounded-lg">
-                <p className="dark:text-zinc-500 text-zinc-500 text-xs font-mono mb-4 uppercase tracking-wider">
-                  Written By
-                </p>
-                <address className="flex items-center gap-x-3 not-italic">
-                  <div className="relative w-12 h-12 flex-shrink-0">
-                    <Image
-                      src={urlFor(post.author.photo.image)
-                        .width(80)
-                        .height(80)
-                        .url()}
-                      alt={post.author.photo.alt}
-                      layout="fill"
-                      className="dark:bg-zinc-800 bg-zinc-300 rounded-full object-cover border-2 border-zinc-300 dark:border-zinc-700"
-                    />
-                  </div>
-                  <div rel="author">
-                    <h3 className="font-semibold text-base tracking-tight">
-                      {post.author.name}
-                    </h3>
-                    <a
-                      href={post.author.twitterUrl}
-                      className="text-blue-500 text-sm font-mono hover:underline"
-                      rel="noreferrer noopener"
-                      target="_blank"
-                    >
-                      {`@${post.author.twitterUrl.split("twitter.com/")[1]}`}
-                    </a>
-                  </div>
-                </address>
-              </section>
+            {/* Sidebar */}
+            <aside className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
+              {post.author && (
+                <section className="p-6 bg-surface-elevated border-4 border-ink shadow-brutal-sm">
+                  <h3 className="font-display font-black uppercase tracking-widest text-xs text-brand mb-4">
+                    Written By
+                  </h3>
+                  <address className="flex items-center gap-x-4 not-italic">
+                    {post.author.photo?.image && (
+                      <div className="relative w-14 h-14 shrink-0 border-4 border-ink overflow-hidden bg-surface-cream">
+                        <Image
+                          src={urlFor(post.author.photo.image)
+                            .width(120)
+                            .height(120)
+                            .url()}
+                          alt={post.author.photo.alt || post.author.name}
+                          fill
+                          sizes="56px"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="font-display font-black uppercase text-base tracking-tight text-ink">
+                        {post.author.name}
+                      </p>
+                      {post.author.twitterUrl && (
+                        <a
+                          href={post.author.twitterUrl}
+                          className="text-brand text-xs font-mono font-bold hover:underline"
+                          rel="noreferrer noopener"
+                          target="_blank"
+                        >
+                          {`@${post.author.twitterUrl.split("twitter.com/")[1]}`}
+                        </a>
+                      )}
+                    </div>
+                  </address>
+                </section>
+              )}
 
-              <section className="p-6 bg-white dark:bg-zinc-900 border-2 border-zinc-300 dark:border-zinc-800 rounded-lg">
-                <h3 className="text-lg font-bold tracking-tight mb-4 font-mono">
-                  Tags
-                </h3>
-                <ul className="flex flex-wrap items-center gap-2 tracking-tight">
-                  {post.tags.map((tag, id) => (
-                    <li
-                      key={id}
-                      className="bg-zinc-100 dark:bg-zinc-800 border-2 border-zinc-300 dark:border-zinc-700 rounded-md px-3 py-1.5 text-sm font-mono hover:border-zinc-900 dark:hover:border-white transition-colors"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              {post.tags && post.tags.length > 0 && (
+                <section className="p-6 bg-surface-elevated border-4 border-ink shadow-brutal-sm">
+                  <h3 className="font-display font-black uppercase tracking-widest text-sm text-ink mb-4 border-b-4 border-ink inline-block pb-1">
+                    Tags
+                  </h3>
+                  <ul className="flex flex-wrap items-center gap-2">
+                    {post.tags.map((tag, id) => (
+                      <li
+                        key={id}
+                        className="bg-surface-warm border-2 border-ink px-3 py-1 text-xs font-mono font-bold uppercase text-ink"
+                      >
+                        #{tag}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
               <SharePost
                 title={post.title}
@@ -216,8 +234,8 @@ export default async function Post({ params }: Props) {
                 description={post.description}
               />
 
-              <section className="p-6 bg-white dark:bg-zinc-900 border-2 border-zinc-300 dark:border-zinc-800 rounded-lg">
-                <h3 className="text-lg font-bold tracking-tight mb-4 font-mono">
+              <section className="p-6 bg-surface-warm border-4 border-ink shadow-brutal-sm">
+                <h3 className="font-display font-black uppercase tracking-widest text-sm text-ink mb-4 border-b-4 border-ink inline-block pb-1">
                   Featured
                 </h3>
                 <FeaturedPosts params={slug} />
@@ -228,19 +246,14 @@ export default async function Post({ params }: Props) {
 
         <section
           id="comments"
-          className="max-w-4xl mt-16 border-t-2 dark:border-zinc-800 border-zinc-300 pt-16"
+          className="max-w-4xl mt-16 border-t-8 border-ink pt-12"
         >
-          <h3 className="text-3xl lg:text-4xl font-bold tracking-tight mb-8 font-incognito">
-            Comments
-          </h3>
-          <Comments />
-        </section>
-
-        <section className="max-w-4xl pt-16">
-          <h3 className="text-3xl lg:text-4xl font-bold tracking-tight mb-8 font-incognito">
-            Support
-          </h3>
-          <Buymeacoffee />
+          <h2 className="font-display font-black uppercase tracking-tighter text-3xl sm:text-4xl text-ink mb-8">
+            Discussion<span className="text-brand">.</span>
+          </h2>
+          <div className="card-brutal p-6">
+            <Comments />
+          </div>
         </section>
       </div>
     </main>

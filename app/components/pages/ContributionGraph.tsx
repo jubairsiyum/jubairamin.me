@@ -1,136 +1,124 @@
 "use client";
+
 import { useTheme } from "next-themes";
 import { GitHubCalendar } from "react-github-calendar";
 import { github } from "@/app/data/contribution-graph-theme";
-import { useState, useEffect } from "react";
-import YearButton from "../shared/YearButton";
+import { useState, useSyncExternalStore } from "react";
 import { getGitHubYears } from "@/app/utils/calculate-years";
 import EmptyState from "../shared/EmptyState";
 import { IoIosAnalytics } from "react-icons/io";
 import { BiLogoGithub } from "react-icons/bi";
 
+const emptySubscribe = () => () => {};
+
 export default function ContributionGraph() {
   const [calendarYear, setCalendarYear] = useState<number | undefined>(
     undefined
   );
-  const { theme, systemTheme } = useTheme();
-  const [serverTheme, setServerTheme] = useState<"light" | "dark" | undefined>(
-    undefined
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
   );
-  const scheme =
-    theme === "light" ? "light" : theme === "dark" ? "dark" : systemTheme;
 
-  // Set theme only after rendering to avoid mismatch between client and server
-  // https://github.com/vercel/next.js/issues/10608#issuecomment-589073831
-  useEffect(() => {
-    setServerTheme(scheme);
-  }, [scheme]);
+  const scheme: "light" | "dark" =
+    mounted && resolvedTheme === "dark" ? "dark" : "light";
 
-  const today = new Date().getFullYear();
   const username = process.env.NEXT_PUBLIC_GITHUB_USERNAME;
   const joinYear = Number(process.env.NEXT_PUBLIC_GITHUB_JOIN_YEAR);
   const years = getGitHubYears(joinYear);
 
-  if (!username || !joinYear)
+  if (!username || !joinYear) {
     return (
       <EmptyState
         icon={<IoIosAnalytics />}
-        title="Unable to load Contribution Graph"
-        message="We could not find any GitHub credentials added to the .env file. To display the graph, provide your username and the year you joined GitHub"
+        title="Unable to Load Contribution Graph"
+        message="Add NEXT_PUBLIC_GITHUB_USERNAME and NEXT_PUBLIC_GITHUB_JOIN_YEAR to your environment variables to display your GitHub activity."
       />
     );
+  }
 
   return (
-    <div className="w-full bg-white dark:bg-zinc-900/95 border border-zinc-200/50 dark:border-white/10 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.35)] dark:shadow-[0_0_50px_rgba(0,0,0,0.6)] overflow-hidden">
-      {/* Premium Card Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 lg:px-6 py-4 bg-zinc-50/50 dark:bg-zinc-800/30 border-b border-zinc-200 dark:border-zinc-800/50">
+    <div className="w-full card-brutal overflow-hidden">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-5 lg:px-6 py-4 bg-surface-cream border-b-4 border-ink">
         <div className="flex items-center gap-3">
-          <BiLogoGithub className="text-xl dark:text-zinc-300 text-zinc-700" />
+          <div className="w-10 h-10 bg-surface border-2 border-ink shadow-brutal-xs flex items-center justify-center shrink-0">
+            <BiLogoGithub className="text-2xl text-ink" aria-hidden="true" />
+          </div>
           <div>
-            <h3 className="text-lg font-semibold dark:text-white text-zinc-900 tracking-tight">
+            <h3 className="font-display font-black uppercase tracking-tight text-lg text-ink">
               GitHub Activity
             </h3>
-            <p className="text-xs font-mono dark:text-zinc-500 text-zinc-500 mt-0.5">
-              {calendarYear ? `Contributions in ${calendarYear}` : `All time contributions`}
+            <p className="text-xs font-mono font-bold text-muted tabular-nums">
+              {calendarYear
+                ? `Contributions in ${calendarYear}`
+                : "Last 12 months of commits"}
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {years.slice(0, 5).map((year) => (
-            <button
-              key={year}
-              onClick={() => setCalendarYear(year === calendarYear ? undefined : year)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 ${
-                year === calendarYear
-                  ? "bg-gradient-to-r from-green-500 to-teal-500 text-white shadow-md scale-105"
-                  : "bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 dark:text-zinc-300 text-zinc-700 hover:border-zinc-900 dark:hover:border-zinc-500 hover:scale-105"
-              }`}
-              title={`View contributions for ${year}`}
-            >
-              {year}
-            </button>
-          ))}
+
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter contributions by year"
+        >
+          {years.slice(0, 5).map((year) => {
+            const isSelected = year === calendarYear;
+            return (
+              <button
+                key={year}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setCalendarYear(isSelected ? undefined : year)}
+                className={`px-3 py-1.5 text-xs font-display font-black uppercase tracking-wider border-2 border-ink tabular-nums transition-[transform,background-color,color] duration-150 cursor-pointer ${
+                  isSelected
+                    ? "bg-brand text-white shadow-brutal-xs -translate-y-0.5"
+                    : "bg-surface text-ink hover:bg-ink hover:text-surface"
+                }`}
+                title={`View contributions for ${year}`}
+              >
+                {year}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* GitHub Calendar */}
-      <div className="px-5 lg:px-6 py-4 overflow-hidden">
-        <div className="w-full contribution-graph" style={{ maxWidth: '100%' }}>
+      {/* Calendar Body */}
+      <div className="px-5 lg:px-6 py-6 bg-surface-elevated overflow-x-auto">
+        <div className="w-full min-w-[640px] contribution-graph">
           <GitHubCalendar
             username={username}
             theme={github}
-            colorScheme={serverTheme}
-            blockSize={12}
+            colorScheme={scheme}
+            blockSize={13}
             year={calendarYear}
-            style={{ width: '100%' }}
+            style={{ width: "100%" }}
           />
         </div>
       </div>
 
-      {/* Footer with Enhanced Info */}
-      <div className="px-5 lg:px-6 py-3 bg-zinc-50/30 dark:bg-zinc-800/20 border-t border-zinc-200 dark:border-zinc-800/50">
-        <div className="flex items-center gap-2 text-xs font-mono dark:text-zinc-400 text-zinc-600">
-          <BiLogoGithub className="text-base" />
-          <span>
-            <span className="dark:text-green-400 text-green-600 font-bold">●</span> Data synced from GitHub
-          </span>
-          <span className="dark:text-zinc-600 text-zinc-400">•</span>
-          <a 
-            href={`https://github.com/${username}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="dark:text-zinc-300 text-zinc-700 hover:dark:text-white hover:text-zinc-900 transition-colors underline-offset-2 hover:underline font-medium"
-          >
-            @{username}
-          </a>
+      {/* Footer */}
+      <div className="px-5 lg:px-6 py-3.5 bg-surface-warm border-t-4 border-ink flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-ink">
+          <span
+            aria-hidden="true"
+            className="inline-block w-2.5 h-2.5 bg-brand border border-ink"
+          />
+          <span>Synced live from GitHub</span>
         </div>
+        <a
+          href={`https://github.com/${username}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-display font-black text-xs uppercase tracking-widest text-ink hover:text-brand underline decoration-2 underline-offset-4 transition-colors duration-150"
+          translate="no"
+        >
+          @{username} ↗
+        </a>
       </div>
-
-      <style jsx global>{`
-        /* Remove blank space - hide the rightmost element group */
-        .contribution-graph svg > g:last-child {
-          display: none !important;
-        }
-        /* Force full width */
-        .contribution-graph,
-        .contribution-graph > *,
-        .contribution-graph svg {
-          width: 100% !important;
-          max-width: 100% !important;
-        }
-        .contribution-graph svg {
-          height: auto !important;
-          display: block !important;
-        }
-        .contribution-graph rect {
-          transition: all 200ms ease;
-          cursor: pointer;
-        }
-        .contribution-graph rect:hover {
-          transform: scale(1.1);
-          filter: brightness(1.25);
-        }
-      `}</style>
     </div>
   );
 }

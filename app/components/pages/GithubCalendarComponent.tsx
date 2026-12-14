@@ -4,28 +4,30 @@ import { BiGitBranch } from "react-icons/bi";
 
 export default function GithubCalendarComponent() {
   return (
-    <section className="mt-16 lg:mt-20">
-      <FadeIn delay={0.16}>
-        <div className="mb-6">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="h-1 w-12 bg-gradient-to-r from-green-500 to-teal-500"></div>
-            <div className="inline-flex items-center gap-3 px-4 py-2 border-2 border-zinc-300 dark:border-zinc-800 rounded-md bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
-              <BiGitBranch />
-              <span className="text-sm font-mono font-semibold dark:text-zinc-300 text-zinc-700">
-                {'<'} Activity {'/>'}
-              </span>
+    <section className="py-20 sm:py-28 border-b-8 border-ink bg-surface">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FadeIn>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+            <div>
+              <div className="inline-flex items-center gap-2 bg-surface-mint text-ink px-3.5 py-1.5 font-display font-black uppercase tracking-widest text-xs border-4 border-ink shadow-brutal-xs -rotate-1 mb-4">
+                <BiGitBranch className="w-4 h-4" aria-hidden="true" />
+                <span>Open Source Activity</span>
+              </div>
+              <h2 className="font-display font-black uppercase tracking-tighter text-4xl sm:text-5xl lg:text-6xl leading-[0.9] text-ink">
+                Contribution <span className="text-brand">Graph</span>
+              </h2>
             </div>
-            <div className="h-1 flex-1 bg-gradient-to-r from-teal-500 to-transparent"></div>
+            <p className="text-muted font-bold text-xs sm:text-sm uppercase tracking-[0.16em] max-w-sm border-l-4 border-ink pl-4">
+              Daily commits, pull requests, and shipping streaks synced straight
+              from GitHub.
+            </p>
           </div>
-          <h2 className="font-incognito text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl font-bold tracking-tight dark:text-white text-zinc-900">
-            Contribution Graph
-          </h2>
-        </div>
-      </FadeIn>
+        </FadeIn>
 
-      <FadeIn delay={0.18}>
-        <ContributionGraph />
-      </FadeIn>
+        <FadeIn delay={0.1}>
+          <ContributionGraph />
+        </FadeIn>
+      </div>
     </section>
   );
 }

@@ -5,49 +5,58 @@ export default function Table({ value }: { value: TableValueProps }) {
   const tableContent = table?.rows;
 
   if (!tableContent || tableContent.length < 1) {
-    return <p>Table Data Missing</p>;
+    return <p className="text-muted font-mono text-sm">Table data missing.</p>;
   }
 
   const [tableHeading, ...tableBody] = tableContent.map((t) => t.cells);
 
   if (!tableHeading || tableBody.length < 1) {
-    return <p>Table must have at least one cell.</p>;
+    return (
+      <p className="text-muted font-mono text-sm">
+        Table must have at least one row.
+      </p>
+    );
   }
 
   return (
-    <table className="border dark:border-zinc-800 border-zinc-200 w-full text-base my-4">
-      {caption && (
-        <caption className="text-lg font-incognito font-medium my-1">
-          {caption}
-        </caption>
-      )}
-      <thead className="bg-zinc-50 dark:bg-[#141414] border-b dark:border-zinc-800 border-zinc-200 text-left">
-        <tr className="divide-x divide-zinc-200 dark:divide-zinc-800">
-          {tableHeading.map((heading) => (
-            <th
-              key={heading}
-              scope="col"
-              className="font-medium text-lg font-incognito px-3 py-2"
-            >
-              {heading}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {tableBody.map((row, index) => (
-          <tr
-            key={index}
-            className="divide-x divide-zinc-200 dark:divide-zinc-800 border dark:border-zinc-800 border-zinc-200"
-          >
-            {row.map((cell) => (
-              <td key={cell} className="px-3 py-2">
-                {cell}
-              </td>
+    <div className="my-8 overflow-x-auto border-4 border-ink shadow-brutal-sm">
+      <table className="w-full text-sm sm:text-base border-collapse bg-surface-elevated">
+        {caption && (
+          <caption className="text-base font-display font-black uppercase tracking-wider py-3 px-4 bg-surface-cream border-b-4 border-ink text-left text-ink">
+            {caption}
+          </caption>
+        )}
+        <thead className="bg-ink text-surface text-left">
+          <tr>
+            {tableHeading.map((heading, idx) => (
+              <th
+                key={`${heading}-${idx}`}
+                scope="col"
+                className="font-display font-black uppercase tracking-wider text-xs sm:text-sm px-4 py-3 border-r-2 border-surface/20 last:border-r-0"
+              >
+                {heading}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {tableBody.map((row, rowIndex) => (
+            <tr
+              key={rowIndex}
+              className="border-t-2 border-ink odd:bg-surface-elevated even:bg-surface-warm"
+            >
+              {row.map((cell, cellIndex) => (
+                <td
+                  key={`${rowIndex}-${cellIndex}`}
+                  className="px-4 py-3 border-r-2 border-ink/20 last:border-r-0 text-ink font-medium tabular-nums"
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

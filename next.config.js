@@ -13,7 +13,16 @@ const nextConfig = {
       { hostname: "images.unsplash.com" },
       { hostname: "cdn.jsdelivr.net" },
       { hostname: "cdn.simpleicons.org" },
+      { hostname: "cdn.worldvectorlogo.com" },
+      { hostname: "elementor.com" },
+      { hostname: "cdn.shopify.com" },
+      { hostname: "raw.githubusercontent.com" },
+      { hostname: "cursor.com" },
+      { hostname: "www.dbvis.com" },
     ],
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   async headers() {
     return [

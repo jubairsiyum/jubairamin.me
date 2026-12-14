@@ -12,36 +12,38 @@ export default async function Heroes() {
   });
 
   return (
-    <section className="mt-32 max-w-5xl">
-      <Slide delay={0.17}>
-        <h2 className="text-4xl mb-4 font-bold tracking-tight">Heroes</h2>
-        <p className="dark:text-zinc-400 text-zinc-600 max-w-2xl">
+    <section className="mt-20 max-w-5xl">
+      <Slide delay={0.1}>
+        <h2 className="font-display font-black uppercase tracking-tight text-4xl mb-4 text-ink">
+          Heroes
+        </h2>
+        <p className="text-muted font-medium max-w-2xl">
           Inspired by{" "}
           <RefLink
             href="https://rafa.design"
-            className="dark:text-blue-400 text-blue-500 underline"
+            className="text-brand font-bold underline underline-offset-4"
           >
             Rafael Condo&apos;s
           </RefLink>{" "}
-          heroes list, here&apos;s my own curated lineup of code conjurers and
-          digital dynamos that I&apos;m absolutely stoked to meet someday.{" "}
-          <strong className="font-semibold">
-            &quot;In no particular order&quot;
+          heroes list, here&apos;s my curated lineup of builders and engineers
+          I&apos;d love to meet someday.{" "}
+          <strong className="font-black text-ink">
+            &ldquo;In no particular order&rdquo;
           </strong>
         </p>
       </Slide>
 
-      <ul className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6 mt-12 tracking-tight">
+      <ul className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-4 mt-10">
         {heroes.map((heroe) => (
           <li
             key={heroe._id}
-            className="flex items-center gap-x-2 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-md px-2 py-1"
+            className="flex items-center gap-x-2 bg-surface-elevated border-4 border-ink shadow-brutal-xs px-3 py-2"
           >
             <EasterEgg isMet={heroe.met} />
             <RefLink
               href={heroe.url}
-              className={`font-incognito tracking-wide hover:underline ${
-                heroe.met && "dark:text-green-300 text-green-800"
+              className={`font-display font-bold tracking-wide hover:underline ${
+                heroe.met ? "text-brand" : "text-ink"
               }`}
             >
               {heroe.name}

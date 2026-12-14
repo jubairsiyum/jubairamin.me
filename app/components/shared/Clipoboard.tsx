@@ -12,16 +12,27 @@ export default function Clipoboard({ content }: { content: string }) {
     setStatus(true);
 
     setTimeout(() => {
-      setStatus((status) => !status);
+      setStatus(false);
     }, 1500);
   }
 
   return (
-    <button onClick={handleClipboard}>
+    <button
+      type="button"
+      onClick={handleClipboard}
+      aria-label={status ? "Copied code to clipboard" : "Copy code to clipboard"}
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 border-2 border-ink bg-surface text-ink hover:bg-brand hover:text-white font-mono text-xs font-bold uppercase transition-colors duration-150 cursor-pointer"
+    >
       {!status ? (
-        <BiCopy />
+        <>
+          <BiCopy aria-hidden="true" />
+          <span>Copy</span>
+        </>
       ) : (
-        <RiCheckboxCircleFill className="text-secondary-color transition" />
+        <>
+          <RiCheckboxCircleFill className="text-green-600" aria-hidden="true" />
+          <span>Copied</span>
+        </>
       )}
     </button>
   );

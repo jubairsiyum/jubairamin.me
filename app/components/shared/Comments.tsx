@@ -5,13 +5,8 @@ import Giscus from "@giscus/react";
 import { giscusRepo, giscusRepoId, giscusCategoryId } from "@/lib/env.api";
 
 export default function Comments() {
-  const theme = useTheme();
-  const giscusTheme =
-    theme.theme === "light"
-      ? "light"
-      : theme.theme === "dark"
-      ? "transparent_dark"
-      : "dark";
+  const { resolvedTheme } = useTheme();
+  const giscusTheme = resolvedTheme === "dark" ? "transparent_dark" : "light";
 
   return (
     <Giscus

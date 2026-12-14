@@ -9,15 +9,19 @@ export default function YearButton({
   currentYear: number | undefined;
   onClick?: MouseEventHandler<HTMLButtonElement>;
 }) {
+  const isSelected = year === currentYear;
+
   return (
     <button
+      type="button"
       onClick={onClick}
-      className={`rounded-md text-center px-3 py-1.5 border-2 transition-all duration-200 text-xs font-mono font-semibold hover:scale-105 ${
-        year === currentYear
-          ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-white"
-          : "bg-white dark:bg-zinc-900 border-zinc-300 dark:border-zinc-800 hover:border-zinc-900 dark:hover:border-white dark:text-white text-zinc-800"
+      aria-pressed={isSelected}
+      className={`text-center px-3 py-1.5 border-2 border-ink text-xs font-display font-black uppercase tracking-wider tabular-nums transition-[transform,background-color,color] duration-150 cursor-pointer ${
+        isSelected
+          ? "bg-brand text-white shadow-brutal-xs -translate-y-0.5"
+          : "bg-surface text-ink hover:bg-ink hover:text-surface"
       }`}
-      title={`View Graph for the year ${year}`}
+      title={`View graph for ${year}`}
     >
       {year}
     </button>

@@ -11,26 +11,36 @@ export default function Accordion({
   question: string;
   answer: string;
 }) {
-  const [active, setActive] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
 
   return (
-    <div
-      className={`grid gap-y-2 border-b dark:border-zinc-800 border-zinc-200 my-4 duration-200 ${active === id ? "grid-rows-full pb-4" : "grid-rows-fit pb-0"}`}
-    >
-      <div
-        className={`flex items-center justify-between gap-x-2 cursor-pointer selection:bg-transparent`}
-        onClick={() => setActive(active === id ? null : id)}
+    <div className="border-4 border-ink bg-surface-elevated shadow-brutal-sm my-4">
+      <button
+        type="button"
+        id={`accordion-trigger-${id}`}
+        aria-expanded={open}
+        aria-controls={`accordion-panel-${id}`}
+        onClick={() => setOpen((prev) => !prev)}
+        className="w-full flex items-center justify-between gap-x-4 p-5 text-left font-display font-black text-lg text-ink hover:text-brand transition-colors duration-150 cursor-pointer"
       >
-        <h3 className="text-lg mb-1 dark:text-white text-zinc-700">
-          {question}
-        </h3>
-        <button className="p-1 rounded-full text-sm cursor-[inherit] duration-100 dark:bg-primary-bg bg-secondary-bg">
-          {active === id ? <BiMinus /> : <BiPlus />}
-        </button>
-      </div>
-      <p className="dark:text-zinc-400 text-zinc-600 overflow-hidden">
-        {answer}
-      </p>
+        <span>{question}</span>
+        <span
+          aria-hidden="true"
+          className="w-8 h-8 shrink-0 flex items-center justify-center border-2 border-ink bg-surface-cream text-ink"
+        >
+          {open ? <BiMinus /> : <BiPlus />}
+        </span>
+      </button>
+      {open && (
+        <div
+          id={`accordion-panel-${id}`}
+          role="region"
+          aria-labelledby={`accordion-trigger-${id}`}
+          className="px-5 pb-5 pt-3 border-t-4 border-ink text-muted font-medium leading-relaxed"
+        >
+          {answer}
+        </div>
+      )}
     </div>
   );
 }

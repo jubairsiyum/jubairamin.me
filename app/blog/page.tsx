@@ -20,31 +20,27 @@ export const metadata: Metadata = {
 
 export default async function Blog() {
   return (
-    <main className="relative w-full min-h-screen">
-      {/* Grid pattern background */}
-      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white dark:to-zinc-950"></div>
-        <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-green-500/20 to-transparent"></div>
-        <div className="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-teal-500/20 to-transparent"></div>
-      </div>
+    <main className="flex-1 bg-surface py-16 sm:py-24 relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-brutal-grid pointer-events-none opacity-50"
+      />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 -mt-16 pt-36 lg:pt-48 pb-12 lg:pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <PageHeading
+          eyebrow="Technical Writing"
           title="Blog"
-          description="Welcome to my blog domain where I share personal stories about things I've learned, projects I'm hacking on and just general findings. I also write for other publications."
+          description="Deep dives, backend architecture notes, and practical stories from projects I’m hacking on and lessons learned in production."
         >
           <Social type="publication" />
         </PageHeading>
 
-        <Slide delay={0.1}>
-          <div className="flex items-center gap-4 mb-10">
-            <div className="h-1 w-12 bg-gradient-to-r from-green-500 to-teal-500"></div>
-            <div className="inline-flex items-center gap-3 px-4 py-2 border-2 border-zinc-300 dark:border-zinc-800 rounded-md bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
-              <BiDetail />
-              <h2 className="text-sm font-mono font-semibold dark:text-zinc-300 text-zinc-700">{'<'} Explore All {'/>'}</h2>
-            </div>
-            <div className="h-1 flex-1 bg-gradient-to-r from-teal-500 to-transparent"></div>
+        <Slide delay={0.08}>
+          <div className="flex items-center gap-4 mb-10 border-b-4 border-ink pb-5">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-surface-cream border-4 border-ink shadow-brutal-xs font-display font-black text-xs uppercase tracking-widest text-ink">
+              <BiDetail className="w-4 h-4" aria-hidden="true" />
+              <span>All Articles</span>
+            </span>
           </div>
           <Posts />
         </Slide>

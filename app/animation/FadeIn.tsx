@@ -1,5 +1,5 @@
 "use client";
-import { motion, useInView, useAnimation } from "framer-motion";
+import { motion, useInView, useAnimation, useReducedMotion } from "framer-motion";
 import { useRef, useEffect, RefObject } from "react";
 
 interface FadeInProps {
@@ -9,46 +9,54 @@ interface FadeInProps {
   direction?: "up" | "down" | "left" | "right";
 }
 
-export const FadeIn = ({ 
-  children, 
-  className, 
+export const FadeIn = ({
+  children,
+  className,
   delay = 0,
-  direction = "up" 
+  direction = "up",
 }: FadeInProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const isInview = useInView(ref as RefObject<Element>, { once: true, margin: "-100px" });
+  const isInview = useInView(ref as RefObject<Element>, {
+    once: true,
+    margin: "-60px",
+  });
   const controls = useAnimation();
+  const prefersReducedMotion = useReducedMotion();
 
   const directionOffset = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { y: 0, x: 40 },
-    right: { y: 0, x: -40 },
+    up: { y: 24, x: 0 },
+    down: { y: -24, x: 0 },
+    left: { y: 0, x: 24 },
+    right: { y: 0, x: -24 },
   };
 
   useEffect(() => {
-    if (isInview) {
+    if (isInview || prefersReducedMotion) {
       controls.start("visible");
     }
-  }, [controls, isInview]);
+  }, [controls, isInview, prefersReducedMotion]);
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
       ref={ref}
       variants={{
-        hidden: { 
+        hidden: {
           opacity: 0,
-          ...directionOffset[direction]
+          ...directionOffset[direction],
         },
-        visible: { 
+        visible: {
           opacity: 1,
           y: 0,
-          x: 0
+          x: 0,
         },
       }}
       transition={{
-        duration: 0.6,
-        delay: delay,
+        duration: 0.45,
+        delay,
         ease: [0.22, 1, 0.36, 1],
       }}
       animate={controls}

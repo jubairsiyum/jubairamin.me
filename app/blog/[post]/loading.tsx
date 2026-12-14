@@ -1,28 +1,19 @@
 export default function Loading() {
   return (
-    <div className="max-w-7xl mx-auto md:px-16 px-6">
-      <div className="flex items-center gap-x-6 mb-10">
-        <span className="w-12 h-7 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse"></span>
-        <span className="w-1/3 h-7 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse"></span>
-      </div>
-
-      <div className="flex lg:flex-row flex-col items-start justify-between">
-        <div className="w-full flex flex-col gap-x-6">
-          <div className="flex items-center gap-4 mb-6">
-            <span className="lg:w-28 w-full h-7 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse"></span>
-            <span className="lg:w-28 w-full h-7 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse"></span>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-10">
+        <div>
+          <div className="h-14 w-3/4 bg-surface-cream border-4 border-ink mb-6 animate-pulse" />
+          <div className="w-full aspect-[16/9] bg-surface-warm border-4 border-ink shadow-brutal mb-8 animate-pulse" />
+          <div className="space-y-4">
+            <div className="h-5 w-full bg-surface-warm border-2 border-ink animate-pulse" />
+            <div className="h-5 w-5/6 bg-surface-warm border-2 border-ink animate-pulse" />
+            <div className="h-5 w-4/6 bg-surface-warm border-2 border-ink animate-pulse" />
           </div>
-
-          <span className="lg:w-[90%] w-full h-14 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse mb-4"></span>
-          <span className="lg:w-[90%] w-full h-8 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse mb-12"></span>
-          <span className="lg:w-[90%] w-full lg:h-[500px] h-96 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse"></span>
         </div>
-
-        <div className="flex flex-col items-center gap-4">
-          <span className="lg:w-60 w-full lg:h-32 h-28 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse"></span>
-          <span className="lg:w-60 w-full lg:h-32 h-28 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse"></span>
-          <span className="lg:w-60 w-full lg:h-32 h-28 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse"></span>
-          <span className="lg:w-60 w-full lg:h-32 h-28 dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-sm animate-pulse"></span>
+        <div className="space-y-6">
+          <div className="h-36 bg-surface-warm border-4 border-ink shadow-brutal-sm animate-pulse" />
+          <div className="h-44 bg-surface-cream border-4 border-ink shadow-brutal-sm animate-pulse" />
         </div>
       </div>
     </div>

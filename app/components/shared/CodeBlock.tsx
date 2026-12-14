@@ -16,7 +16,6 @@ import json from "refractor/json";
 import java from "refractor/java";
 import Clipoboard from "./Clipoboard";
 
-// Supported languages: https://prismjs.com/#supported-languages
 registerLanguage(js);
 registerLanguage(ts);
 registerLanguage(jsx);
@@ -43,16 +42,20 @@ type codeTypes = {
 
 export default function CodeBlock({ value }: codeTypes) {
   return (
-    <div className="my-6">
-      <div className="flex items-center justify-between bg-zinc-50 dark:bg-[#141414] border dark:border-zinc-800 border-zinc-200 rounded-t-lg px-4 py-3 translate-y-2">
-        {value.filename && <p className="text-sm">{value.filename}</p>}
+    <div className="my-8 border-4 border-ink shadow-brutal overflow-hidden">
+      <div className="flex items-center justify-between bg-surface-cream border-b-4 border-ink px-4 py-2.5">
+        <p className="text-xs font-mono font-bold uppercase tracking-wider text-ink">
+          {value.filename || value.language || "code"}
+        </p>
         <Clipoboard content={value.code} />
       </div>
-      <Refractor
-        language={value.language ?? "jsx"}
-        value={value.code}
-        className="text-sm border-x border-b dark:border-zinc-800 border-zinc-200 rounded-b-lg tracking-normal"
-      />
+      <div className="overflow-x-auto bg-[#141417]">
+        <Refractor
+          language={value.language ?? "jsx"}
+          value={value.code}
+          className="text-sm tracking-normal !m-0 !rounded-none !border-0"
+        />
+      </div>
     </div>
   );
 }

@@ -18,15 +18,17 @@ export default function SharePost({ title, slug, description }: props) {
   const options = [
     {
       icon: BiLogoTwitter,
-      name: "Twitter",
+      name: "X / Twitter",
       shareUrl: `https://twitter.com/intent/tweet?text=${encodeURIComponent(
         "Thank you @jubair_siyum for writing this post."
-      )}.%0A%0A${title}%0A%0A${blog}${slug}`,
+      )}.%0A%0A${encodeURIComponent(title)}%0A%0A${blog}${slug}`,
     },
     {
       icon: BiLogoLinkedinSquare,
       name: "LinkedIn",
-      shareUrl: `https://linkedin.com/sharing/share-offsite/?url=${blog}${slug}&title=${title}&summary=${description}`,
+      shareUrl: `https://linkedin.com/sharing/share-offsite/?url=${blog}${slug}&title=${encodeURIComponent(
+        title
+      )}&summary=${encodeURIComponent(description)}`,
     },
     {
       icon: BiLogoFacebookSquare,
@@ -37,8 +39,8 @@ export default function SharePost({ title, slug, description }: props) {
       icon: BiLogoWhatsapp,
       name: "WhatsApp",
       shareUrl: `https://api.whatsapp.com/send?text=${encodeURIComponent(
-        "Read this amazing article by Jubair Amin"
-      )}.%0A%0A${title}%0A%0A${blog}${slug}`,
+        "Read this article by Jubair Amin"
+      )}.%0A%0A${encodeURIComponent(title)}%0A%0A${blog}${slug}`,
     },
   ];
 
@@ -51,17 +53,20 @@ export default function SharePost({ title, slug, description }: props) {
   };
 
   return (
-    <section className="border-b dark:border-zinc-800 border-zinc-200 pb-10">
-      <h3 className="text-xl font-semibold tracking-tight mb-4">Share Post</h3>
+    <section className="p-6 bg-surface-cream border-4 border-ink shadow-brutal-sm">
+      <h3 className="font-display font-black uppercase tracking-widest text-sm text-ink mb-4 border-b-4 border-ink inline-block pb-1">
+        Share Post
+      </h3>
 
-      <div className="flex flex-wrap items-center gap-2 tracking-tight">
-        {options.map((data, id) => (
+      <div className="flex flex-wrap items-center gap-3">
+        {options.map((data) => (
           <button
-            key={id}
+            type="button"
+            key={data.name}
             onClick={() => openPopup(data.shareUrl)}
             title={`Share to ${data.name}`}
             aria-label={`Share to ${data.name}`}
-            className="w-12 h-12 p-2 grid place-content-center text-2xl dark:bg-primary-bg bg-zinc-100 border dark:border-zinc-800 border-zinc-200 rounded-md"
+            className="w-12 h-12 grid place-content-center text-2xl bg-surface text-ink border-4 border-ink shadow-brutal-xs hover:bg-brand hover:text-white hover:-translate-y-0.5 transition-[transform,background-color,color] duration-150 cursor-pointer"
           >
             <data.icon aria-hidden="true" />
           </button>

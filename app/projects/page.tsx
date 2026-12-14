@@ -9,7 +9,7 @@ import { sanityFetch } from "@/lib/sanity.client";
 import PageHeading from "../components/shared/PageHeading";
 
 export const metadata: Metadata = {
-  title: "Project | Jubair Amin",
+  title: "Projects | Jubair Amin",
   metadataBase: new URL("https://jubairamin.me/projects"),
   description: "Explore projects built by Jubair Amin",
   openGraph: {
@@ -21,6 +21,13 @@ export const metadata: Metadata = {
   },
 };
 
+const CARD_TINTS = [
+  "bg-surface-cream",
+  "bg-surface-sky",
+  "bg-surface-mint",
+  "bg-surface-lavender",
+];
+
 export default async function Project() {
   const projects: ProjectType[] = await sanityFetch({
     query: projectsQuery,
@@ -28,47 +35,78 @@ export default async function Project() {
   });
 
   return (
-    <main className="relative w-full min-h-screen">
-      {/* Grid pattern background */}
-      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white dark:to-zinc-950"></div>
-        <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-purple-500/20 to-transparent"></div>
-        <div className="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-pink-500/20 to-transparent"></div>
-      </div>
+    <main className="flex-1 bg-surface py-16 sm:py-24 relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-brutal-grid pointer-events-none opacity-50"
+      />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 -mt-16 pt-36 lg:pt-48 pb-12 lg:pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <PageHeading
+          eyebrow="Selected Work"
           title="Projects"
-          description="I've worked on tons of little projects over the years but these are the ones that I'm most proud of. Many of them are open-source, so if you see something that piques your interest, check out the code and contribute if you have ideas on how it can be improved."
+          description="Production systems, backend tools, and open-source projects I’ve built over the years. Dive into any build to inspect the architecture and repository."
         />
 
-        <Slide delay={0.1}>
+        <Slide delay={0.08}>
           {projects.length > 0 ? (
-            <section className="grid xl:grid-cols-3 lg:grid-cols-2 grid-cols-1 gap-6 mb-12">
-              {projects.map((project) => (
+            <section className="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-8">
+              {projects.map((project, idx) => (
                 <Link
                   href={`/projects/${project.slug}`}
                   key={project._id}
-                  className="group flex items-start gap-x-4 bg-white dark:bg-zinc-900 border-2 border-zinc-300 dark:border-zinc-800 hover:border-zinc-900 dark:hover:border-white p-6 rounded-lg transition-all duration-200 hover:scale-[1.02] hover:shadow-lg"
+                  className="group card-brutal-interactive flex flex-col h-full"
                 >
-                  {project.logo ? (
-                    <Image
-                      src={project.logo}
-                      width={60}
-                      height={60}
-                      alt={project.name}
-                      className="dark:bg-zinc-800 bg-zinc-100 rounded-md p-2 border border-zinc-300 dark:border-zinc-700"
-                    />
-                  ) : (
-                    <div className="dark:bg-zinc-800 bg-zinc-100 border border-zinc-300 dark:border-zinc-700 p-2 rounded-lg text-3xl w-[60px] h-[60px] flex items-center justify-center">
-                      🪴
-                    </div>
-                  )}
-                  <div className="flex-1">
-                    <h2 className="text-lg font-semibold tracking-tight mb-2 group-hover:text-blue-500 transition-colors">{project.name}</h2>
-                    <div className="text-sm dark:text-zinc-400 text-zinc-600 font-mono">
+                  <div
+                    className={`${CARD_TINTS[idx % CARD_TINTS.length]} border-b-4 border-ink p-6 flex items-center justify-between gap-4`}
+                  >
+                    {project.logo ? (
+                      <div className="w-16 h-16 bg-surface border-4 border-ink shadow-brutal-xs p-2 flex items-center justify-center shrink-0">
+                        <Image
+                          src={project.logo}
+                          width={48}
+                          height={48}
+                          alt={`${project.name} logo`}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-16 h-16 bg-surface border-4 border-ink shadow-brutal-xs flex items-center justify-center font-display font-black text-2xl text-brand shrink-0">
+                        {project.name.slice(0, 1).toUpperCase()}
+                      </div>
+                    )}
+                    <span className="font-mono font-bold text-xs uppercase tracking-widest px-2.5 py-1 bg-surface border-2 border-ink text-ink tabular-nums">
+                      #{String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <div className="flex-1 flex flex-col p-6">
+                    <h2 className="font-display font-black uppercase tracking-tight text-2xl text-ink group-hover:text-brand transition-colors duration-150 mb-3">
+                      {project.name}
+                    </h2>
+                    <p className="text-sm sm:text-base text-muted font-medium leading-relaxed mb-6 flex-1">
                       {project.tagline}
+                    </p>
+                    <div className="pt-4 border-t-4 border-ink flex items-center justify-between">
+                      <span className="font-display font-black text-xs uppercase tracking-widest text-ink">
+                        Inspect Build
+                      </span>
+                      <span className="w-9 h-9 border-2 border-ink bg-surface text-ink flex items-center justify-center group-hover:bg-brand group-hover:border-brand group-hover:text-white transition-colors duration-150">
+                        <svg
+                          className="w-5 h-5 group-hover:translate-x-0.5 transition-transform duration-150"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={3}
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path
+                            strokeLinecap="square"
+                            strokeLinejoin="miter"
+                            d="M14 5l7 7m0 0l-7 7m7-7H3"
+                          />
+                        </svg>
+                      </span>
                     </div>
                   </div>
                 </Link>
