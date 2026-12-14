@@ -152,7 +152,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                       sizes="(max-width: 768px) 95vw, 780px"
                       className="w-full h-auto block pointer-events-none"
                     />
-                    <figcaption className="px-3 py-1.5 border-t border-slate-200 bg-slate-50 text-right font-mono text-xs font-semibold text-slate-600">
+                    <figcaption className="px-3 py-1.5 border-t border-zinc-200 bg-zinc-50 text-right font-mono text-xs font-semibold text-zinc-600">
                       {page.label}
                     </figcaption>
                   </figure>

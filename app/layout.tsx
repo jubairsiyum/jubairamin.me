@@ -31,8 +31,8 @@ const siteMeta = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F7F5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0B0E" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F6F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#18191D" },
   ],
 };
 

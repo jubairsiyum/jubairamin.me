@@ -211,7 +211,7 @@ export default function HomePage() {
                 className="w-full max-w-[360px]"
               >
                 <div className="frame-portrait rounded-lg overflow-hidden group transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_var(--shadow-accent)]">
-                  <div className="relative aspect-[3/3.6] w-full bg-[#18181c] overflow-hidden border-b-2 border-outline">
+                  <div className="relative aspect-[3/3.6] w-full bg-[#18191d] overflow-hidden border-b-2 border-outline">
                     <Image
                       src={profile.profileImage.src}
                       alt={profile.profileImage.alt}
@@ -274,7 +274,7 @@ export default function HomePage() {
                 className={`inline-flex items-center gap-2 h-11 px-3.5 rounded-md border-2 border-outline shadow-[2px_2px_0_0_var(--shadow-hard)] ${
                   org.darkBg
                     ? "bg-[#3f444d] text-white"
-                    : "bg-white text-slate-900"
+                    : "bg-white text-zinc-900"
                 }`}
               >
                 <Image
@@ -294,7 +294,7 @@ export default function HomePage() {
                 {!org.wide && (
                   <span
                     className={`font-display text-xs font-bold whitespace-nowrap ${
-                      org.darkBg ? "text-white" : "text-slate-900"
+                      org.darkBg ? "text-white" : "text-zinc-900"
                     }`}
                   >
                     {org.name}
@@ -441,7 +441,7 @@ export default function HomePage() {
                   >
                     Hiring a Laravel / Full-Stack Tech Lead or AI Engineer?
                   </h2>
-                  <p className="text-[15px] sm:text-base text-slate-300 leading-relaxed max-w-[58ch]">
+                  <p className="text-[15px] sm:text-base text-zinc-300 leading-relaxed max-w-[58ch]">
                     Open to full-time remote engineering roles and select freelance builds
                     (Laravel ERPs, Next.js apps, MySQL scaling, and AI automation pipelines).
                     Typically replies within 24 hours.
@@ -451,7 +451,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 h-12 px-6 rounded-md bg-accent text-white border-2 border-white/25 hover:bg-white hover:text-slate-950 text-sm font-bold shadow-[3px_3px_0_0_#000000] pressable group"
+                    className="inline-flex items-center gap-2 h-12 px-6 rounded-md bg-accent text-white border-2 border-white/25 hover:bg-white hover:text-zinc-950 text-sm font-bold shadow-[3px_3px_0_0_#000000] pressable group"
                   >
                     <span>Hire Me</span>
                     <BiRightArrowAlt

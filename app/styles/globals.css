@@ -5,74 +5,75 @@
 
 /* ==========================================================================
    REFINED NEO-BRUTALIST ENGINEERING PORTFOLIO
-   Disciplined 3-tone architectural surfaces • WCAG AA verified contrast •
-   Laravel Crimson + Deep Indigo accents • Crisp Dark Mode hard offset shadows
+   Studio Matte Charcoal palette matched to portrait backdrop (#18191D) •
+   Zero navy blue • Laravel Crimson accent • WCAG AA verified contrast
    ========================================================================== */
 
 :root {
-  --bg-canvas: #faf7f2;
+  --bg-canvas: #f7f6f4;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1ede6;
+  --bg-subtle: #eeece8;
   --bg-elevated: #ffffff;
 
-  /* Disciplined 3-surface rhythm (Light) */
-  --band-hero: #faf7f2;
-  --band-tint-a: #edf3f8;
-  --band-tint-b: #f8f0e5;
-  --band-header-from: #edf3f8;
-  --band-header-to: #f8f0e5;
+  /* Disciplined 3-surface warm stone rhythm (Light, zero navy/blue cast) */
+  --band-hero: #f7f6f4;
+  --band-tint-a: #eeece8;
+  --band-tint-b: #f4efe8;
+  --band-header-from: #eeece8;
+  --band-header-to: #f4efe8;
 
-  --border-outline: #0f172a;
-  --border-subtle: #cbd5e1;
-  --border-strong: #0f172a;
+  --border-outline: #18191d;
+  --border-subtle: #d5d3ce;
+  --border-strong: #18191d;
 
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #475569; /* >= 6.5:1 on all light bands */
+  --text-primary: #141518;
+  --text-secondary: #38393e;
+  --text-muted: #52535a; /* >= 6.8:1 on all light bands */
 
   --accent: #c81e2b; /* Laravel Crimson: 5.62:1 with white */
   --accent-hover: #a51621;
   --accent-soft: #fdecef;
   --accent-border: #c81e2b;
 
-  --shadow-hard: #0f172a;
+  --shadow-hard: #18191d;
   --shadow-accent: #c81e2b;
 
-  --grid-line: rgba(15, 23, 42, 0.055);
+  --grid-line: rgba(24, 25, 29, 0.055);
   color-scheme: light;
 }
 
 .dark {
-  --bg-canvas: #0c0e14;
-  --bg-surface: #141824;
-  --bg-subtle: #1c2233;
-  --bg-elevated: #20273b;
+  /* Studio Matte Graphite-Charcoal matched to jubair-amin.jpg (#131418 - #201f24) */
+  --bg-canvas: #151619;
+  --bg-surface: #1e1f23;
+  --bg-subtle: #26272c;
+  --bg-elevated: #2b2c32;
 
-  /* Disciplined 3-surface rhythm (Dark) */
-  --band-hero: #0c0e14;
-  --band-tint-a: #0f1522;
-  --band-tint-b: #161311;
-  --band-header-from: #0f1522;
-  --band-header-to: #161318;
+  /* Disciplined 3-surface matte studio charcoal rhythm (Dark, zero navy) */
+  --band-hero: #18191d;
+  --band-tint-a: #1a1b1f;
+  --band-tint-b: #141518;
+  --band-header-from: #18191d;
+  --band-header-to: #221c1e;
 
-  /* Crisp structural Neo-Brutalist borders & visible offset shadows in Dark Mode */
-  --border-outline: #4b5874;
-  --border-subtle: #2a3347;
-  --border-strong: #e2e8f0;
+  /* Crisp neutral graphite Neo-Brutalist borders & visible offset shadows */
+  --border-outline: #484952;
+  --border-subtle: #2e2f36;
+  --border-strong: #f4f4f5;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #f7f7f8;
+  --text-secondary: #cfcfd4;
+  --text-muted: #9c9da5;
 
   --accent: #ef3b4a;
   --accent-hover: #f87171;
   --accent-soft: rgba(239, 59, 74, 0.16);
   --accent-border: #ef3b4a;
 
-  --shadow-hard: #263147;
+  --shadow-hard: #303138;
   --shadow-accent: #ef3b4a;
 
-  --grid-line: rgba(255, 255, 255, 0.045);
+  --grid-line: rgba(255, 255, 255, 0.04);
   color-scheme: dark;
 }
 
@@ -144,14 +145,14 @@ h1, h2, h3, h4, h5, h6 {
 .band-hero {
   background-color: var(--band-hero);
   background-image:
-    radial-gradient(circle at 84% 22%, rgba(200, 30, 43, 0.08), transparent 44%),
-    radial-gradient(circle at 12% 80%, rgba(55, 48, 163, 0.065), transparent 42%);
+    radial-gradient(circle at 84% 22%, rgba(200, 30, 43, 0.075), transparent 44%),
+    radial-gradient(circle at 12% 80%, rgba(24, 25, 29, 0.045), transparent 42%);
 }
 
 .dark .band-hero {
   background-image:
-    radial-gradient(circle at 84% 22%, rgba(239, 59, 74, 0.14), transparent 44%),
-    radial-gradient(circle at 12% 80%, rgba(99, 102, 241, 0.12), transparent 42%);
+    radial-gradient(circle at 84% 22%, rgba(239, 59, 74, 0.11), transparent 45%),
+    radial-gradient(circle at 12% 80%, rgba(255, 255, 255, 0.04), transparent 44%);
 }
 
 .band-tint-a {
@@ -167,8 +168,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .band-midnight {
-  background: linear-gradient(135deg, #0f172a 0%, #19223a 58%, #261624 100%);
-  color: #f8fafc;
+  background: linear-gradient(135deg, #131418 0%, #1c1d21 62%, #24191c 100%);
+  color: #f7f7f8;
 }
 
 /* ==========================================================================
@@ -198,7 +199,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .frame-portrait {
-  background-color: #141418;
+  background-color: #18191d;
   border: 2px solid var(--border-outline);
   box-shadow: 7px 7px 0 0 var(--shadow-hard);
 }

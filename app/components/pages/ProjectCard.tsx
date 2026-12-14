@@ -40,7 +40,7 @@ export default function ProjectCard({
       {showPreview && (
         <Link
           href={`/projects/${project.slug}`}
-          className="block border-b-2 border-outline bg-[#0e1018] overflow-hidden shrink-0"
+          className="block border-b-2 border-outline bg-[#18191d] overflow-hidden shrink-0"
           aria-label={`View ${project.name} case study`}
         >
           <div className="relative aspect-[2/1] w-full overflow-hidden">

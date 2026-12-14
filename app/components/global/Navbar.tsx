@@ -14,7 +14,7 @@ export default function Navbar() {
           aria-label="Jubair Amin Siyum Home"
           className="inline-flex items-center gap-3 group"
         >
-          <div className="h-10 w-10 rounded-md border-2 border-outline bg-[#141418] overflow-hidden shrink-0 shadow-[2px_2px_0_0_var(--shadow-hard)] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[3px_3px_0_0_var(--shadow-accent)] transition-[transform,box-shadow] duration-150">
+          <div className="h-10 w-10 rounded-md border-2 border-outline bg-[#18191d] overflow-hidden shrink-0 shadow-[2px_2px_0_0_var(--shadow-hard)] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[3px_3px_0_0_var(--shadow-accent)] transition-[transform,box-shadow] duration-150">
             <Image
               src="/images/profile/jubair-amin.jpg"
               width={40}

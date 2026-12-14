@@ -23,13 +23,13 @@ export const DOMAIN_STYLES: Record<DomainCategory, DomainVisualTheme> = {
   },
   "full-stack": {
     badge:
-      "bg-indigo-100 text-indigo-950 border-indigo-900/35 dark:bg-indigo-500/20 dark:text-indigo-100 dark:border-indigo-400/40",
-    iconBox: "bg-indigo-700 text-white", // 7.7:1
-    topBar: "bg-indigo-700",
-    bullet: "bg-indigo-700 dark:bg-indigo-400",
+      "bg-amber-100 text-amber-950 border-amber-900/35 dark:bg-amber-500/20 dark:text-amber-100 dark:border-amber-400/40",
+    iconBox: "bg-amber-700 text-white", // 5.02:1 WCAG AA
+    topBar: "bg-amber-700",
+    bullet: "bg-amber-700 dark:bg-amber-400",
     metricBox:
-      "bg-indigo-50 text-indigo-950 border-indigo-900/35 dark:bg-indigo-950/60 dark:text-indigo-100 dark:border-indigo-400/40",
-    blueprintGradient: "from-[#161b3a] via-[#1f2654] to-[#11152c]",
+      "bg-amber-50 text-amber-950 border-amber-900/35 dark:bg-amber-950/55 dark:text-amber-100 dark:border-amber-400/40",
+    blueprintGradient: "from-[#261c10] via-[#342514] to-[#1a130b]",
   },
   "ai-automation": {
     badge:

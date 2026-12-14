@@ -456,7 +456,7 @@ export const projects: Project[] = [
     region: "Seoul & Dhaka",
     liveUrl: "https://endowtravel.com/",
     logo: "/images/projects/endowtravel-logo.jpg",
-    coverImage: "/images/projects/endowtravel-cover.png",
+    coverImage: "/images/projects/endowtravel-preview.png",
     coverFit: "top",
     stack: ["WordPress", "Elementor Pro", "PWA", "Service Workers", "SEO", "PHP"],
     highlights: [
@@ -480,7 +480,7 @@ export const projects: Project[] = [
     liveUrl: "https://endowglobaledu.com/",
     logo: "/images/projects/endowedu-logo.jpg",
     logoWide: true,
-    coverImage: "/images/projects/endowedu-cover.png",
+    coverImage: "/images/projects/endowedu-preview.png",
     coverFit: "top",
     stack: ["WordPress", "Elementor Pro", "Custom PHP", "SEO", "SMTP/Mailchimp"],
     highlights: [

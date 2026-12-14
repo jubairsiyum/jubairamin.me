@@ -236,7 +236,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               </div>
               <span className="font-mono text-xs text-ink-secondary">{host}</span>
             </div>
-            <div className="relative aspect-[16/9] w-full bg-[#101015]">
+            <div className="relative aspect-[16/9] w-full bg-[#18191d]">
               <Image
                 src={project.coverImage}
                 alt={`${project.name} live interface screenshot`}

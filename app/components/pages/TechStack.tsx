@@ -3,11 +3,11 @@ import { getSkillGroups } from "@/lib/content";
 import { Reveal, StaggerGroup, StaggerItem } from "@/app/animation/MotionPrimitives";
 
 const GROUP_ACCENTS = [
-  "bg-violet-600",
-  "bg-indigo-600",
+  "bg-[#C81E2B]",
   "bg-amber-600",
   "bg-emerald-600",
   "bg-teal-600",
+  "bg-violet-600",
   "bg-rose-600",
 ];
 
@@ -18,7 +18,7 @@ export default function TechStack() {
     <section aria-labelledby="tech-stack-heading" className="space-y-8">
       <Reveal>
         <div className="pb-4 border-b-2 border-outline">
-          <p className="font-mono text-xs font-bold uppercase tracking-widest text-indigo-700 dark:text-indigo-300 mb-2">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400 mb-2">
             Technical Matrix
           </p>
           <h2

@@ -91,32 +91,32 @@ export async function POST(request: NextRequest) {
     });
 
     const emailBody = `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #f8fafc;">
-        <div style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px;">
-          <h1 style="color: #0f172a; margin: 0 0 20px 0; font-size: 22px;">New Portfolio Inquiry</h1>
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #f7f6f4;">
+        <div style="background-color: #ffffff; border: 1px solid #d5d3ce; border-radius: 12px; padding: 28px;">
+          <h1 style="color: #18191d; margin: 0 0 20px 0; font-size: 22px;">New Portfolio Inquiry</h1>
 
-          <div style="border-left: 3px solid #dc2626; padding-left: 14px; margin: 18px 0;">
-            <p style="margin: 6px 0; color: #334155;"><strong>Name:</strong> ${safeName}</p>
-            <p style="margin: 6px 0; color: #334155;"><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color: #dc2626;">${safeEmail}</a></p>
-            ${safeCompany ? `<p style="margin: 6px 0; color: #334155;"><strong>Company:</strong> ${safeCompany}</p>` : ""}
+          <div style="border-left: 3px solid #c81e2b; padding-left: 14px; margin: 18px 0;">
+            <p style="margin: 6px 0; color: #38393e;"><strong>Name:</strong> ${safeName}</p>
+            <p style="margin: 6px 0; color: #38393e;"><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color: #c81e2b;">${safeEmail}</a></p>
+            ${safeCompany ? `<p style="margin: 6px 0; color: #38393e;"><strong>Company:</strong> ${safeCompany}</p>` : ""}
           </div>
 
-          <div style="border-left: 3px solid #0f172a; padding-left: 14px; margin: 18px 0;">
-            <p style="margin: 6px 0; color: #334155;"><strong>Inquiry Type:</strong> ${safeInquiryType}</p>
-            ${safeBudget ? `<p style="margin: 6px 0; color: #334155;"><strong>Budget:</strong> ${safeBudget}</p>` : ""}
-            ${safeTimeline ? `<p style="margin: 6px 0; color: #334155;"><strong>Timeline:</strong> ${safeTimeline}</p>` : ""}
+          <div style="border-left: 3px solid #18191d; padding-left: 14px; margin: 18px 0;">
+            <p style="margin: 6px 0; color: #38393e;"><strong>Inquiry Type:</strong> ${safeInquiryType}</p>
+            ${safeBudget ? `<p style="margin: 6px 0; color: #38393e;"><strong>Budget:</strong> ${safeBudget}</p>` : ""}
+            ${safeTimeline ? `<p style="margin: 6px 0; color: #38393e;"><strong>Timeline:</strong> ${safeTimeline}</p>` : ""}
           </div>
 
           ${
             safeMessage
-              ? `<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin: 18px 0;">
-                  <p style="margin: 0 0 6px 0; font-weight: 600; color: #0f172a;">Message</p>
-                  <p style="margin: 0; white-space: pre-wrap; color: #334155; line-height: 1.6;">${safeMessage}</p>
+              ? `<div style="background-color: #f7f6f4; border: 1px solid #d5d3ce; border-radius: 8px; padding: 14px; margin: 18px 0;">
+                  <p style="margin: 0 0 6px 0; font-weight: 600; color: #18191d;">Message</p>
+                  <p style="margin: 0; white-space: pre-wrap; color: #38393e; line-height: 1.6;">${safeMessage}</p>
                 </div>`
               : ""
           }
 
-          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 12px;">
+          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #d5d3ce; color: #52535a; font-size: 12px;">
             <p style="margin: 3px 0;"><strong>IP:</strong> ${safeIp}</p>
             <p style="margin: 3px 0;"><strong>Submitted:</strong> ${escapeHtml(new Date().toISOString())}</p>
             <p style="margin: 3px 0;"><strong>User Agent:</strong> ${safeUserAgent}</p>

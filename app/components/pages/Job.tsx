@@ -148,7 +148,7 @@ export default function Job({ includeLeadership = false }: { includeLeadership?:
     <section aria-labelledby="experience-heading" className="space-y-8">
       <Reveal>
         <div className="pb-4 border-b-2 border-outline">
-          <p className="font-mono text-xs font-bold uppercase tracking-widest text-indigo-700 dark:text-indigo-300 mb-2">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400 mb-2">
             03 / Experience
           </p>
           <h2
