@@ -12,34 +12,30 @@ export const experiences: Experience[] = [
     startDate: "2024-01-01",
     endDate: null,
     summary:
-      "Multi-stage engineering leadership across Endow Corporation's Technology (Endow Tech), Global Education, and Travel divisions—growing from early IT & web operations to rejoining as Software Developer and earning promotion to Tech Lead.",
+      "Progressed across Endow Corporation's Tech, Education, and Travel divisions—from early IT & web delivery to rejoining as Software Developer and promotion to Tech Lead.",
     progression: [
       {
         role: "Tech Lead — Endow Tech",
         period: "Promoted • Present",
         badge: "Current",
         detail:
-          "Directing system architecture, full-stack engineering, AI automation integrations, RBAC security, and CI/CD delivery across Endow Connect, Endow Desk, Jurendow, ZendOS, Endow Cuisine, and multi-warehouse Distribution ERP.",
+          "Led Laravel, Next.js, and AI architecture across 6 enterprise platforms; delivered Endow Connect (3.2× faster intake) and Endow Desk (45% faster ticket resolution, 100% SLA compliance).",
       },
       {
         role: "Software Developer — Endow Tech",
         period: "Rejoined • 2025",
         detail:
-          "Engineered core Laravel, Vue.js, Next.js, and MySQL enterprise applications, multi-branch consultancy pipelines, and internal business platforms across Dhaka and Seoul operations.",
+          "Built multi-branch Laravel APIs, normalized MySQL ledgers, RBAC middleware, and Vue.js dashboards for ERP, hospitality, and legal tech systems.",
       },
       {
-        role: "IT Expert — Endow Corporation (Tech, Education & Travel)",
+        role: "IT Expert — Tech, Education & Travel",
         period: "Jan 2024 – Dec 2024",
         detail:
-          "Built and maintained Endow Global Education, Endow Travel (with PWA setup), and corporate web properties using WordPress, WooCommerce, Elementor, and custom PHP while managing office IT systems.",
+          "Shipped Endow Travel (PWA) and Endow Global Education using WordPress, custom PHP, and SEO while managing office IT infrastructure.",
       },
     ],
-    highlights: [
-      "Architected Endow Connect (3.2x faster inquiry-to-application processing across regional branches) and Endow Desk (100% SLA compliance, 45% faster ticket resolution).",
-      "Standardized full-stack delivery across Laravel, Next.js, Vue.js, Alpine.js, MySQL, PostgreSQL, and MongoDB with DevSecOps practices.",
-      "Delivered digital platforms spanning Endow Tech, Endow Global Education, and Endow Travel.",
-    ],
-    stack: ["Laravel", "Next.js", "Vue.js", "MySQL", "AI Automation", "DevSecOps", "WordPress"],
+    highlights: [],
+    stack: ["Laravel", "PHP", "Next.js", "Vue.js", "MySQL", "AI Automation", "DevSecOps"],
   },
   {
     id: "cyber-safety-first-bd",
@@ -52,13 +48,12 @@ export const experiences: Experience[] = [
     startDate: "2023-03-01",
     endDate: "2025-12-31",
     summary:
-      "Previously oversaw web platform security, vulnerability auditing, and applied cyber-threat research while instructing national digital safety programs.",
+      "Led backend web security auditing, threat research, and national digital safety instruction.",
     highlights: [
-      "Built and hardened backend web platforms with security-first architecture, vulnerability audits, and access control reviews.",
-      "Instructed courses and workshops on social media security, incident analysis, and cyber-threat awareness.",
-      "Collaborated with engineering and research teams to publish actionable web security insights and strengthen digital safety literacy.",
+      "Hardened production PHP/web platforms through vulnerability audits and RBAC security reviews.",
+      "Instructed technical courses on incident analysis, social media defense, and web threat awareness.",
     ],
-    stack: ["Web Security", "Vulnerability Auditing", "PHP", "Linux", "Incident Analysis"],
+    stack: ["Web Security", "Vulnerability Auditing", "PHP", "Linux"],
   },
   {
     id: "seed-to-big",
@@ -71,12 +66,12 @@ export const experiences: Experience[] = [
     startDate: "2020-11-01",
     endDate: "2023-02-28",
     summary:
-      "Built performance-optimized dynamic websites for publishing, job portals, and events in collaboration with multidisciplinary creative teams.",
+      "Delivered high-speed dynamic websites for publishing, recruitment portals, and community events.",
     highlights: [
-      "Engineered responsive WordPress platforms with custom PHP functionality, speed optimization, and clean editorial workflows.",
-      "Delivered scalable digital properties for clients across media, recruitment, and community events.",
+      "Engineered custom WordPress/PHP platforms with measurable Core Web Vitals and SEO gains.",
+      "Collaborated with design and editorial teams to ship maintainable client publishing workflows.",
     ],
-    stack: ["WordPress", "PHP", "MySQL", "JavaScript", "Performance & SEO"],
+    stack: ["WordPress", "PHP", "MySQL", "JavaScript", "SEO"],
   },
   {
     id: "ar-vr-lab-diu",
@@ -89,10 +84,9 @@ export const experiences: Experience[] = [
     startDate: "2025-01-01",
     endDate: "2025-12-31",
     summary:
-      "Led technical and operational coordination for university research initiatives, game jams, technical workshops, and national-level eSports events.",
+      "Directed technical operations for university AR/VR research, game jams, and national eSports events.",
     highlights: [
-      "Maintained backend event platforms and digital assets using PHP, WordPress, and custom tooling.",
-      "Coordinated student developer teams and connected lab research with broader university initiatives.",
+      "Maintained event web platforms and backend assets using PHP, WordPress, and custom tooling.",
     ],
     stack: ["Leadership", "PHP", "WordPress", "Event Platforms"],
   },
@@ -108,10 +102,9 @@ export const experiences: Experience[] = [
     startDate: "2024-11-01",
     endDate: "2025-12-31",
     summary:
-      "Promoted industry-academic collaboration under BASIS through national IT seminars, startup events, coding challenges, and open-source advocacy.",
+      "Promoted industry-academic collaboration under BASIS through national seminars, coding contests, and open-source advocacy.",
     highlights: [
-      "Supported technical logistics and event web platforms for national-level student technology programs.",
-      "Contributed to awareness initiatives covering cybersecurity, web engineering, and tech careers.",
+      "Supported event platforms and technical logistics for national-level student technology programs.",
     ],
     stack: ["Industry Collaboration", "Open Source", "Event Tech"],
   },
@@ -127,9 +120,9 @@ export const experiences: Experience[] = [
     startDate: "2023-03-01",
     endDate: "2023-12-15",
     summary:
-      "Organized programming contests, skill-sharing workshops, and mentorship sessions for junior developers building dynamic web applications.",
+      "Organized programming contests, workshops, and full-stack mentorship sessions for junior developers.",
     highlights: [
-      "Mentored students on full-stack fundamentals, form-driven backend systems, and practical deployment troubleshooting.",
+      "Mentored students on dynamic web applications, form backends, and production deployment.",
     ],
     stack: ["Mentorship", "Web Development", "Deployment"],
   },

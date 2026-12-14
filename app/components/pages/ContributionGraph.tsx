@@ -26,9 +26,16 @@ export default function ContributionGraph() {
     <div className="card-surface rounded-lg p-6 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
         <div>
-          <p className="font-mono text-xs font-semibold text-accent">@{githubUsername}</p>
-          <p className="text-sm text-ink-secondary mt-0.5">
-            Consistent engineering commits across Full-Stack, Laravel, DevOps &amp; AI repositories.
+          <a
+            href={`https://github.com/${githubUsername}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
+          >
+            github.com/{githubUsername} ↗
+          </a>
+          <p className="text-sm text-ink-secondary mt-1">
+            Daily commits across Laravel, Full-Stack, DevOps &amp; AI automation repositories.
           </p>
         </div>
 
@@ -37,7 +44,7 @@ export default function ContributionGraph() {
             type="button"
             onClick={() => setCalendarYear(undefined)}
             aria-pressed={calendarYear === undefined}
-            className={`px-3 py-1.5 rounded-sm text-xs font-mono font-semibold transition-colors cursor-pointer border-2 ${
+            className={`min-h-[38px] px-3 py-1.5 rounded-sm text-xs font-mono font-bold pressable cursor-pointer border-2 ${
               calendarYear === undefined
                 ? "bg-ink text-canvas border-outline shadow-[2px_2px_0_0_var(--shadow-accent)]"
                 : "bg-surface text-ink border-outline hover:bg-subtle"
@@ -58,20 +65,25 @@ export default function ContributionGraph() {
         </div>
       </div>
 
-      <div className="overflow-x-auto pb-1">
-        {mounted ? (
-          <GitHubCalendar
-            username={githubUsername}
-            theme={github}
-            colorScheme={colorScheme}
-            blockSize={12}
-            blockMargin={4}
-            fontSize={12}
-            year={calendarYear}
-          />
-        ) : (
-          <div className="h-[148px] w-full rounded-md bg-subtle animate-pulse" />
-        )}
+      <div className="space-y-2">
+        <p className="sm:hidden font-mono text-xs text-ink-muted">
+          Scroll horizontally to view full year →
+        </p>
+        <div className="overflow-x-auto pb-1">
+          {mounted ? (
+            <GitHubCalendar
+              username={githubUsername}
+              theme={github}
+              colorScheme={colorScheme}
+              blockSize={12}
+              blockMargin={4}
+              fontSize={12}
+              year={calendarYear}
+            />
+          ) : (
+            <div className="h-[148px] w-full rounded-md bg-subtle animate-pulse" />
+          )}
+        </div>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ export default function FeaturedPosts({ params }: { params?: string }) {
           href={`/blog/${post.slug}`}
           className="block card-interactive rounded-md p-4 group"
         >
-          <p className="font-mono text-[11px] text-ink-muted tabular-nums mb-1">
+          <p className="font-mono text-xs text-ink-muted tabular-nums mb-1">
             {formatDate(post.date)} • {post.readTime}
           </p>
           <h4 className="font-display text-sm font-bold text-ink group-hover:text-accent transition-colors leading-snug">

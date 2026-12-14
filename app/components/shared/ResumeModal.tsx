@@ -72,7 +72,7 @@ export default function ResumeModal({
                 <a
                   href={resumeURL}
                   download="Jubair-Amin-Siyum-Resume.pdf"
-                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm border-2 border-outline bg-surface text-xs font-bold text-ink hover:bg-ink hover:text-canvas transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 rounded-sm border-2 border-outline bg-surface text-xs font-bold text-ink hover:bg-ink hover:text-canvas pressable"
                 >
                   <BiSolidDownload className="text-sm" aria-hidden="true" />
                   <span className="hidden sm:inline">Download</span>
@@ -80,7 +80,7 @@ export default function ResumeModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="h-8 w-8 rounded-sm border-2 border-outline bg-surface text-ink hover:bg-accent hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="h-11 w-11 sm:h-9 sm:w-9 rounded-sm border-2 border-outline bg-surface text-ink hover:bg-accent hover:text-white flex items-center justify-center pressable cursor-pointer"
                   aria-label="Close resume viewer"
                   title="Close (Esc)"
                 >

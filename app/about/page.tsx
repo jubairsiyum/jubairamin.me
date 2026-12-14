@@ -179,7 +179,7 @@ export default function AboutPage() {
                     <h3 className="font-display text-base font-bold text-ink">
                       {cert.title}
                     </h3>
-                    <span className="px-2 py-0.5 rounded-sm bg-subtle border border-outline font-mono text-[11px] font-semibold text-ink shrink-0">
+                    <span className="px-2 py-0.5 rounded-sm bg-subtle border border-outline font-mono text-xs font-semibold text-ink shrink-0">
                       {cert.issuer}
                     </span>
                   </div>

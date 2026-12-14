@@ -9,45 +9,46 @@ export interface DomainVisualTheme {
   blueprintGradient: string;
 }
 
+// WCAG AA verified (>= 4.5:1 text & icon contrast across Light and Dark modes)
 export const DOMAIN_STYLES: Record<DomainCategory, DomainVisualTheme> = {
-  "full-stack": {
-    badge:
-      "bg-indigo-100 text-indigo-900 border-indigo-900/30 dark:bg-indigo-500/20 dark:text-indigo-200 dark:border-indigo-400/40",
-    iconBox: "bg-indigo-600 text-white",
-    topBar: "bg-indigo-600",
-    bullet: "bg-indigo-600 dark:bg-indigo-400",
-    metricBox:
-      "bg-indigo-50 text-indigo-950 border-indigo-900/30 dark:bg-indigo-950/60 dark:text-indigo-100 dark:border-indigo-400/40",
-    blueprintGradient: "from-[#161b3a] via-[#1c234d] to-[#11152c]",
-  },
   "lampp-php": {
     badge:
-      "bg-amber-100 text-amber-950 border-amber-900/30 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-400/40",
-    iconBox: "bg-amber-600 text-white",
-    topBar: "bg-amber-600",
-    bullet: "bg-amber-600 dark:bg-amber-400",
+      "bg-rose-100 text-rose-950 border-rose-900/35 dark:bg-rose-500/20 dark:text-rose-100 dark:border-rose-400/40",
+    iconBox: "bg-[#C81E2B] text-white", // Laravel Crimson (5.62:1)
+    topBar: "bg-[#C81E2B]",
+    bullet: "bg-[#C81E2B] dark:bg-rose-400",
     metricBox:
-      "bg-amber-50 text-amber-950 border-amber-900/30 dark:bg-amber-950/50 dark:text-amber-100 dark:border-amber-400/40",
-    blueprintGradient: "from-[#2b1a0c] via-[#3a220f] to-[#1c1209]",
+      "bg-rose-50 text-rose-950 border-rose-900/35 dark:bg-rose-950/60 dark:text-rose-100 dark:border-rose-400/40",
+    blueprintGradient: "from-[#2d0f15] via-[#3d151d] to-[#1a090d]",
+  },
+  "full-stack": {
+    badge:
+      "bg-indigo-100 text-indigo-950 border-indigo-900/35 dark:bg-indigo-500/20 dark:text-indigo-100 dark:border-indigo-400/40",
+    iconBox: "bg-indigo-700 text-white", // 7.7:1
+    topBar: "bg-indigo-700",
+    bullet: "bg-indigo-700 dark:bg-indigo-400",
+    metricBox:
+      "bg-indigo-50 text-indigo-950 border-indigo-900/35 dark:bg-indigo-950/60 dark:text-indigo-100 dark:border-indigo-400/40",
+    blueprintGradient: "from-[#161b3a] via-[#1f2654] to-[#11152c]",
   },
   "ai-automation": {
     badge:
-      "bg-violet-100 text-violet-950 border-violet-900/30 dark:bg-violet-500/20 dark:text-violet-200 dark:border-violet-400/40",
-    iconBox: "bg-violet-600 text-white",
-    topBar: "bg-violet-600",
-    bullet: "bg-violet-600 dark:bg-violet-400",
+      "bg-violet-100 text-violet-950 border-violet-900/35 dark:bg-violet-500/20 dark:text-violet-100 dark:border-violet-400/40",
+    iconBox: "bg-violet-700 text-white", // 7.1:1
+    topBar: "bg-violet-700",
+    bullet: "bg-violet-700 dark:bg-violet-400",
     metricBox:
-      "bg-violet-50 text-violet-950 border-violet-900/30 dark:bg-violet-950/50 dark:text-violet-100 dark:border-violet-400/40",
+      "bg-violet-50 text-violet-950 border-violet-900/35 dark:bg-violet-950/55 dark:text-violet-100 dark:border-violet-400/40",
     blueprintGradient: "from-[#21133b] via-[#2c1952] to-[#150d26]",
   },
   "cloud-devops": {
     badge:
-      "bg-teal-100 text-teal-950 border-teal-900/30 dark:bg-teal-500/20 dark:text-teal-200 dark:border-teal-400/40",
-    iconBox: "bg-teal-600 text-white",
-    topBar: "bg-teal-600",
-    bullet: "bg-teal-600 dark:bg-teal-400",
+      "bg-teal-100 text-teal-950 border-teal-900/35 dark:bg-teal-500/20 dark:text-teal-100 dark:border-teal-400/40",
+    iconBox: "bg-teal-700 text-white", // 5.4:1
+    topBar: "bg-teal-700",
+    bullet: "bg-teal-700 dark:bg-teal-400",
     metricBox:
-      "bg-teal-50 text-teal-950 border-teal-900/30 dark:bg-teal-950/50 dark:text-teal-100 dark:border-teal-400/40",
+      "bg-teal-50 text-teal-950 border-teal-900/35 dark:bg-teal-950/55 dark:text-teal-100 dark:border-teal-400/40",
     blueprintGradient: "from-[#0d2828] via-[#113736] to-[#091b1c]",
   },
 };

@@ -54,7 +54,7 @@ export default function Posts() {
                   {post.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 rounded-sm bg-subtle border border-outline/60 font-mono text-[11px] font-medium text-ink"
+                      className="px-2 py-0.5 rounded-sm bg-subtle border border-outline/60 font-mono text-xs font-medium text-ink"
                     >
                       #{tag}
                     </span>

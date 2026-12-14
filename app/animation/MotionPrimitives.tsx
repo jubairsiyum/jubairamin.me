@@ -25,7 +25,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed top-[72px] left-0 right-0 z-50 h-[3px] origin-left bg-accent pointer-events-none"
+      className="absolute -bottom-[2px] left-0 right-0 z-50 h-[3px] origin-left bg-accent pointer-events-none"
     />
   );
 }
@@ -183,8 +183,9 @@ export function CountUpMetric({ value, className }: CountUpMetricProps) {
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const prefersReducedMotion = useReducedMotion();
 
-  const match = value.match(/^(\d+)(.*)$/);
-  const targetNum = match ? Number.parseInt(match[1], 10) : null;
+  const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  const targetNum = match ? Number.parseFloat(match[1]) : null;
+  const decimals = match && match[1].includes(".") ? match[1].split(".")[1].length : 0;
   const suffix = match ? match[2] : "";
 
   const [displayValue, setDisplayValue] = useState<string>(value);
@@ -193,15 +194,17 @@ export function CountUpMetric({ value, className }: CountUpMetricProps) {
     if (!inView || targetNum === null || prefersReducedMotion) return;
 
     const controls = animate(0, targetNum, {
-      duration: 1.0,
+      duration: 0.95,
       ease: ARCHITECTURAL_EASE,
       onUpdate: (latest) => {
-        setDisplayValue(`${Math.round(latest)}${suffix}`);
+        const formatted =
+          decimals > 0 ? latest.toFixed(decimals) : String(Math.round(latest));
+        setDisplayValue(`${formatted}${suffix}`);
       },
     });
 
     return () => controls.stop();
-  }, [inView, targetNum, suffix, prefersReducedMotion]);
+  }, [inView, targetNum, decimals, suffix, prefersReducedMotion]);
 
   return (
     <span ref={ref} className={className}>

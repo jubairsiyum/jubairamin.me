@@ -10,10 +10,10 @@ import EmptyState from "../shared/EmptyState";
 
 const CATEGORIES: { id: DomainCategory | "all"; label: string }[] = [
   { id: "all", label: "All Projects" },
-  { id: "full-stack", label: "Full-Stack Systems" },
-  { id: "lampp-php", label: "LAMPP & PHP" },
+  { id: "lampp-php", label: "Laravel & PHP" },
+  { id: "full-stack", label: "Full-Stack" },
   { id: "ai-automation", label: "AI & Automation" },
-  { id: "cloud-devops", label: "Cloud & Infrastructure" },
+  { id: "cloud-devops", label: "Cloud & DevOps" },
 ];
 
 interface ProjectsExplorerProps {
@@ -90,7 +90,7 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
         <div
           role="tablist"
           aria-label="Filter projects by engineering domain"
-          className="flex flex-wrap items-center gap-2.5"
+          className="flex flex-nowrap overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap sm:overflow-visible items-center gap-2.5"
         >
           {CATEGORIES.map((cat) => {
             const active = validCategory === cat.id;
@@ -101,7 +101,7 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => updateParams(cat.id, query)}
-                className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold border-2 border-outline transition-colors cursor-pointer ${
+                className={`relative shrink-0 inline-flex items-center gap-2 min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold border-2 border-outline pressable cursor-pointer ${
                   active
                     ? "text-canvas shadow-[3px_3px_0_0_var(--shadow-accent)]"
                     : "bg-surface text-ink shadow-[2px_2px_0_0_var(--shadow-hard)] hover:bg-subtle"
@@ -114,9 +114,9 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                     className="absolute inset-0 rounded-[4px] bg-ink"
                   />
                 )}
-                <span className="relative z-10">{cat.label}</span>
+                <span className="relative z-10 whitespace-nowrap">{cat.label}</span>
                 <span
-                  className={`relative z-10 font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded-sm ${
+                  className={`relative z-10 font-mono text-xs tabular-nums px-1.5 py-0.5 rounded-sm ${
                     active
                       ? "bg-canvas/20 text-canvas"
                       : "bg-subtle text-ink-muted"
@@ -130,7 +130,7 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
         </div>
 
         {/* Search Input */}
-        <div className="relative w-full lg:w-72">
+        <div className="relative w-full lg:w-72 shrink-0">
           <BiSearch
             className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted text-base pointer-events-none"
             aria-hidden="true"
@@ -139,16 +139,16 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
             type="search"
             value={query}
             onChange={(e) => updateParams(validCategory, e.target.value)}
-            placeholder="Search stack, client, project…"
+            placeholder="Search Laravel, AI, client…"
             aria-label="Search projects"
-            className="w-full h-11 pl-10 pr-9 rounded-md border-2 border-outline bg-surface text-sm text-ink placeholder:text-ink-muted shadow-[2px_2px_0_0_var(--shadow-hard)] focus:border-accent focus:outline-none transition-colors"
+            className="w-full h-11 pl-10 pr-10 rounded-md border-2 border-outline bg-surface text-sm text-ink placeholder:text-ink-muted shadow-[2px_2px_0_0_var(--shadow-hard)] focus:border-accent focus:outline-none transition-colors"
           />
           {query && (
             <button
               type="button"
               onClick={() => updateParams(validCategory, "")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 h-6 w-6 rounded-sm text-ink-muted hover:text-ink flex items-center justify-center cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-sm text-ink-muted hover:text-ink flex items-center justify-center cursor-pointer"
             >
               <BiX className="text-lg" aria-hidden="true" />
             </button>
@@ -158,14 +158,14 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
 
       {/* Results meta */}
       <div className="flex items-center justify-between text-xs font-mono text-ink-muted">
-        <p className="tabular-nums font-medium">
+        <p className="tabular-nums font-semibold">
           Showing {filteredProjects.length} of {projects.length} projects
         </p>
         {(validCategory !== "all" || query) && (
           <button
             type="button"
             onClick={() => updateParams("all", "")}
-            className="text-accent font-semibold hover:underline cursor-pointer"
+            className="text-accent font-bold hover:underline cursor-pointer"
           >
             Reset filters
           </button>

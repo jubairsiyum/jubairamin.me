@@ -15,7 +15,7 @@ export default function YearButton({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`px-3 py-1.5 rounded-sm text-xs font-mono font-semibold tabular-nums transition-colors cursor-pointer border-2 ${
+      className={`min-h-[38px] px-3 py-1.5 rounded-sm text-xs font-mono font-bold tabular-nums pressable cursor-pointer border-2 ${
         active
           ? "bg-ink text-canvas border-outline shadow-[2px_2px_0_0_var(--shadow-accent)]"
           : "bg-surface text-ink border-outline hover:bg-subtle"

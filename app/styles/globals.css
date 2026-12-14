@@ -4,25 +4,23 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   SERIOUS ARCHITECTURAL BOLD-OUTLINE + EYE-SOOTHING COLORFUL BANDS
-   Inspired by lwhh.org structural boldness — elevated with calm, harmonious
-   editorial section tints and executive domain color coding.
+   REFINED NEO-BRUTALIST ENGINEERING PORTFOLIO
+   Disciplined 3-tone architectural surfaces • WCAG AA verified contrast •
+   Laravel Crimson + Deep Indigo accents • Crisp Dark Mode hard offset shadows
    ========================================================================== */
 
 :root {
-  --bg-canvas: #faf8f5;
+  --bg-canvas: #faf7f2;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1efe9;
+  --bg-subtle: #f1ede6;
   --bg-elevated: #ffffff;
 
-  /* Eye-soothing colorful section bands (Light) */
-  --band-hero: #faf5ec;
-  --band-sage: #eaf5ef;
-  --band-sky: #eaf1fb;
-  --band-sand: #fbf1e6;
-  --band-lavender: #f1ecfa;
-  --band-header-from: #edf2fc;
-  --band-header-to: #fbf3ea;
+  /* Disciplined 3-surface rhythm (Light) */
+  --band-hero: #faf7f2;
+  --band-tint-a: #edf3f8;
+  --band-tint-b: #f8f0e5;
+  --band-header-from: #edf3f8;
+  --band-header-to: #f8f0e5;
 
   --border-outline: #0f172a;
   --border-subtle: #cbd5e1;
@@ -30,9 +28,9 @@
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
-  --text-muted: #5b677a;
+  --text-muted: #475569; /* >= 6.5:1 on all light bands */
 
-  --accent: #c81e2b;
+  --accent: #c81e2b; /* Laravel Crimson: 5.62:1 with white */
   --accent-hover: #a51621;
   --accent-soft: #fdecef;
   --accent-border: #c81e2b;
@@ -40,27 +38,26 @@
   --shadow-hard: #0f172a;
   --shadow-accent: #c81e2b;
 
-  --grid-line: rgba(15, 23, 42, 0.06);
+  --grid-line: rgba(15, 23, 42, 0.055);
   color-scheme: light;
 }
 
 .dark {
-  --bg-canvas: #0b0d13;
-  --bg-surface: #131620;
-  --bg-subtle: #1b202e;
-  --bg-elevated: #1e2433;
+  --bg-canvas: #0c0e14;
+  --bg-surface: #141824;
+  --bg-subtle: #1c2233;
+  --bg-elevated: #20273b;
 
-  /* Eye-soothing deep architectural tints (Dark) */
-  --band-hero: #0e1018;
-  --band-sage: #0c1716;
-  --band-sky: #0d1321;
-  --band-sand: #18130f;
-  --band-lavender: #141020;
-  --band-header-from: #0f1525;
-  --band-header-to: #17121b;
+  /* Disciplined 3-surface rhythm (Dark) */
+  --band-hero: #0c0e14;
+  --band-tint-a: #0f1522;
+  --band-tint-b: #161311;
+  --band-header-from: #0f1522;
+  --band-header-to: #161318;
 
-  --border-outline: #384156;
-  --border-subtle: #252c3d;
+  /* Crisp structural Neo-Brutalist borders & visible offset shadows in Dark Mode */
+  --border-outline: #4b5874;
+  --border-subtle: #2a3347;
   --border-strong: #e2e8f0;
 
   --text-primary: #f8fafc;
@@ -72,7 +69,7 @@
   --accent-soft: rgba(239, 59, 74, 0.16);
   --accent-border: #ef3b4a;
 
-  --shadow-hard: #020408;
+  --shadow-hard: #263147;
   --shadow-accent: #ef3b4a;
 
   --grid-line: rgba(255, 255, 255, 0.045);
@@ -141,36 +138,28 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   COLORFUL EYE-SOOTHING SECTION BANDS
+   DISCIPLINED EYE-SOOTHING SECTION BANDS
    ========================================================================== */
 
 .band-hero {
   background-color: var(--band-hero);
   background-image:
-    radial-gradient(circle at 82% 24%, rgba(200, 30, 43, 0.08), transparent 44%),
-    radial-gradient(circle at 14% 78%, rgba(79, 70, 229, 0.07), transparent 42%);
+    radial-gradient(circle at 84% 22%, rgba(200, 30, 43, 0.08), transparent 44%),
+    radial-gradient(circle at 12% 80%, rgba(55, 48, 163, 0.065), transparent 42%);
 }
 
 .dark .band-hero {
   background-image:
-    radial-gradient(circle at 82% 24%, rgba(239, 59, 74, 0.14), transparent 44%),
-    radial-gradient(circle at 14% 78%, rgba(99, 102, 241, 0.13), transparent 42%);
+    radial-gradient(circle at 84% 22%, rgba(239, 59, 74, 0.14), transparent 44%),
+    radial-gradient(circle at 12% 80%, rgba(99, 102, 241, 0.12), transparent 42%);
 }
 
-.band-sage {
-  background-color: var(--band-sage);
+.band-tint-a {
+  background-color: var(--band-tint-a);
 }
 
-.band-sky {
-  background-color: var(--band-sky);
-}
-
-.band-sand {
-  background-color: var(--band-sand);
-}
-
-.band-lavender {
-  background-color: var(--band-lavender);
+.band-tint-b {
+  background-color: var(--band-tint-b);
 }
 
 .band-header {
@@ -178,12 +167,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .band-midnight {
-  background: linear-gradient(135deg, #0f172a 0%, #1b2238 55%, #231727 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #19223a 58%, #261624 100%);
   color: #f8fafc;
 }
 
 /* ==========================================================================
-   BOLD-OUTLINE STRUCTURAL PRIMITIVES
+   NEO-BRUTALIST STRUCTURAL PRIMITIVES
    ========================================================================== */
 
 .card-surface {
@@ -259,6 +248,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--shadow-hard);
+}
+
+.pressable {
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.pressable:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 0 var(--shadow-hard);
 }

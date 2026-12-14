@@ -8,13 +8,13 @@ import PageHeading from "../components/shared/PageHeading";
 import Social from "../components/shared/Social";
 
 const INQUIRY_TYPES = [
+  "Laravel / PHP / MySQL Enterprise System",
   "AI Automation & LLM Integration",
   "Full-Stack Web Application (Next.js / React / Vue)",
-  "LAMPP / Laravel / MySQL Enterprise System",
+  "Full-Time Role (Tech Lead / Full-Stack / AI Engineer)",
   "Cloud, DevSecOps & Email Infrastructure",
   "WordPress / WooCommerce Platform",
-  "Technical Leadership / Consulting",
-  "Other Inquiry",
+  "Technical Consulting / Other",
 ];
 
 const BUDGET_RANGES = [
@@ -313,15 +313,20 @@ export default function ContactPage() {
             </div>
 
             <div className="card-surface rounded-lg p-6 space-y-4">
-              <h2 className="font-display text-lg font-extrabold text-ink pb-3 border-b-2 border-outline">
-                How I Can Help
-              </h2>
+              <div className="flex items-center justify-between gap-2 pb-3 border-b-2 border-outline">
+                <h2 className="font-display text-lg font-extrabold text-ink">
+                  Availability &amp; Tracks
+                </h2>
+                <span className="px-2 py-0.5 rounded-sm border border-outline bg-emerald-700 text-white font-mono text-xs font-bold">
+                  Open
+                </span>
+              </div>
               <ul className="space-y-2.5 text-sm text-ink-secondary">
                 {[
-                  "AI automation pipelines, LLM triage & webhook integrations",
-                  "Full-Stack Next.js, React, TypeScript & Vue.js platforms",
-                  "Laravel, PHP & MySQL ERP / CRM systems and query tuning",
-                  "Cloudflare WAF/CDN, Linux VPS hardening & email authentication",
+                  "Full-Time Roles: Laravel Tech Lead, Full-Stack or AI Engineer",
+                  "Freelance Builds: Direct or Upwork/Fiverr engagements",
+                  "Overlap: Friendly async + live overlap with EU, UK & Asia",
+                  "Response: Guaranteed reply within 24 hours",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 leading-relaxed">
                     <span className="mt-2 h-1.5 w-1.5 bg-accent shrink-0" aria-hidden="true" />

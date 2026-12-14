@@ -179,7 +179,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         >
           <StaggerItem>
             <div className="card-surface rounded-md p-3.5 h-full">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Role
               </p>
               <p className="text-sm font-bold text-ink mt-1">{project.role}</p>
@@ -187,7 +187,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </StaggerItem>
           <StaggerItem>
             <div className="card-surface rounded-md p-3.5 h-full">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Client / Org
               </p>
               <p className="text-sm font-bold text-ink mt-1">{project.client}</p>
@@ -195,7 +195,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </StaggerItem>
           <StaggerItem>
             <div className="card-surface rounded-md p-3.5 h-full">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Region
               </p>
               <p className="text-sm font-bold text-ink mt-1">
@@ -205,7 +205,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           </StaggerItem>
           <StaggerItem>
             <div className="card-surface rounded-md p-3.5 h-full">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Year
               </p>
               <p className="text-sm font-mono font-bold text-ink mt-1 tabular-nums">
@@ -351,7 +351,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
               {project.liveUrl && (
                 <div className="pt-4 border-t border-line">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
                     Live URL
                   </p>
                   <a
@@ -397,7 +397,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
                   Previous
                 </p>
                 <p className="font-display text-sm font-bold text-ink truncate group-hover:text-accent transition-colors">
@@ -415,7 +415,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               className="card-interactive rounded-md p-4 flex items-center justify-end gap-3 text-right group"
             >
               <div className="min-w-0">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
                   Next
                 </p>
                 <p className="font-display text-sm font-bold text-ink truncate group-hover:text-accent transition-colors">
