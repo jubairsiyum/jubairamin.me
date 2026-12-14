@@ -20,7 +20,7 @@ export default function SharePost({
   description,
   basePath = "/blog/",
 }: SharePostProps) {
-  const fullUrl = encodeURIComponent(`https://jubairamin.me${basePath}${slug}`);
+  const fullUrl = encodeURIComponent(`https://jubairamin.pro${basePath}${slug}`);
   const options = [
     {
       icon: BiLogoTwitter,
@@ -45,7 +45,7 @@ export default function SharePost({
       icon: BiLogoWhatsapp,
       name: "WhatsApp",
       shareUrl: `https://api.whatsapp.com/send?text=${encodeURIComponent(
-        `${title} | https://jubairamin.me${basePath}${slug}`
+        `${title} | https://jubairamin.pro${basePath}${slug}`
       )}`,
     },
   ];

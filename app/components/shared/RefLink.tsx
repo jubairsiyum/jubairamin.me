@@ -15,7 +15,7 @@ export default function RefLink({
 }) {
   return (
     <Link
-      href={href + "?ref=jubairamin.me"}
+      href={href + "?ref=jubairamin.pro"}
       rel="noopener"
       target={target}
       className={className}

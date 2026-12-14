@@ -25,7 +25,7 @@ const siteMeta = {
   title: "Jubair Amin Siyum | Full-Stack, Laravel, Cloud & AI Engineer",
   description:
     "Tech Lead at Endow Corporation (Tech, Education & Travel) specializing in Full-Stack engineering, LAMPP & Laravel systems, MySQL optimization, cloud infrastructure, and practical AI automation integrations.",
-  url: "https://jubairamin.me",
+  url: "https://jubairamin.pro",
   ogImage: "/images/profile/jubair-amin.jpg",
 };
 
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteMeta.title,
     url: siteMeta.url,
-    siteName: "jubairamin.me",
+    siteName: "jubairamin.pro",
     locale: "en_US",
     type: "website",
     description: siteMeta.description,
