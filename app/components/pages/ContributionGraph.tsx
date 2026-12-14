@@ -66,22 +66,25 @@ export default function ContributionGraph() {
       </div>
 
       <div className="space-y-2">
-        <p className="sm:hidden font-mono text-xs text-ink-muted">
+        <p className="md:hidden font-mono text-xs text-ink-muted">
           Scroll horizontally to view full year →
         </p>
-        <div className="overflow-x-auto pb-1">
+        <div className="github-heatmap-wrapper w-full">
           {mounted ? (
             <GitHubCalendar
               username={githubUsername}
               theme={github}
               colorScheme={colorScheme}
-              blockSize={12}
+              blockSize={14}
               blockMargin={4}
+              blockRadius={3}
               fontSize={12}
+              showWeekdayLabels={["mon", "wed", "fri"]}
               year={calendarYear}
+              style={{ width: "100%", maxWidth: "100%" }}
             />
           ) : (
-            <div className="h-[148px] w-full rounded-md bg-subtle animate-pulse" />
+            <div className="h-[184px] w-full rounded-md bg-subtle animate-pulse" />
           )}
         </div>
       </div>
