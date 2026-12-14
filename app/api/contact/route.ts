@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Email delivery is currently unavailable. Please email hi@jubairamin.me directly.",
+            "Email delivery is currently unavailable. Please email hi@jubairamin.pro directly.",
         },
         { status: 503 }
       );

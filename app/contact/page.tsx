@@ -80,7 +80,7 @@ export default function ContactPage() {
     } catch {
       setStatus("error");
       setFeedback(
-        "Network error while sending your message. Please email hi@jubairamin.me directly."
+        "Network error while sending your message. Please email hi@jubairamin.pro directly."
       );
     }
   }
@@ -286,10 +286,10 @@ export default function ContactPage() {
                   <div>
                     <p className="font-mono text-xs text-ink-muted">Email</p>
                     <a
-                      href="mailto:hi@jubairamin.me"
+                      href="mailto:hi@jubairamin.pro"
                       className="font-mono font-bold text-ink hover:text-accent transition-colors"
                     >
-                      hi@jubairamin.me
+                      hi@jubairamin.pro
                     </a>
                   </div>
                 </div>

@@ -51,9 +51,9 @@ export const profile: Profile = {
   ],
   location: "Dhaka, Bangladesh",
   timezone: "UTC+6 (BST)",
-  email: "hi@jubairamin.me",
+  email: "hi@jubairamin.pro",
   phone: "+880 16013 32168",
-  website: "https://jubairamin.me",
+  website: "https://jubairamin.pro",
   availability: "Available for Freelance & Full-Time Roles",
   profileImage: {
     src: "/images/profile/jubair-amin.jpg",
