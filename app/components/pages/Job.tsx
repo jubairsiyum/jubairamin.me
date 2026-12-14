@@ -2,13 +2,14 @@ import Image from "next/image";
 import { BiLinkExternal } from "react-icons/bi";
 import { getExperiences } from "@/lib/content";
 import { formatMonthYear } from "@/app/utils/date";
+import { Reveal, StaggerGroup, StaggerItem } from "@/app/animation/MotionPrimitives";
 import type { Experience } from "@/content/types";
 
 function ExperienceCard({ item }: { item: Experience }) {
   const isCurrent = !item.endDate;
 
   return (
-    <article className="card-surface rounded-lg p-6 sm:p-7 flex flex-col sm:flex-row gap-5">
+    <article className="card-surface rounded-lg p-6 sm:p-7 flex flex-col sm:flex-row gap-5 transition-[transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--shadow-hard)]">
       <a
         href={item.url}
         target="_blank"
@@ -55,7 +56,7 @@ function ExperienceCard({ item }: { item: Experience }) {
             </time>
             {isCurrent && (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border-2 border-outline bg-accent text-white font-mono text-[11px] font-bold uppercase tracking-wider">
-                <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" aria-hidden="true" />
                 Current
               </span>
             )}
@@ -66,7 +67,7 @@ function ExperienceCard({ item }: { item: Experience }) {
           {item.summary}
         </p>
 
-        {/* Career Progression Ladder (e.g., IT Expert -> Software Developer -> Tech Lead) */}
+        {/* Career Progression Ladder */}
         {item.progression && item.progression.length > 0 && (
           <div className="rounded-md border-2 border-outline bg-canvas p-4 space-y-3">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-ink-muted">
@@ -136,34 +137,42 @@ export default function Job({ includeLeadership = false }: { includeLeadership?:
 
   return (
     <section aria-labelledby="experience-heading" className="space-y-8">
-      <div className="pb-4 border-b-2 border-outline">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-2">
-          03 / Experience
-        </p>
-        <h2
-          id="experience-heading"
-          className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink"
-        >
-          Engineering &amp; Technical Leadership
-        </h2>
-      </div>
+      <Reveal>
+        <div className="pb-4 border-b-2 border-outline">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-2">
+            03 / Experience
+          </p>
+          <h2
+            id="experience-heading"
+            className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink"
+          >
+            Engineering &amp; Technical Leadership
+          </h2>
+        </div>
+      </Reveal>
 
-      <div className="space-y-5">
+      <StaggerGroup className="space-y-5" staggerDelay={0.08}>
         {work.map((item) => (
-          <ExperienceCard key={item.id} item={item} />
+          <StaggerItem key={item.id}>
+            <ExperienceCard item={item} />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
 
       {includeLeadership && leadership.length > 0 && (
         <div className="pt-8 space-y-5">
-          <h3 className="font-display text-xl font-extrabold tracking-tight text-ink pb-3 border-b-2 border-outline">
-            Community &amp; Academic Leadership
-          </h3>
-          <div className="space-y-5">
+          <Reveal>
+            <h3 className="font-display text-xl font-extrabold tracking-tight text-ink pb-3 border-b-2 border-outline">
+              Community &amp; Academic Leadership
+            </h3>
+          </Reveal>
+          <StaggerGroup className="space-y-5" staggerDelay={0.08}>
             {leadership.map((item) => (
-              <ExperienceCard key={item.id} item={item} />
+              <StaggerItem key={item.id}>
+                <ExperienceCard item={item} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       )}
     </section>

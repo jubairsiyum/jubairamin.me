@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { NAV_LINKS } from "@/app/data/navigation";
 
 export default function NavLinks() {
@@ -15,16 +16,23 @@ export default function NavLinks() {
             pathname === link.href || Boolean(pathname?.startsWith(`${link.href}/`));
 
           return (
-            <li key={link.href}>
+            <li key={link.href} className="relative">
               <Link
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex items-center px-3.5 py-1.5 rounded-[4px] text-sm font-semibold transition-colors ${
+                className={`relative z-10 inline-flex items-center px-3.5 py-1.5 rounded-[4px] text-sm font-semibold transition-colors duration-150 ${
                   isActive
-                    ? "bg-ink text-canvas"
-                    : "text-ink-secondary hover:text-ink hover:bg-subtle"
+                    ? "text-canvas"
+                    : "text-ink-secondary hover:text-ink"
                 }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                    className="absolute inset-0 -z-10 rounded-[4px] bg-ink"
+                  />
+                )}
                 {link.title}
               </Link>
             </li>

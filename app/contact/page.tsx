@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { BiEnvelope, BiMap, BiTime, BiCheckCircle, BiErrorCircle } from "react-icons/bi";
+import { Reveal } from "@/app/animation/MotionPrimitives";
 import PageHeading from "../components/shared/PageHeading";
 import Social from "../components/shared/Social";
 
@@ -93,230 +95,250 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Form */}
-        <section className="lg:col-span-7 card-surface rounded-lg p-6 sm:p-8">
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label htmlFor="contact-name" className="block text-sm font-bold text-ink">
-                  Full Name <span className="text-accent">*</span>
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  required
-                  autoComplete="name"
-                  placeholder="Jane Doe"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="contact-email" className="block text-sm font-bold text-ink">
-                  Email Address <span className="text-accent">*</span>
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  spellCheck={false}
-                  placeholder="jane@company.com"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label htmlFor="contact-company" className="block text-sm font-bold text-ink">
-                  Company / Organization
-                </label>
-                <input
-                  id="contact-company"
-                  name="company"
-                  type="text"
-                  autoComplete="organization"
-                  placeholder="Optional"
-                  value={formData.company}
-                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                  className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="contact-type" className="block text-sm font-bold text-ink">
-                  Project Focus <span className="text-accent">*</span>
-                </label>
-                <select
-                  id="contact-type"
-                  name="inquiryType"
-                  required
-                  value={formData.inquiryType}
-                  onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                  className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink focus:border-accent focus:outline-none transition-colors"
-                >
-                  {INQUIRY_TYPES.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label htmlFor="contact-budget" className="block text-sm font-bold text-ink">
-                  Estimated Budget
-                </label>
-                <select
-                  id="contact-budget"
-                  name="budget"
-                  value={formData.budget}
-                  onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                  className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink focus:border-accent focus:outline-none transition-colors"
-                >
-                  <option value="">Select a range (optional)</option>
-                  {BUDGET_RANGES.map((range) => (
-                    <option key={range} value={range}>
-                      {range}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="contact-timeline" className="block text-sm font-bold text-ink">
-                  Target Timeline
-                </label>
-                <select
-                  id="contact-timeline"
-                  name="timeline"
-                  value={formData.timeline}
-                  onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                  className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink focus:border-accent focus:outline-none transition-colors"
-                >
-                  <option value="">Select timeline (optional)</option>
-                  {TIMELINES.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="contact-message" className="block text-sm font-bold text-ink">
-                Project Details
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={5}
-                placeholder="Share a brief overview of your goals, current tech stack, and key outcomes you're aiming for…"
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full p-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors resize-y"
-              />
-            </div>
-
-            <div aria-live="polite">
-              {status === "success" && (
-                <div className="flex items-start gap-2.5 rounded-md border-2 border-emerald-600 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-800 dark:text-emerald-300">
-                  <BiCheckCircle className="text-lg shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{feedback}</span>
+        <Reveal immediate direction="up" distance={16} delay={0.1} className="lg:col-span-7">
+          <section className="card-surface rounded-lg p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-name" className="block text-sm font-bold text-ink">
+                    Full Name <span className="text-accent">*</span>
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    placeholder="Jane Doe"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors"
+                  />
                 </div>
-              )}
-              {status === "error" && (
-                <div className="flex items-start gap-2.5 rounded-md border-2 border-accent bg-accent-soft p-4 text-sm font-medium text-accent">
-                  <BiErrorCircle className="text-lg shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{feedback}</span>
-                </div>
-              )}
-            </div>
 
-            <button
-              type="submit"
-              disabled={status === "submitting"}
-              className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 rounded-md btn-primary disabled:opacity-60 text-sm font-bold cursor-pointer"
-            >
-              {status === "submitting" ? "Sending message…" : "Send Message"}
-            </button>
-          </form>
-        </section>
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-email" className="block text-sm font-bold text-ink">
+                    Email Address <span className="text-accent">*</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    spellCheck={false}
+                    placeholder="jane@company.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-company" className="block text-sm font-bold text-ink">
+                    Company / Organization
+                  </label>
+                  <input
+                    id="contact-company"
+                    name="company"
+                    type="text"
+                    autoComplete="organization"
+                    placeholder="Optional"
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-type" className="block text-sm font-bold text-ink">
+                    Project Focus <span className="text-accent">*</span>
+                  </label>
+                  <select
+                    id="contact-type"
+                    name="inquiryType"
+                    required
+                    value={formData.inquiryType}
+                    onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
+                    className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink focus:border-accent focus:outline-none transition-colors"
+                  >
+                    {INQUIRY_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-budget" className="block text-sm font-bold text-ink">
+                    Estimated Budget
+                  </label>
+                  <select
+                    id="contact-budget"
+                    name="budget"
+                    value={formData.budget}
+                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                    className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink focus:border-accent focus:outline-none transition-colors"
+                  >
+                    <option value="">Select a range (optional)</option>
+                    {BUDGET_RANGES.map((range) => (
+                      <option key={range} value={range}>
+                        {range}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-timeline" className="block text-sm font-bold text-ink">
+                    Target Timeline
+                  </label>
+                  <select
+                    id="contact-timeline"
+                    name="timeline"
+                    value={formData.timeline}
+                    onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                    className="w-full h-11 px-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink focus:border-accent focus:outline-none transition-colors"
+                  >
+                    <option value="">Select timeline (optional)</option>
+                    {TIMELINES.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="contact-message" className="block text-sm font-bold text-ink">
+                  Project Details
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  placeholder="Share a brief overview of your goals, current tech stack, and key outcomes you're aiming for…"
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="w-full p-3.5 rounded-md border-2 border-outline bg-canvas text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none transition-colors resize-y"
+                />
+              </div>
+
+              <div aria-live="polite">
+                <AnimatePresence mode="wait">
+                  {status === "success" && (
+                    <motion.div
+                      key="contact-success"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.22 }}
+                      className="flex items-start gap-2.5 rounded-md border-2 border-emerald-600 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-800 dark:text-emerald-300"
+                    >
+                      <BiCheckCircle className="text-lg shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{feedback}</span>
+                    </motion.div>
+                  )}
+                  {status === "error" && (
+                    <motion.div
+                      key="contact-error"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.22 }}
+                      className="flex items-start gap-2.5 rounded-md border-2 border-accent bg-accent-soft p-4 text-sm font-medium text-accent"
+                    >
+                      <BiErrorCircle className="text-lg shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{feedback}</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 rounded-md btn-primary disabled:opacity-60 text-sm font-bold cursor-pointer"
+              >
+                {status === "submitting" ? "Sending message…" : "Send Message"}
+              </button>
+            </form>
+          </section>
+        </Reveal>
 
         {/* Direct Details Sidebar */}
-        <aside className="lg:col-span-5 space-y-6">
-          <div className="card-surface rounded-lg p-6 space-y-5">
-            <h2 className="font-display text-lg font-extrabold text-ink pb-3 border-b-2 border-outline">
-              Direct Contact
-            </h2>
+        <Reveal immediate direction="left" distance={18} delay={0.16} className="lg:col-span-5">
+          <aside className="space-y-6">
+            <div className="card-surface rounded-lg p-6 space-y-5">
+              <h2 className="font-display text-lg font-extrabold text-ink pb-3 border-b-2 border-outline">
+                Direct Contact
+              </h2>
 
-            <div className="space-y-4 text-sm">
-              <div className="flex items-start gap-3">
-                <BiEnvelope className="text-lg text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-mono text-xs text-ink-muted">Email</p>
-                  <a
-                    href="mailto:hi@jubairamin.me"
-                    className="font-mono font-bold text-ink hover:text-accent transition-colors"
-                  >
-                    hi@jubairamin.me
-                  </a>
+              <div className="space-y-4 text-sm">
+                <div className="flex items-start gap-3">
+                  <BiEnvelope className="text-lg text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="font-mono text-xs text-ink-muted">Email</p>
+                    <a
+                      href="mailto:hi@jubairamin.me"
+                      className="font-mono font-bold text-ink hover:text-accent transition-colors"
+                    >
+                      hi@jubairamin.me
+                    </a>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex items-start gap-3">
-                <BiMap className="text-lg text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-mono text-xs text-ink-muted">Location</p>
-                  <p className="text-ink-secondary">Dhaka, Bangladesh (Working globally)</p>
+                <div className="flex items-start gap-3">
+                  <BiMap className="text-lg text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="font-mono text-xs text-ink-muted">Location</p>
+                    <p className="text-ink-secondary">Dhaka, Bangladesh (Working globally)</p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex items-start gap-3">
-                <BiTime className="text-lg text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <p className="font-mono text-xs text-ink-muted">Response Window</p>
-                  <p className="text-ink-secondary">Typically within 24 hours (UTC+6)</p>
+                <div className="flex items-start gap-3">
+                  <BiTime className="text-lg text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="font-mono text-xs text-ink-muted">Response Window</p>
+                    <p className="text-ink-secondary">Typically within 24 hours (UTC+6)</p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="card-surface rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-lg font-extrabold text-ink pb-3 border-b-2 border-outline">
-              How I Can Help
-            </h2>
-            <ul className="space-y-2.5 text-sm text-ink-secondary">
-              {[
-                "AI automation pipelines, LLM triage & webhook integrations",
-                "Full-Stack Next.js, React, TypeScript & Vue.js platforms",
-                "Laravel, PHP & MySQL ERP / CRM systems and query tuning",
-                "Cloudflare WAF/CDN, Linux VPS hardening & email authentication",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 bg-accent shrink-0" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="card-surface rounded-lg p-6 space-y-4">
+              <h2 className="font-display text-lg font-extrabold text-ink pb-3 border-b-2 border-outline">
+                How I Can Help
+              </h2>
+              <ul className="space-y-2.5 text-sm text-ink-secondary">
+                {[
+                  "AI automation pipelines, LLM triage & webhook integrations",
+                  "Full-Stack Next.js, React, TypeScript & Vue.js platforms",
+                  "Laravel, PHP & MySQL ERP / CRM systems and query tuning",
+                  "Cloudflare WAF/CDN, Linux VPS hardening & email authentication",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 leading-relaxed">
+                    <span className="mt-2 h-1.5 w-1.5 bg-accent shrink-0" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="card-surface rounded-lg p-6 space-y-3">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-muted">
-              Elsewhere
-            </h2>
-            <Social type="social" limit={6} />
-          </div>
-        </aside>
+            <div className="card-surface rounded-lg p-6 space-y-3">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-muted">
+                Elsewhere
+              </h2>
+              <Social type="social" limit={6} />
+            </div>
+          </aside>
+        </Reveal>
       </div>
     </main>
   );

@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { BiSearch, BiX } from "react-icons/bi";
 import type { DomainCategory, Project } from "@/content/types";
 import ProjectCard from "./ProjectCard";
@@ -100,15 +101,22 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => updateParams(cat.id, query)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold border-2 transition-colors cursor-pointer ${
+                className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold border-2 border-outline transition-colors cursor-pointer ${
                   active
-                    ? "bg-ink text-canvas border-outline shadow-[3px_3px_0_0_var(--shadow-accent)]"
-                    : "bg-surface text-ink border-outline shadow-[2px_2px_0_0_var(--shadow-hard)] hover:bg-subtle"
+                    ? "text-canvas shadow-[3px_3px_0_0_var(--shadow-accent)]"
+                    : "bg-surface text-ink shadow-[2px_2px_0_0_var(--shadow-hard)] hover:bg-subtle"
                 }`}
               >
-                <span>{cat.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="projects-category-pill"
+                    transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                    className="absolute inset-0 rounded-[4px] bg-ink"
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
                 <span
-                  className={`font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded-sm ${
+                  className={`relative z-10 font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded-sm ${
                     active
                       ? "bg-canvas/20 text-canvas"
                       : "bg-subtle text-ink-muted"
@@ -164,22 +172,46 @@ export default function ProjectsExplorer({ projects }: ProjectsExplorerProps) {
         )}
       </div>
 
-      {/* Project Grid */}
+      {/* Animated Project Grid */}
       {filteredProjects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              showPreview={Boolean(project.coverImage || project.featured)}
-            />
-          ))}
-        </div>
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, idx) => (
+              <motion.div
+                key={project.slug}
+                layout
+                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{
+                  duration: 0.28,
+                  delay: Math.min(idx * 0.03, 0.24),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="flex"
+              >
+                <ProjectCard
+                  project={project}
+                  showPreview={Boolean(project.coverImage || project.featured)}
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       ) : (
-        <EmptyState
-          title="No matching projects"
-          message={`No projects matched "${query}" in this category. Try another keyword or reset the filter.`}
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <EmptyState
+            title="No matching projects"
+            message={`No projects matched "${query}" in this category. Try another keyword or reset the filter.`}
+          />
+        </motion.div>
       )}
     </div>
   );
