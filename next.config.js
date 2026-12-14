@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    qualities: [75, 90, 95],
     remotePatterns: [
       { hostname: "icons.duckduckgo.com" },
       { hostname: "res.cloudinary.com" },
@@ -19,7 +18,7 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/resume.pdf",
+        source: "/jubair-amin-siyum-resume.pdf",
         headers: [
           {
             key: "Content-Type",

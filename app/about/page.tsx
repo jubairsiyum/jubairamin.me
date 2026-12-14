@@ -99,7 +99,7 @@ export default function AboutPage() {
                   </div>
 
                   <div className="pt-4 border-t-2 border-line space-y-3">
-                    <ResumeButton resumeURL={profile.resumeUrl} />
+                    <ResumeButton />
                     <Link
                       href="/contact"
                       className="w-full inline-flex items-center justify-center h-11 px-4 rounded-md btn-secondary text-sm font-semibold"

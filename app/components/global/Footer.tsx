@@ -2,6 +2,7 @@ import Link from "next/link";
 import { NAV_LINKS } from "@/app/data/navigation";
 import { socialLinks } from "@/app/data/social";
 import { getProfile } from "@/lib/content";
+import HeroResumeTrigger from "../shared/HeroResumeTrigger";
 
 export default function Footer() {
   const profile = getProfile();
@@ -43,14 +44,7 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <a
-                  href={profile.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-accent hover:underline"
-                >
-                  Resume (PDF) ↗
-                </a>
+                <HeroResumeTrigger variant="link" label="Preview Resume" />
               </li>
             </ul>
           </div>

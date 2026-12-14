@@ -52,7 +52,7 @@ export const profile: Profile = {
   location: "Dhaka, Bangladesh",
   timezone: "UTC+6 (BST)",
   email: "hi@jubairamin.me",
-  phone: "+880 1533-332168",
+  phone: "+880 16013 32168",
   website: "https://jubairamin.me",
   availability: "Available for Freelance & Full-Time Roles",
   profileImage: {
@@ -61,7 +61,7 @@ export const profile: Profile = {
     width: 864,
     height: 1152,
   },
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/jubair-amin-siyum-resume.pdf",
   stats: [
     { label: "Years in Production", value: "5+" },
     { label: "Shipped Platforms", value: "20+" },
@@ -126,7 +126,7 @@ export const profile: Profile = {
       location: "Dhaka, Bangladesh",
       period: "2022 – 2026",
       details:
-        "Focused on software engineering, web technologies, database systems, and cybersecurity. Active leadership in AR/VR Lab, BASIS Student Forum, and Computer & Programming Club.",
+        "CGPA 3.49 / 4.00 — Focused on software engineering, web technologies, machine learning, and cybersecurity. Active leadership in AR/VR Lab, BASIS Student Forum, and Computer & Programming Club.",
     },
     {
       degree: "Higher Secondary Certificate (HSC) — Science",

@@ -46,7 +46,7 @@ export const experiences: Experience[] = [
     logo: "/images/jobs/cyber-safety-first-bd.jpg",
     location: "Remote",
     startDate: "2023-03-01",
-    endDate: "2025-12-31",
+    endDate: "2025-05-31",
     summary:
       "Led backend web security auditing, threat research, and national digital safety instruction.",
     highlights: [
@@ -64,7 +64,7 @@ export const experiences: Experience[] = [
     logo: "/images/jobs/seed-to-big.jpg",
     location: "Remote",
     startDate: "2020-11-01",
-    endDate: "2023-02-28",
+    endDate: "2024-01-31",
     summary:
       "Delivered high-speed dynamic websites for publishing, recruitment portals, and community events.",
     highlights: [
@@ -99,8 +99,8 @@ export const experiences: Experience[] = [
     logo: "/images/jobs/basis-student-forum-diu-chapter.png",
     logoWide: true,
     location: "Dhaka, Bangladesh",
-    startDate: "2024-11-01",
-    endDate: "2025-12-31",
+    startDate: "2024-12-01",
+    endDate: "2025-09-30",
     summary:
       "Promoted industry-academic collaboration under BASIS through national seminars, coding contests, and open-source advocacy.",
     highlights: [

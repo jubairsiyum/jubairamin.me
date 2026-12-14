@@ -148,7 +148,7 @@ export default function HomePage() {
                       aria-hidden="true"
                     />
                   </Link>
-                  <HeroResumeTrigger resumeURL={profile.resumeUrl} />
+                  <HeroResumeTrigger />
                 </div>
               </Reveal>
 
