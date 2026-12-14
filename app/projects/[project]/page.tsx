@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.name,
     description: project.summary,
     openGraph: {
-      title: `${project.name} — Jubair Amin Siyum`,
+      title: `${project.name} | Jubair Amin Siyum`,
       description: project.summary,
       url: `https://jubairamin.me/projects/${project.slug}`,
       images: project.coverImage ? [{ url: project.coverImage }] : undefined,

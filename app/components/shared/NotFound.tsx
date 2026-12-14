@@ -18,7 +18,7 @@ export default function NotFoundComponent({
     <main className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-24">
       <div className="card-surface rounded-lg p-8 sm:p-12 text-center space-y-5">
         <span className="inline-block px-2.5 py-1 rounded-sm border-2 border-outline bg-accent-soft font-mono text-xs font-bold uppercase tracking-widest text-accent">
-          404 — Page Not Found
+          404 | Page Not Found
         </span>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
           {title}

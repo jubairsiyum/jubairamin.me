@@ -40,13 +40,13 @@ export const profile: Profile = {
   headline:
     "Laravel Specialist, Full-Stack Engineer & AI Automation Architect.",
   subheadline:
-    "Tech Lead at Endow Corporation (Tech, Education & Travel) — 5+ years architecting Laravel ERPs, Next.js web platforms, MySQL backends, cloud infrastructure, and practical AI integrations.",
+    "Tech Lead at Endow Corporation (Tech, Education & Travel) with 5+ years of experience building Laravel ERPs, Next.js web platforms, MySQL backends, cloud infrastructure, and practical AI integrations.",
   shortBio:
-    "5+ years building multi-branch Laravel ERPs, Next.js & Vue web platforms, MySQL architectures, cloud infrastructure, and practical AI automation for teams across 6 countries.",
+    "With 5+ years of production experience, I build multi-branch Laravel ERPs, Next.js & Vue web platforms, MySQL architectures, cloud infrastructure, and practical AI automation for teams across 6 countries.",
   fullBio: [
     "I am a Tech Lead and Full-Stack Software Engineer based in Dhaka, Bangladesh, specializing in Laravel & PHP backend architecture, modern Full-Stack JavaScript (Next.js, React, TypeScript, Vue.js), MySQL database performance, cloud DevSecOps, and practical AI automation integrations.",
-    "At Endow Corporation (spanning Tech, Education, and Travel between Dhaka and Seoul), I started managing IT and web systems, rejoined as a Software Developer, and was promoted to Tech Lead—now directing engineering across enterprise products including Endow Connect, Endow Desk, Jurendow, ZendOS, Endow Cuisine, and multi-warehouse Distribution ERP.",
-    "Beyond Endow Corporation, I have contributed to high-impact national and international platforms—from Bangladesh's digital e-Family Court portal to UK healthcare infrastructure (Holistic Care Innovations), international HR-AI advisory, regional event agencies, and cross-border logistics and e-commerce platforms.",
+    "At Endow Corporation (spanning Tech, Education, and Travel between Dhaka and Seoul), I started by managing IT and web systems, later rejoined as a Software Developer, and was promoted to Tech Lead. Today I direct engineering across enterprise products including Endow Connect, Endow Desk, Jurendow, ZendOS, Endow Cuisine, and multi-warehouse Distribution ERP.",
+    "Beyond Endow Corporation, I have contributed to high-impact national and international platforms, from Bangladesh's digital e-Family Court portal to UK healthcare infrastructure (Holistic Care Innovations), international HR-AI advisory, regional event agencies, and cross-border logistics and e-commerce platforms.",
     "My engineering philosophy is straightforward: pick the right architecture for the operational problem, keep schemas and access controls disciplined, automate bottlenecks with practical AI and DevOps, and ship systems that stand up to real production load.",
   ],
   location: "Dhaka, Bangladesh",
@@ -57,7 +57,7 @@ export const profile: Profile = {
   availability: "Available for Freelance & Full-Time Roles",
   profileImage: {
     src: "/images/profile/jubair-amin.jpg",
-    alt: "Jubair Amin Siyum — Tech Lead, Laravel & Full-Stack Engineer",
+    alt: "Jubair Amin Siyum | Tech Lead, Laravel & Full-Stack Engineer",
     width: 864,
     height: 1152,
   },
@@ -68,14 +68,13 @@ export const profile: Profile = {
     { label: "Faster Intake (Endow Connect)", value: "3.2×" },
     { label: "Faster Support (AI Triage)", value: "45%" },
   ],
-  // Laravel placed FIRST as core specialty
   capabilities: [
     {
       id: "lampp-php",
       title: "Laravel, PHP & MySQL Architecture",
       subtitle: "Laravel • PHP 8+ • MySQL • LAMPP • WordPress",
       description:
-        "My core specialty—engineering multi-branch Laravel ERPs, normalized MySQL schemas, role-based access control, custom WooCommerce platforms, and high-throughput PHP backends.",
+        "My core specialty: engineering multi-branch Laravel ERPs, normalized MySQL schemas, role-based access control, custom WooCommerce platforms, and high-throughput PHP backends.",
       highlights: [
         "Laravel MVC, Eloquent optimization, queues & custom RBAC middleware",
         "MySQL schema design, composite indexing & transactional ledgers",
@@ -99,7 +98,7 @@ export const profile: Profile = {
       title: "AI Automation & Integrations",
       subtitle: "OpenAI • Gemini • Claude • RAG • Webhooks • n8n",
       description:
-        "Embedding practical AI inside existing business software—from AI-assisted support triage and SLA routing to automated document verification and cross-system webhook pipelines.",
+        "Embedding practical AI inside existing business software, from AI-assisted support triage and SLA routing to automated document verification and cross-system webhook pipelines.",
       highlights: [
         "Structured-output LLM integrations with deterministic guardrails",
         "AI helpdesk triage, RAG knowledge bases & lead automation",
@@ -124,16 +123,17 @@ export const profile: Profile = {
       degree: "B.Sc. in Computer Science and Engineering (CSE)",
       institution: "Daffodil International University",
       location: "Dhaka, Bangladesh",
-      period: "2022 – 2026",
+      period: "2022 - 2026",
       details:
-        "CGPA 3.49 / 4.00 — Focused on software engineering, web technologies, machine learning, and cybersecurity. Active leadership in AR/VR Lab, BASIS Student Forum, and Computer & Programming Club.",
+        "CGPA 3.49 / 4.00. Focused on software engineering, web technologies, machine learning, and cybersecurity. Active leadership in AR/VR Lab, BASIS Student Forum, and Computer & Programming Club.",
     },
     {
-      degree: "Higher Secondary Certificate (HSC) — Science",
+      degree: "Higher Secondary Certificate (HSC), Science",
       institution: "BAF Shaheen College Kurmitola",
       location: "Dhaka, Bangladesh",
-      period: "2019 – 2021",
-      details: "GPA 5.00 / 5.00 — Physics, Chemistry, Mathematics, and Computer Science.",
+      period: "2019 - 2021",
+      details:
+        "GPA 5.00 / 5.00 in Physics, Chemistry, Mathematics, and Computer Science.",
     },
   ],
   certifications: [

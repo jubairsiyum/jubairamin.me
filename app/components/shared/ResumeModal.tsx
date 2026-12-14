@@ -13,12 +13,12 @@ interface ResumeModalProps {
 const RESUME_PAGES = [
   {
     src: "/images/resume/page-1.png",
-    alt: "Jubair Amin Siyum Resume — Page 1 (Summary, Technical Skills, Experience)",
+    alt: "Jubair Amin Siyum Resume, Page 1 (Summary, Technical Skills, Experience)",
     label: "Page 1 of 2",
   },
   {
     src: "/images/resume/page-2.png",
-    alt: "Jubair Amin Siyum Resume — Page 2 (Selected Projects, Education, Certifications, Leadership)",
+    alt: "Jubair Amin Siyum Resume, Page 2 (Selected Projects, Education, Certifications, Leadership)",
     label: "Page 2 of 2",
   },
 ];
@@ -75,7 +75,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             onClick={(e) => e.stopPropagation()}
             onContextMenu={(e) => e.preventDefault()}
           >
-            {/* Header — View-Only Controls (No Download Button) */}
+            {/* Header: View-Only Controls (No Download Button) */}
             <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b-2 border-outline bg-subtle shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="px-2 py-0.5 rounded-sm border border-outline bg-accent text-white font-mono text-xs font-bold shrink-0">
@@ -85,7 +85,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   id="resume-modal-title"
                   className="font-display text-sm sm:text-base font-extrabold text-ink truncate"
                 >
-                  Jubair Amin Siyum — Resume
+                  Jubair Amin Siyum | Resume
                 </h2>
               </div>
 

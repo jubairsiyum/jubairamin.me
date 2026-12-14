@@ -9,7 +9,7 @@ export const projects: Project[] = [
     name: "e-Family Court Bangladesh",
     tagline: "National Digital Judiciary & Family Court Case Management Portal",
     summary:
-      "Contributed to Bangladesh's national digital family court platform operated under the Supreme Court of Bangladesh and the Law and Justice Division—digitizing online case filing, virtual hearings, OTP-secured lawyer & litigant portals, cause lists, and QR-verified e-payments.",
+      "Contributed to Bangladesh's national digital family court platform operated under the Supreme Court of Bangladesh and the Law and Justice Division, digitizing online case filing, virtual hearings, OTP-secured lawyer and litigant portals, cause lists, and QR-verified e-payments.",
     category: "full-stack",
     secondaryCategories: ["lampp-php", "cloud-devops"],
     featured: true,
@@ -28,7 +28,7 @@ export const projects: Project[] = [
       "QR-Verified Certified Copies",
     ],
     highlights: [
-      "Online case filing (Arzi) enabling litigants and registered advocates to initiate family court matters—divorce, dower, maintenance, custody, and guardianship—without physical paperwork.",
+      "Online case filing (Arzi) enabling litigants and registered advocates to initiate family court matters (divorce, dower, maintenance, custody, and guardianship) without physical paperwork.",
       "Role-separated Litigant and Lawyer portals secured with mobile/email registration and OTP verification for representation requests and real-time case tracking.",
       "End-to-end digital lifecycle spanning plaint submission, document uploads, daily e-Cause Lists, court notice boards, virtual hearings, and judgment execution.",
       "Integrated e-Payment workflow for court fees and instant certified copies backed by cryptographically verifiable QR codes.",
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     name: "Holistic Care Innovations (UK)",
     tagline: "UK Healthcare Web Platform, Cloudflare Edge Security & Org Email Infrastructure",
     summary:
-      "Complete digital presence and cloud/email infrastructure for a UK-based person-centred healthcare provider—combining a responsive WordPress platform, Cloudflare WAF/CDN protection, authenticated organizational email (SPF/DKIM/DMARC), and GDPR-ready Mailchimp automation.",
+      "Complete digital presence and cloud/email infrastructure for a UK-based person-centred healthcare provider, combining a responsive WordPress platform, Cloudflare WAF/CDN protection, authenticated organizational email (SPF/DKIM/DMARC), and GDPR-ready Mailchimp automation.",
     category: "cloud-devops",
     secondaryCategories: ["lampp-php"],
     featured: true,
@@ -281,7 +281,7 @@ export const projects: Project[] = [
     name: "Endow Cuisine",
     tagline: "Restaurant Operations, Multi-Currency Sales & Financial Platform",
     summary:
-      "Purpose-built accounting and financial management platform designed around daily restaurant operations—tracking multi-currency sales, payment channels, vendor expenses, inventory costs, and live profit/loss statements.",
+      "Purpose-built accounting and financial management platform designed around daily restaurant operations, tracking multi-currency sales, payment channels, vendor expenses, inventory costs, and live profit/loss statements.",
     category: "lampp-php",
     secondaryCategories: ["full-stack"],
     featured: false,
@@ -310,7 +310,7 @@ export const projects: Project[] = [
     name: "UP Group Asia",
     tagline: "Regional Event Experience & Production Agency Platform",
     summary:
-      "Web platform for UPGroup Asia Holdings Pte. Ltd.—a Singapore-headquartered integrated event experience and technical production agency operating across Southeast Asia for corporate, consumer, and government events.",
+      "Web platform for UPGroup Asia Holdings Pte. Ltd., a Singapore-headquartered integrated event experience and technical production agency operating across Southeast Asia for corporate, consumer, and government events.",
     category: "full-stack",
     secondaryCategories: ["cloud-devops"],
     featured: false,
@@ -416,7 +416,7 @@ export const projects: Project[] = [
     name: "FortuneFeast Cookie Cracker",
     tagline: "Gamified Full-Stack Lead Generation App (Laravel + Vue.js + MySQL)",
     summary:
-      "Interactive gamified lead-capture application where visitors crack a virtual fortune cookie to unlock randomized gift coupons or inspirational messages—built for event booths, marketing activations, and CRM lead pipelines.",
+      "Interactive gamified lead-capture application where visitors crack a virtual fortune cookie to unlock randomized gift coupons or inspirational messages, built for event booths, marketing activations, and CRM lead pipelines.",
     category: "full-stack",
     secondaryCategories: ["lampp-php"],
     featured: false,
@@ -465,7 +465,7 @@ export const projects: Project[] = [
     name: "Endow Global Education",
     tagline: "International Study-Abroad Consultancy Platform & Lead Funnel",
     summary:
-      "Web platform for Endow Global Education specializing in South Korea and international study-abroad admissions—built with custom WordPress theme modules, optimized SEO structure, and high-converting student inquiry workflows.",
+      "Web platform for Endow Global Education specializing in South Korea and international study-abroad admissions, built with custom WordPress theme modules, optimized SEO structure, and high-converting student inquiry workflows.",
     category: "lampp-php",
     featured: false,
     year: "2024",
@@ -489,7 +489,7 @@ export const projects: Project[] = [
     name: "Scholarium Global Education",
     tagline: "Education Consultancy Platform & Authenticated Email Infrastructure",
     summary:
-      "End-to-end web platform and organizational email deployment for a Bangladesh-based international education consultancy—covering custom WordPress development, DNS/SPF/DKIM/DMARC email security, and lead routing.",
+      "End-to-end web platform and organizational email deployment for a Bangladesh-based international education consultancy, covering custom WordPress development, DNS/SPF/DKIM/DMARC email security, and lead routing.",
     category: "cloud-devops",
     secondaryCategories: ["lampp-php"],
     featured: false,
@@ -537,7 +537,7 @@ export const projects: Project[] = [
     name: "Growbrandly",
     tagline: "Conversion-Focused Digital Agency Platform & Case Study Engine",
     summary:
-      "Custom-built agency website showcasing web engineering services, dynamic case studies, and testimonials—engineered from scratch without pre-built themes for Core Web Vitals performance.",
+      "Custom-built agency website showcasing web engineering services, dynamic case studies, and testimonials, engineered from scratch without pre-built themes for Core Web Vitals performance.",
     category: "lampp-php",
     featured: false,
     year: "2024",

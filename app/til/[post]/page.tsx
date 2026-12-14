@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${note.title} — T.I.L.`,
+    title: `${note.title} | Notes`,
     description: note.summary,
     keywords: note.tags,
   };

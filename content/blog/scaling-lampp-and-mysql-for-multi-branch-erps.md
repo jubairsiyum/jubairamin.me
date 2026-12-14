@@ -12,7 +12,7 @@ featured: true
 isPublished: true
 ---
 
-The **LAMPP stack (Linux, Apache/Nginx, MySQL, PHP/Laravel)** remains one of the most productive and battle-tested foundations for shipping multi-branch ERPs, hospitality systems, and government-grade portals—provided you respect data integrity and query discipline from day one.
+The **LAMPP stack (Linux, Apache/Nginx, MySQL, PHP/Laravel)** remains one of the most productive and battle-tested foundations for shipping multi-branch ERPs, hospitality systems, and government-grade portals, provided you respect data integrity and query discipline from day one.
 
 Across production builds like **Distribution ERP**, **ZendOS**, **GrowERP**, and **Endow Connect**, five engineering practices consistently separate calm systems from fragile ones.
 
@@ -45,7 +45,7 @@ Row-level locking (`lockForUpdate()`) prevents race conditions when two retail P
 
 ## 2. Enforce Branch-Scoped RBAC at the Middleware & Policy Layer
 
-Multi-branch platforms fail catastrophically when authorization lives only in UI button checks. Enforce role and branch scoping inside Laravel policies and query scopes so an operator in Branch A can never fetch or mutate records belonging to Branch B—even if they manipulate an API route parameter.
+Multi-branch platforms fail catastrophically when authorization lives only in UI button checks. Enforce role and branch scoping inside Laravel policies and query scopes so an operator in Branch A can never fetch or mutate records belonging to Branch B, even if they manipulate an API route parameter.
 
 ## 3. Eliminate N+1 Queries Before They Hit Production
 

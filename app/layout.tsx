@@ -22,7 +22,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const siteMeta = {
-  title: "Jubair Amin Siyum — Full-Stack, LAMPP, Cloud & AI Automation Engineer",
+  title: "Jubair Amin Siyum | Full-Stack, Laravel, Cloud & AI Engineer",
   description:
     "Tech Lead at Endow Corporation (Tech, Education & Travel) specializing in Full-Stack engineering, LAMPP & Laravel systems, MySQL optimization, cloud infrastructure, and practical AI automation integrations.",
   url: "https://jubairamin.me",
@@ -39,7 +39,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: {
     default: siteMeta.title,
-    template: "%s — Jubair Amin Siyum",
+    template: "%s | Jubair Amin Siyum",
   },
   metadataBase: new URL(siteMeta.url),
   description: siteMeta.description,

@@ -47,7 +47,7 @@ export default function ProjectCard({
             {project.coverImage ? (
               <Image
                 src={project.coverImage}
-                alt={`${project.name} — ${project.tagline} interface preview`}
+                alt={`${project.name}: ${project.tagline} interface preview`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className={`${imageFitClass} transition-transform duration-300 group-hover:scale-[1.03]`}

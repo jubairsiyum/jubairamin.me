@@ -37,4 +37,4 @@ In InnoDB B-Tree indexes, MySQL stops using subsequent index columns as soon as 
 
 If you index `(created_at, branch_id, status)` for a multi-branch ERP ledger, MySQL must scan every row matching the date range before filtering `branch_id` and `status`.
 
-Reordering the composite key to `(branch_id, status, created_at DESC)` narrows the B-Tree slice to a single branch and status first, then reads the newest rows directly in index order—eliminating `Using filesort`.
+Reordering the composite key to `(branch_id, status, created_at DESC)` narrows the B-Tree slice to a single branch and status first, then reads the newest rows directly in index order, eliminating `Using filesort`.

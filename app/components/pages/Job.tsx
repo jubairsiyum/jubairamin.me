@@ -53,7 +53,7 @@ function ExperienceCard({ item }: { item: Experience }) {
 
           <div className="flex items-center gap-2 shrink-0 flex-wrap">
             <time className="font-mono text-xs font-semibold text-ink-secondary tabular-nums px-2.5 py-1 rounded-sm border border-outline bg-canvas">
-              {formatMonthYear(item.startDate)} —{" "}
+              {formatMonthYear(item.startDate)} -{" "}
               {item.endDate ? formatMonthYear(item.endDate) : "Present"}
             </time>
             {isCurrent && (

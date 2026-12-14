@@ -45,7 +45,7 @@ export default function SharePost({
       icon: BiLogoWhatsapp,
       name: "WhatsApp",
       shareUrl: `https://api.whatsapp.com/send?text=${encodeURIComponent(
-        `${title} — https://jubairamin.me${basePath}${slug}`
+        `${title} | https://jubairamin.me${basePath}${slug}`
       )}`,
     },
   ];

@@ -77,9 +77,7 @@ export default function HomePage() {
 
   return (
     <main className="flex-1">
-      {/* =====================================================================
-          HERO BAND — LARAVEL-FIRST 5-SECOND PITCH + DIRECT RESUME ACCESS
-      ====================================================================== */}
+      {/* HERO SECTION: LARAVEL-FIRST 5-SECOND PITCH + DIRECT RESUME PREVIEW */}
       <section className="relative band-hero border-b-2 border-outline overflow-hidden">
         <div
           aria-hidden="true"
@@ -88,7 +86,7 @@ export default function HomePage() {
 
         <div className="relative max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-18 lg:py-22">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left: Choreographed Editorial Intro */}
+            {/* Left: Editorial Intro */}
             <div className="lg:col-span-7 space-y-6">
               <Reveal immediate direction="up" distance={12} duration={0.34}>
                 <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-md border-2 border-outline bg-surface shadow-[3px_3px_0_0_var(--shadow-hard)] text-xs">
@@ -110,7 +108,7 @@ export default function HomePage() {
 
               <Reveal immediate direction="up" distance={16} delay={0.06} duration={0.4}>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.03em] text-ink leading-[1.06]">
-                  Tech Lead shipping{" "}
+                  Tech Lead building{" "}
                   <span className="text-accent underline decoration-4 underline-offset-4">
                     Laravel
                   </span>
@@ -124,11 +122,11 @@ export default function HomePage() {
                   <strong className="font-bold text-ink">
                     {profile.fullName}
                   </strong>
-                  —{profile.shortBio}
+                  . {profile.shortBio}
                 </p>
               </Reveal>
 
-              {/* Unified CTAs + Direct Resume Preview for Hiring Managers */}
+              {/* Unified CTAs + View-Only Resume Preview */}
               <Reveal immediate direction="up" distance={14} delay={0.17} duration={0.4}>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
@@ -152,7 +150,7 @@ export default function HomePage() {
                 </div>
               </Reveal>
 
-              {/* Credible, Attributed 4-Stat Strip */}
+              {/* Attributed 4-Stat Strip */}
               <StaggerGroup
                 immediate
                 delayChildren={0.22}
@@ -173,7 +171,7 @@ export default function HomePage() {
                 ))}
               </StaggerGroup>
 
-              {/* Strictly Professional Hero Socials (GitHub, LinkedIn, X) */}
+              {/* Professional Hero Socials */}
               <Reveal immediate direction="up" distance={10} delay={0.32} duration={0.36}>
                 <div className="pt-1">
                   <Social type="social" professionalOnly limit={3} />
@@ -203,7 +201,6 @@ export default function HomePage() {
                     />
                   </div>
 
-                  {/* Crisp Architectural Caption Bar (WCAG AA >= 12px) */}
                   <div className="bg-surface p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <div>
@@ -240,9 +237,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =====================================================================
-          SOCIAL PROOF BAR — ORGANIZATIONS & PLATFORMS SHIPPED FOR
-      ====================================================================== */}
+      {/* SOCIAL PROOF BAR: ORGANIZATIONS & PLATFORMS SHIPPED FOR */}
       <section
         aria-label="Organizations and platforms delivered for"
         className="bg-surface border-b-2 border-outline py-6"
@@ -280,9 +275,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =====================================================================
-          BAND 01 — CALM MIST SLATE / AREAS OF EXPERTISE (LARAVEL FIRST)
-      ====================================================================== */}
+      {/* SECTION 01: FEATURED WORK FIRST FOR IMMEDIATE VISUAL PROOF */}
+      <div className="band-tint-b border-b-2 border-outline py-16 sm:py-20 lg:py-24">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+          <FeaturedProjectsSection projects={projects} />
+        </div>
+      </div>
+
+      {/* SECTION 02: CORE CAPABILITIES (LARAVEL FIRST) */}
       <section
         aria-labelledby="capabilities-heading"
         className="band-tint-a border-b-2 border-outline py-16 sm:py-20 lg:py-24"
@@ -292,7 +292,7 @@ export default function HomePage() {
             <div className="pb-4 border-b-2 border-outline flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <p className="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-2">
-                  01 / Core Capabilities
+                  02 / Core Capabilities
                 </p>
                 <h2
                   id="capabilities-heading"
@@ -378,36 +378,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =====================================================================
-          BAND 02 — WARM PARCHMENT / FEATURED WORK (3 FLAGSHIP CASE STUDIES)
-      ====================================================================== */}
+      {/* SECTION 03: WORK EXPERIENCE TIMELINE */}
       <div className="band-tint-b border-b-2 border-outline py-16 sm:py-20 lg:py-24">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-          <FeaturedProjectsSection projects={projects} />
-        </div>
-      </div>
-
-      {/* =====================================================================
-          BAND 03 — CALM MIST SLATE / WORK EXPERIENCE TIMELINE
-      ====================================================================== */}
-      <div className="band-tint-a border-b-2 border-outline py-16 sm:py-20 lg:py-24">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
           <Job includeLeadership={false} />
         </div>
       </div>
 
-      {/* =====================================================================
-          BAND 04 — WARM PARCHMENT / OPEN SOURCE & GITHUB ACTIVITY (GREEN)
-      ====================================================================== */}
-      <div className="band-tint-b border-b-2 border-outline py-16 sm:py-20 lg:py-24">
+      {/* SECTION 04: OPEN SOURCE & GITHUB ACTIVITY */}
+      <div className="band-tint-a border-b-2 border-outline py-16 sm:py-20 lg:py-24">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
           <GithubCalendarComponent />
         </div>
       </div>
 
-      {/* =====================================================================
-          CLOSING CTA BAND — ZERO EXTRA VOID ABOVE FOOTER
-      ====================================================================== */}
+      {/* CLOSING CTA SECTION */}
       <div className="bg-canvas py-16 sm:py-20">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
           <Reveal>

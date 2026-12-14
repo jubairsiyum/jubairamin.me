@@ -12,24 +12,24 @@ export const experiences: Experience[] = [
     startDate: "2024-01-01",
     endDate: null,
     summary:
-      "Progressed across Endow Corporation's Tech, Education, and Travel divisions—from early IT & web delivery to rejoining as Software Developer and promotion to Tech Lead.",
+      "Progressed across Endow Corporation's Tech, Education, and Travel divisions, from early IT and web delivery to rejoining as Software Developer and earning promotion to Tech Lead.",
     progression: [
       {
-        role: "Tech Lead — Endow Tech",
+        role: "Tech Lead, Endow Tech",
         period: "Promoted • Present",
         badge: "Current",
         detail:
           "Led Laravel, Next.js, and AI architecture across 6 enterprise platforms; delivered Endow Connect (3.2× faster intake) and Endow Desk (45% faster ticket resolution, 100% SLA compliance).",
       },
       {
-        role: "Software Developer — Endow Tech",
+        role: "Software Developer, Endow Tech",
         period: "Rejoined • 2025",
         detail:
           "Built multi-branch Laravel APIs, normalized MySQL ledgers, RBAC middleware, and Vue.js dashboards for ERP, hospitality, and legal tech systems.",
       },
       {
-        role: "IT Expert — Tech, Education & Travel",
-        period: "Jan 2024 – Dec 2024",
+        role: "IT Expert, Tech, Education & Travel",
+        period: "Jan 2024 - Dec 2024",
         detail:
           "Shipped Endow Travel (PWA) and Endow Global Education using WordPress, custom PHP, and SEO while managing office IT infrastructure.",
       },
@@ -110,7 +110,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "cpc-diu",
-    company: "Computer and Programming Club - DIU",
+    company: "Computer and Programming Club, DIU",
     role: "Executive Member",
     type: "leadership",
     url: "https://cpc.daffodilvarsity.edu.bd/",

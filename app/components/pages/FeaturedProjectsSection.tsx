@@ -57,7 +57,7 @@ export default function FeaturedProjectsSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-outline">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-2">
-              02 / Featured Work
+              01 / Featured Work
             </p>
             <h2
               id="selected-work-heading"

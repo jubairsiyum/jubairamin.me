@@ -12,7 +12,7 @@ featured: true
 isPublished: true
 ---
 
-Most teams do not need a standalone AI chatbot—they need **quiet, dependable automation** embedded directly into the software their staff already uses every day.
+Most teams do not need a standalone AI chatbot. They need **quiet, dependable automation** embedded directly into the software their staff already uses every day.
 
 Whether it is a customer support desk like **Endow Desk** or an admissions pipeline like **Endow Connect**, the biggest operational wins come from automating triage, classification, document checks, and cross-system routing while keeping deterministic business logic in control.
 
@@ -50,6 +50,6 @@ Good AI engineering shows up in business metrics:
 
 - **Faster first-response and resolution times** (e.g., cutting ticket resolution by 45%)
 - **Zero unassigned queue backlog** through automated routing and SLA escalation timers
-- **Auditability**—every AI suggestion logs the model version, prompt hash, confidence score, and whether a human edited or approved it.
+- **Auditability:** every AI suggestion logs the model version, prompt hash, confidence score, and whether a human edited or approved it.
 
 That is how AI stops being a novelty widget and becomes real operational leverage.

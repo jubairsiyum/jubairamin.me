@@ -13,7 +13,7 @@ import Job from "../components/pages/Job";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Jubair Amin Siyum — Tech Lead at Endow Corporation (Tech, Education & Travel) specializing in Full-Stack Engineering, LAMPP & MySQL systems, Cloud DevOps, and AI Automation Integrations.",
+    "About Jubair Amin Siyum, Tech Lead at Endow Corporation (Tech, Education & Travel), specializing in Laravel, Full-Stack Engineering, MySQL, Cloud DevOps, and AI Automation.",
 };
 
 export default function AboutPage() {

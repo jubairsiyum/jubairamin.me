@@ -129,7 +129,7 @@ export async function POST(request: NextRequest) {
       from: `"Jubair Amin Portfolio" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
       to: process.env.CONTACT_EMAIL || process.env.SMTP_USER,
       replyTo: email.trim(),
-      subject: `Portfolio Inquiry: ${String(inquiryType).trim()} — ${String(name).trim()}`,
+      subject: `Portfolio Inquiry: ${String(inquiryType).trim()} (${String(name).trim()})`,
       html: emailBody,
     });
 

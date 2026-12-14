@@ -11,7 +11,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
         <Link
           href="/"
-          aria-label="Jubair Amin Siyum — Home"
+          aria-label="Jubair Amin Siyum Home"
           className="inline-flex items-center gap-3 group"
         >
           <div className="h-10 w-10 rounded-md border-2 border-outline bg-[#141418] overflow-hidden shrink-0 shadow-[2px_2px_0_0_var(--shadow-hard)] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[3px_3px_0_0_var(--shadow-accent)] transition-[transform,box-shadow] duration-150">
